@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0A0A0A;
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #0A0A0A;
+    overflow-x: hidden;
+  }
+}
+
+/* Hide scrollbars cleanly for horizontal category tabs on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Luxury glass card & 3D squircle icon surfaces */
+.glass-card {
+  background: linear-gradient(165deg, rgba(24, 26, 32, 0.88) 0%, rgba(16, 16, 19, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+
+.glass-card-hover {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 212, 255, 0.32);
+  box-shadow: 0 20px 42px -14px rgba(0, 0, 0, 0.92),
+              0 0 26px -6px rgba(0, 212, 255, 0.18),
+              inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+/* 3D Glossy Dark Glass App Tile (matches uploaded NOVASTREAM artwork) */
+.squircle-3d {
+  position: relative;
+  background: linear-gradient(145deg, #21242c 0%, #101216 55%, #090a0d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 14px 28px -8px rgba(0, 0, 0, 0.85),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.75);
+  overflow: hidden;
+}
+
+.squircle-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 38%,
+    rgba(255, 255, 255, 0) 42%
+  );
+  pointer-events: none;
+}
+
+/* Custom thin dark scrollbar for desktop cart drawer */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.45);
+}

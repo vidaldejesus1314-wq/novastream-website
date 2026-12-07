@@ -1,0 +1,50 @@
+id,nombre,categoria,precio_usdt,disponible
+TASA,Tasa Referencial Bs/USDT,CONFIG,1180,SI
+combo-cine-vip,Cine VIP (Netflix Premium + Disney+ Premium + Prime Video),combos,9.36,SI
+combo-duo-imparable,Dúo Imparable (Netflix Premium + Disney+ Premium),combos,7.84,SI
+combo-iptv-cine,IPTV + Cine (Flujo TV + Netflix Premium),combos,6.53,SI
+combo-total,Combo Total (Flujo TV + Netflix Premium + Disney+ Estándar),combos,8.69,SI
+combo-entretenimiento-plus,Entretenimiento Plus (Disney+ Estándar + Max + Paramount+),combos,6.91,SI
+combo-creador-master,Creador Máster (CapCut Pro 1M + Canva Pro 1M + Gemini Pro 18M),combos,9.49,SI
+combo-sonido-pro,Sonido Pro (Spotify 3 Meses + YouTube Premium 1 Mes),combos,6.02,SI
+combo-noveleros,Noveleros (DramaBox + ViX Premium),combos,5.93,SI
+combo-anime-accion,Anime y Acción (Crunchyroll Mega Fan + Prime Video),combos,3.05,SI
+combo-duo-estudiantil,Dúo Estudiantil (YouTube Premium 1M + Canva Pro 1M),combos,2.58,SI
+netflix-premium,Netflix Premium (Perfil privado 4K),streaming,4.11,SI
+disney-premium,Disney+ Premium (Con ESPN),streaming,3.81,SI
+disney-estandar,Disney+ Estándar,streaming,2.84,SI
+universal-plus,Universal+,streaming,4.03,SI
+dramabox,DramaBox,streaming,5.00,SI
+max-hbo,Max (HBO),streaming,2.29,SI
+crunchyroll-megafan,Crunchyroll Mega Fan,streaming,2.12,SI
+apple-tv-plus,Apple TV+,streaming,2.20,SI
+viki-rakuten,Viki Rakuten,streaming,2.03,SI
+prime-video,Prime Video,streaming,2.03,SI
+paramount-plus,Paramount+,streaming,2.20,SI
+vix-premium,ViX Premium,streaming,1.53,SI
+stella-tv,Stella TV,streaming,1.02,SI
+flujo-tv,Flujo TV (30 días • +1.000 canales y deportes),tv,2.50,SI
+tele-latino,Tele Latino (30 días • TV en vivo y películas),tv,2.50,SI
+oleada-tv,Oleada TV (30 días • Señal estable HD),tv,2.50,SI
+youtube-premium,YouTube Premium (1 Mes),musica,2.03,SI
+spotify-1m,Spotify Premium - 1 Mes,musica,2.50,SI
+spotify-3m,Spotify Premium - 3 Meses,musica,5.50,SI
+apple-music,Apple Music (1 Mes),musica,4.83,SI
+canva-1m,Canva Pro a tu correo - 1 Mes,diseno,1.10,SI
+canva-3m,Canva Pro a tu correo - 3 Meses,diseno,1.91,SI
+canva-6m,Canva Pro a tu correo - 6 Meses,diseno,3.01,SI
+canva-1y,Canva Pro a tu correo - 1 Año,diseno,3.52,SI
+canva-2y,Canva Pro a tu correo - 2 Años,diseno,4.53,SI
+canva-lifetime,Canva Pro a tu correo - Lifetime,diseno,20.00,SI
+capcut-1m,CapCut Pro - 1 Mes,diseno,4.53,SI
+capcut-1y,CapCut Pro - 1 Año,diseno,70.00,SI
+adobe-cc,Adobe Creative Cloud Completo (1 Mes),diseno,18.01,SI
+adobe-express,Adobe Express (3 Meses),diseno,5.00,SI
+chatgpt-plus,ChatGPT Plus (1 Mes),ia,6.53,SI
+claude-pro,Claude Pro (1 Mes),ia,20.00,SI
+gemini-pro-18m,Gemini Pro (18 Meses),ia,6.53,SI
+gemini-plus-1m,Gemini Plus - 1 Mes,ia,2.20,SI
+gemini-plus-3m,Gemini Plus - 3 Meses,ia,5.00,SI
+gemini-plus-6m,Gemini Plus - 6 Meses,ia,8.01,SI
+gemini-plus-12m,Gemini Plus - 12 Meses,ia,12.03,SI
+gemini-plus-18m,Gemini Plus - 18 Meses,ia,15.00,SI
