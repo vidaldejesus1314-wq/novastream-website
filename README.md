@@ -46,3 +46,4 @@ npm run build
 ```
 
 Para desplegar en **Vercel**: sube esta carpeta a un repositorio de GitHub y conéctalo en [vercel.com/new](https://vercel.com/new) (Vercel detectará automáticamente **Vite** con comando `npm run build` y carpeta `dist`).
+"# novastream-website" 
