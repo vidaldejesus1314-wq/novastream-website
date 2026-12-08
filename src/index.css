@@ -17,7 +17,7 @@
   }
 }
 
-/* Hide scrollbars cleanly for horizontal category tabs on mobile */
+/* Hide scrollbars cleanly for horizontal carousels & category tabs */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -26,36 +26,90 @@
   scrollbar-width: none;
 }
 
-/* Luxury glass card & 3D squircle icon surfaces */
+/* Minimalist Luxury Dark-Glass Card (inspired by Quantum Dark UI) */
 .glass-card {
-  background: linear-gradient(165deg, rgba(24, 26, 32, 0.88) 0%, rgba(16, 16, 19, 0.96) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+  background: linear-gradient(170deg, rgba(22, 24, 30, 0.92) 0%, rgba(14, 15, 18, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 10px 28px -12px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
 }
 
-.glass-card-hover {
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.28s ease,
-              box-shadow 0.28s ease;
+.glass-card-interactive {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.32s ease,
+    background-color 0.28s ease;
 }
 
-.glass-card-hover:hover {
-  transform: translateY(-4px);
-  border-color: rgba(0, 212, 255, 0.32);
-  box-shadow: 0 20px 42px -14px rgba(0, 0, 0, 0.92),
-              0 0 26px -6px rgba(0, 212, 255, 0.18),
-              inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+@media (hover: hover) {
+  .glass-card-interactive:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 212, 255, 0.36);
+    box-shadow:
+      0 20px 38px -14px rgba(0, 0, 0, 0.95),
+      0 0 28px -8px rgba(0, 212, 255, 0.22),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  }
 }
 
-/* 3D Glossy Dark Glass App Tile (matches uploaded NOVASTREAM artwork) */
+.glass-card-interactive:active {
+  transform: scale(0.985);
+}
+
+/* Modern Cyan CTA Button with Subtle Light Shimmer */
+.btn-cyan-glow {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #00E1FF 0%, #00B8FF 55%, #0088FF 100%);
+  box-shadow:
+    0 8px 22px -6px rgba(0, 212, 255, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.btn-cyan-glow:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 12px 28px -6px rgba(0, 212, 255, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.btn-cyan-glow:active {
+  transform: scale(0.96);
+}
+
+.btn-cyan-glow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(-160%) skewX(-20deg);
+  animation: shimmer 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 3D Glossy Dark Glass App Tile */
 .squircle-3d {
   position: relative;
-  background: linear-gradient(145deg, #21242c 0%, #101216 55%, #090a0d 100%);
+  background: linear-gradient(145deg, #222630 0%, #111318 55%, #090a0d 100%);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
-    0 14px 28px -8px rgba(0, 0, 0, 0.85),
+    0 12px 24px -6px rgba(0, 0, 0, 0.85),
     inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.75);
+    inset 0 -2px 4px rgba(0, 0, 0, 0.78);
   overflow: hidden;
 }
 
@@ -65,16 +119,16 @@
   inset: 0;
   background: linear-gradient(
     130deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.04) 38%,
-    rgba(255, 255, 255, 0) 42%
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.05) 38%,
+    rgba(255, 255, 255, 0) 44%
   );
   pointer-events: none;
 }
 
-/* Custom thin dark scrollbar for desktop cart drawer */
+/* Custom thin dark scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
+  width: 5px;
 }
 .custom-scrollbar::-webkit-scrollbar-track {
   background: rgba(255, 255, 255, 0.02);

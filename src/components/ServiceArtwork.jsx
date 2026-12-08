@@ -1,25 +1,25 @@
 import React from 'react';
 
 /**
- * Official NOVASTREAM Logo (matches uploaded brand identity):
+ * Official NOVASTREAM Logo:
  * Thin circular border + warm cream-to-cyan gradient Play triangle + NOVA (white) STREAM (#00D4FF)
  */
 export function NovaStreamLogo({ size = 'md', showText = true }) {
   const iconSizes = {
-    sm: 'w-8 h-8',
-    md: 'w-9 h-9 sm:w-10 sm:h-10',
-    lg: 'w-12 h-12',
+    sm: 'w-7 h-7 sm:w-8 sm:h-8',
+    md: 'w-8 h-8 sm:w-9 sm:h-9',
+    lg: 'w-11 h-11',
   };
   const textSizes = {
-    sm: 'text-base',
-    md: 'text-lg sm:text-xl',
+    sm: 'text-sm sm:text-base',
+    md: 'text-base sm:text-xl',
     lg: 'text-2xl',
   };
 
   return (
-    <div className="inline-flex items-center gap-2.5 select-none">
-      <div className={`relative shrink-0 ${iconSizes[size] || iconSizes.md}`}>
-        <svg viewBox="0 0 64 64" fill="none" className="w-full h-full drop-shadow-[0_0_12px_rgba(0,212,255,0.3)]">
+    <div className="inline-flex items-center gap-2 select-none group">
+      <div className={`relative shrink-0 transition-transform duration-300 group-hover:scale-105 ${iconSizes[size] || iconSizes.md}`}>
+        <svg viewBox="0 0 64 64" fill="none" className="w-full h-full drop-shadow-[0_0_12px_rgba(0,212,255,0.32)]">
           <defs>
             <linearGradient id="novaLogoPlayGrad" x1="22" y1="32" x2="46" y2="32" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="#FFE5CF" />
@@ -31,9 +31,9 @@ export function NovaStreamLogo({ size = 'md', showText = true }) {
             cx="32"
             cy="32"
             r="27"
-            fill="rgba(10,10,10,0.85)"
+            fill="rgba(10,10,10,0.88)"
             stroke="rgba(255,255,255,0.9)"
-            strokeWidth="2.2"
+            strokeWidth="2.3"
           />
           <path
             d="M25.5 20.4C25.5 19.15 26.85 18.38 27.93 19.01L45.1 29.01C46.16 29.63 46.16 31.17 45.1 31.79L27.93 41.79C26.85 42.42 25.5 41.65 25.5 40.4V20.4Z"
@@ -55,10 +55,10 @@ export function NovaStreamLogo({ size = 'md', showText = true }) {
 /**
  * Brand palette & SVG glyph definitions for every streaming, TV, music, design & AI service
  */
-const BRAND_STYLES = {
+export const BRAND_STYLES = {
   netflix: {
-    glow: 'rgba(229, 9, 20, 0.52)',
-    rim: 'rgba(229, 9, 20, 0.4)',
+    glow: 'rgba(229, 9, 20, 0.56)',
+    rim: 'rgba(229, 9, 20, 0.45)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/5 h-3/5">
         <path d="M18 12H26.5V52H18V12Z" fill="#B1060F" />
@@ -68,8 +68,8 @@ const BRAND_STYLES = {
     ),
   },
   disney: {
-    glow: 'rgba(0, 150, 255, 0.55)',
-    rim: 'rgba(0, 212, 255, 0.45)',
+    glow: 'rgba(0, 150, 255, 0.58)',
+    rim: 'rgba(0, 212, 255, 0.48)',
     render: () => (
       <svg viewBox="0 0 80 64" className="w-4/5 h-4/5">
         <defs>
@@ -82,7 +82,7 @@ const BRAND_STYLES = {
         <path
           d="M16 26C25 13 51 12 62 27"
           stroke="url(#disneyArc)"
-          strokeWidth="2.6"
+          strokeWidth="2.8"
           strokeLinecap="round"
           fill="none"
         />
@@ -98,13 +98,13 @@ const BRAND_STYLES = {
         >
           Disney
         </text>
-        <path d="M66 32V42M61 37H71" stroke="#00D4FF" strokeWidth="3" strokeLinecap="round" />
+        <path d="M66 32V42M61 37H71" stroke="#00D4FF" strokeWidth="3.2" strokeLinecap="round" />
       </svg>
     ),
   },
   prime: {
-    glow: 'rgba(0, 168, 225, 0.52)',
-    rim: 'rgba(0, 168, 225, 0.42)',
+    glow: 'rgba(0, 168, 225, 0.54)',
+    rim: 'rgba(0, 168, 225, 0.44)',
     render: () => (
       <svg viewBox="0 0 80 64" className="w-4/5 h-4/5">
         <text
@@ -122,7 +122,7 @@ const BRAND_STYLES = {
         <path
           d="M18 41C29 48 50 48 61 40"
           stroke="#00A8E1"
-          strokeWidth="3.2"
+          strokeWidth="3.4"
           strokeLinecap="round"
           fill="none"
         />
@@ -138,8 +138,8 @@ const BRAND_STYLES = {
     ),
   },
   flujo: {
-    glow: 'rgba(255, 107, 0, 0.5)',
-    rim: 'rgba(255, 138, 0, 0.42)',
+    glow: 'rgba(255, 107, 0, 0.54)',
+    rim: 'rgba(255, 138, 0, 0.46)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
         <defs>
@@ -149,15 +149,15 @@ const BRAND_STYLES = {
             <stop offset="100%" stopColor="#00D4FF" />
           </linearGradient>
         </defs>
-        <rect x="11" y="16" width="42" height="32" rx="9" stroke="url(#flujoGrad)" strokeWidth="3.2" fill="rgba(255,90,0,0.12)" />
+        <rect x="11" y="16" width="42" height="32" rx="9" stroke="url(#flujoGrad)" strokeWidth="3.2" fill="rgba(255,90,0,0.14)" />
         <path d="M27 25L40 32L27 39V25Z" fill="url(#flujoGrad)" />
         <circle cx="46" cy="22" r="2.6" fill="#00D4FF" />
       </svg>
     ),
   },
   max: {
-    glow: 'rgba(59, 82, 255, 0.58)',
-    rim: 'rgba(96, 120, 255, 0.45)',
+    glow: 'rgba(59, 82, 255, 0.6)',
+    rim: 'rgba(96, 120, 255, 0.48)',
     render: () => (
       <svg viewBox="0 0 80 64" className="w-4/5 h-4/5">
         <text
@@ -177,19 +177,19 @@ const BRAND_STYLES = {
     ),
   },
   paramount: {
-    glow: 'rgba(0, 114, 255, 0.54)',
-    rim: 'rgba(56, 189, 248, 0.42)',
+    glow: 'rgba(0, 114, 255, 0.56)',
+    rim: 'rgba(56, 189, 248, 0.45)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
-        <circle cx="32" cy="33" r="20" stroke="#38BDF8" strokeWidth="1.6" strokeDasharray="3 3.5" fill="none" />
+        <circle cx="32" cy="33" r="20" stroke="#38BDF8" strokeWidth="1.8" strokeDasharray="3 3.5" fill="none" />
         <path d="M16 44L32 19L48 44H16Z" fill="rgba(0,140,255,0.28)" stroke="#FFFFFF" strokeWidth="2.4" strokeLinejoin="round" />
         <path d="M26 35L32 25L38 35L34.5 33L32 36L29.5 33L26 35Z" fill="#00D4FF" />
       </svg>
     ),
   },
   capcut: {
-    glow: 'rgba(0, 212, 255, 0.48)',
-    rim: 'rgba(255, 255, 255, 0.35)',
+    glow: 'rgba(0, 212, 255, 0.5)',
+    rim: 'rgba(255, 255, 255, 0.38)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
         <path
@@ -211,8 +211,8 @@ const BRAND_STYLES = {
     ),
   },
   canva: {
-    glow: 'rgba(139, 92, 246, 0.56)',
-    rim: 'rgba(0, 212, 255, 0.46)',
+    glow: 'rgba(139, 92, 246, 0.58)',
+    rim: 'rgba(0, 212, 255, 0.48)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
         <defs>
@@ -239,8 +239,8 @@ const BRAND_STYLES = {
     ),
   },
   gemini: {
-    glow: 'rgba(56, 189, 248, 0.58)',
-    rim: 'rgba(129, 140, 248, 0.5)',
+    glow: 'rgba(56, 189, 248, 0.6)',
+    rim: 'rgba(129, 140, 248, 0.52)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
         <defs>
@@ -258,8 +258,8 @@ const BRAND_STYLES = {
     ),
   },
   spotify: {
-    glow: 'rgba(30, 215, 96, 0.52)',
-    rim: 'rgba(30, 215, 96, 0.42)',
+    glow: 'rgba(30, 215, 96, 0.54)',
+    rim: 'rgba(30, 215, 96, 0.44)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
         <circle cx="32" cy="32" r="21" fill="#1ED760" />
@@ -270,8 +270,8 @@ const BRAND_STYLES = {
     ),
   },
   youtube: {
-    glow: 'rgba(255, 0, 51, 0.5)',
-    rim: 'rgba(255, 59, 92, 0.42)',
+    glow: 'rgba(255, 0, 51, 0.54)',
+    rim: 'rgba(255, 59, 92, 0.44)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
         <rect x="10" y="17" width="44" height="30" rx="9" fill="#FF0033" />
@@ -280,8 +280,8 @@ const BRAND_STYLES = {
     ),
   },
   applemusic: {
-    glow: 'rgba(250, 35, 59, 0.54)',
-    rim: 'rgba(251, 92, 116, 0.45)',
+    glow: 'rgba(250, 35, 59, 0.56)',
+    rim: 'rgba(251, 92, 116, 0.46)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
         <defs>
@@ -306,7 +306,7 @@ const BRAND_STYLES = {
   },
   appletv: {
     glow: 'rgba(255, 255, 255, 0.34)',
-    rim: 'rgba(255, 255, 255, 0.34)',
+    rim: 'rgba(255, 255, 255, 0.36)',
     render: () => (
       <svg viewBox="0 0 80 64" className="w-4/5 h-4/5">
         <text
@@ -325,8 +325,8 @@ const BRAND_STYLES = {
     ),
   },
   universal: {
-    glow: 'rgba(250, 204, 21, 0.45)',
-    rim: 'rgba(0, 212, 255, 0.42)',
+    glow: 'rgba(250, 204, 21, 0.48)',
+    rim: 'rgba(0, 212, 255, 0.44)',
     render: () => (
       <svg viewBox="0 0 80 64" className="w-4/5 h-4/5">
         <circle cx="38" cy="32" r="16" stroke="#38BDF8" strokeWidth="2" fill="rgba(56,189,248,0.12)" />
@@ -338,8 +338,8 @@ const BRAND_STYLES = {
     ),
   },
   dramabox: {
-    glow: 'rgba(255, 46, 99, 0.52)',
-    rim: 'rgba(255, 122, 89, 0.45)',
+    glow: 'rgba(255, 46, 99, 0.54)',
+    rim: 'rgba(255, 122, 89, 0.46)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
         <defs>
@@ -354,8 +354,8 @@ const BRAND_STYLES = {
     ),
   },
   crunchyroll: {
-    glow: 'rgba(244, 117, 33, 0.55)',
-    rim: 'rgba(244, 117, 33, 0.45)',
+    glow: 'rgba(244, 117, 33, 0.56)',
+    rim: 'rgba(244, 117, 33, 0.46)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
         <path
@@ -368,8 +368,8 @@ const BRAND_STYLES = {
     ),
   },
   viki: {
-    glow: 'rgba(12, 155, 255, 0.52)',
-    rim: 'rgba(0, 212, 255, 0.42)',
+    glow: 'rgba(12, 155, 255, 0.54)',
+    rim: 'rgba(0, 212, 255, 0.44)',
     render: () => (
       <svg viewBox="0 0 80 64" className="w-4/5 h-4/5">
         <text
@@ -387,8 +387,8 @@ const BRAND_STYLES = {
     ),
   },
   vix: {
-    glow: 'rgba(255, 90, 0, 0.55)',
-    rim: 'rgba(255, 158, 0, 0.45)',
+    glow: 'rgba(255, 90, 0, 0.56)',
+    rim: 'rgba(255, 158, 0, 0.46)',
     render: () => (
       <svg viewBox="0 0 80 64" className="w-4/5 h-4/5">
         <defs>
@@ -412,8 +412,8 @@ const BRAND_STYLES = {
     ),
   },
   stella: {
-    glow: 'rgba(139, 92, 246, 0.52)',
-    rim: 'rgba(167, 139, 250, 0.45)',
+    glow: 'rgba(139, 92, 246, 0.54)',
+    rim: 'rgba(167, 139, 250, 0.46)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
         <path
@@ -427,8 +427,8 @@ const BRAND_STYLES = {
     ),
   },
   telelatino: {
-    glow: 'rgba(255, 59, 48, 0.52)',
-    rim: 'rgba(255, 149, 0, 0.44)',
+    glow: 'rgba(255, 59, 48, 0.54)',
+    rim: 'rgba(255, 149, 0, 0.46)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
         <rect x="11" y="17" width="42" height="31" rx="8" fill="#FF3B30" />
@@ -439,8 +439,8 @@ const BRAND_STYLES = {
     ),
   },
   oleada: {
-    glow: 'rgba(0, 212, 255, 0.54)',
-    rim: 'rgba(0, 212, 255, 0.46)',
+    glow: 'rgba(0, 212, 255, 0.56)',
+    rim: 'rgba(0, 212, 255, 0.48)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
         <circle cx="32" cy="32" r="20" stroke="#00D4FF" strokeWidth="2.8" fill="rgba(0,212,255,0.12)" />
@@ -455,8 +455,8 @@ const BRAND_STYLES = {
     ),
   },
   adobecc: {
-    glow: 'rgba(255, 0, 68, 0.54)',
-    rim: 'rgba(255, 75, 145, 0.45)',
+    glow: 'rgba(255, 0, 68, 0.56)',
+    rim: 'rgba(255, 75, 145, 0.46)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
         <defs>
@@ -478,8 +478,8 @@ const BRAND_STYLES = {
     ),
   },
   adobeexpress: {
-    glow: 'rgba(168, 85, 247, 0.54)',
-    rim: 'rgba(244, 114, 182, 0.45)',
+    glow: 'rgba(168, 85, 247, 0.56)',
+    rim: 'rgba(244, 114, 182, 0.46)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
         <defs>
@@ -497,11 +497,11 @@ const BRAND_STYLES = {
     ),
   },
   chatgpt: {
-    glow: 'rgba(16, 163, 127, 0.54)',
-    rim: 'rgba(52, 211, 153, 0.45)',
+    glow: 'rgba(16, 163, 127, 0.56)',
+    rim: 'rgba(52, 211, 153, 0.46)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
-        <circle cx="32" cy="32" r="20" fill="rgba(16,163,127,0.2)" stroke="#10A37F" strokeWidth="2.4" />
+        <circle cx="32" cy="32" r="20" fill="rgba(16,163,127,0.22)" stroke="#10A37F" strokeWidth="2.4" />
         <g stroke="#FFFFFF" strokeWidth="2.4" fill="none" strokeLinecap="round">
           <circle cx="32" cy="24" r="7" />
           <circle cx="39" cy="28" r="7" />
@@ -514,7 +514,7 @@ const BRAND_STYLES = {
     ),
   },
   claude: {
-    glow: 'rgba(217, 119, 87, 0.55)',
+    glow: 'rgba(217, 119, 87, 0.56)',
     rim: 'rgba(244, 162, 97, 0.48)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/4 h-3/4">
@@ -530,8 +530,8 @@ const BRAND_STYLES = {
     ),
   },
   default: {
-    glow: 'rgba(0, 212, 255, 0.45)',
-    rim: 'rgba(0, 212, 255, 0.4)',
+    glow: 'rgba(0, 212, 255, 0.48)',
+    rim: 'rgba(0, 212, 255, 0.42)',
     render: () => (
       <svg viewBox="0 0 64 64" className="w-3/5 h-3/5">
         <path d="M24 19L45 32L24 45V19Z" fill="#00D4FF" />
@@ -540,7 +540,7 @@ const BRAND_STYLES = {
   },
 };
 
-function SingleSquircle({ iconKey, sizeClass = 'w-20 h-20 rounded-[22px]' }) {
+export function SingleSquircle({ iconKey, sizeClass = 'w-16 h-16 rounded-[18px]' }) {
   const brand = BRAND_STYLES[iconKey] || BRAND_STYLES.default;
   return (
     <div
@@ -553,56 +553,111 @@ function SingleSquircle({ iconKey, sizeClass = 'w-20 h-20 rounded-[22px]' }) {
 }
 
 /**
- * Renders either a single 3D Glass Squircle App Icon or a Multi-Service Combo 3D Cluster
+ * Renders 3D Glass Squircle App Icon or Multi-Service Combo 3D Cluster
+ * Optimized for 2-column mobile grid ('card'), hero banner ('banner'), quick-view ('modal'), or cart ('compact').
  */
-export function ServiceArtwork({ icons = ['default'], compact = false }) {
+export function ServiceArtwork({ icons = ['default'], compact = false, mode = 'card' }) {
+  const effectiveMode = compact ? 'compact' : mode;
   const primary = BRAND_STYLES[icons[0]] || BRAND_STYLES.default;
   const secondary = icons[1] ? BRAND_STYLES[icons[1]] || primary : primary;
 
-  // Compact mode for Cart Drawer thumbnails
-  if (compact) {
+  // 1. Compact thumbnail mode (Cart Drawer & Quick-View list items)
+  if (effectiveMode === 'compact') {
     return (
-      <div className="relative w-12 h-12 flex items-center justify-center shrink-0">
+      <div className="relative w-11 h-11 flex items-center justify-center shrink-0">
         <div
           className="absolute inset-0 rounded-xl blur-md opacity-60"
           style={{ background: primary.glow }}
         />
         {icons.length > 1 ? (
-          <div className="relative w-12 h-12 flex items-center justify-center">
+          <div className="relative w-11 h-11 flex items-center justify-center">
             <div className="transform -translate-x-1.5 -rotate-6">
-              <SingleSquircle iconKey={icons[0]} sizeClass="w-8 h-8 rounded-xl" />
+              <SingleSquircle iconKey={icons[0]} sizeClass="w-7 h-7 rounded-lg" />
             </div>
             <div className="transform translate-x-1.5 translate-y-0.5 rotate-6 z-10">
-              <SingleSquircle iconKey={icons[1]} sizeClass="w-8 h-8 rounded-xl" />
+              <SingleSquircle iconKey={icons[1]} sizeClass="w-7 h-7 rounded-lg" />
             </div>
           </div>
         ) : (
-          <SingleSquircle iconKey={icons[0]} sizeClass="w-11 h-11 rounded-xl" />
+          <SingleSquircle iconKey={icons[0]} sizeClass="w-10 h-10 rounded-xl" />
         )}
       </div>
     );
   }
 
-  // Full Card 3D Showcase mode
+  // 2. Hero Promo Banner mode (Large floating levitating 3D icons)
+  if (effectiveMode === 'banner') {
+    const tertiary = icons[2] ? BRAND_STYLES[icons[2]] || secondary : secondary;
+    return (
+      <div className="relative flex items-center justify-center select-none animate-float-3d">
+        <div
+          className="absolute w-36 sm:w-52 h-28 sm:h-36 rounded-full blur-3xl opacity-85 pointer-events-none"
+          style={{
+            background: `linear-gradient(110deg, ${primary.glow} 0%, ${secondary.glow} 55%, ${tertiary.glow} 100%)`,
+          }}
+        />
+        {icons.length >= 3 ? (
+          <div className="relative flex items-center justify-center">
+            <div className="transform -rotate-12 translate-x-2.5 translate-y-1.5">
+              <SingleSquircle iconKey={icons[0]} sizeClass="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl sm:rounded-[22px]" />
+            </div>
+            <div className="relative z-10 transform -translate-y-1.5 scale-110">
+              <SingleSquircle iconKey={icons[1]} sizeClass="w-16 h-16 sm:w-24 sm:h-24 rounded-[20px] sm:rounded-[26px]" />
+            </div>
+            <div className="transform rotate-12 -translate-x-2.5 translate-y-1.5">
+              <SingleSquircle iconKey={icons[2]} sizeClass="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl sm:rounded-[22px]" />
+            </div>
+          </div>
+        ) : icons.length === 2 ? (
+          <div className="relative flex items-center justify-center">
+            <div className="transform -rotate-6 translate-x-2">
+              <SingleSquircle iconKey={icons[0]} sizeClass="w-16 h-16 sm:w-[88px] sm:h-[88px] rounded-[20px] sm:rounded-[24px]" />
+            </div>
+            <div className="z-20 -mx-1.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#0A0A0A] border border-[#00D4FF] text-[#00D4FF] text-xs font-black flex items-center justify-center shadow-[0_0_15px_rgba(0,212,255,0.65)]">
+              +
+            </div>
+            <div className="transform rotate-6 -translate-x-2 z-10">
+              <SingleSquircle iconKey={icons[1]} sizeClass="w-16 h-16 sm:w-[88px] sm:h-[88px] rounded-[20px] sm:rounded-[24px]" />
+            </div>
+          </div>
+        ) : (
+          <SingleSquircle iconKey={icons[0]} sizeClass="w-20 h-20 sm:w-24 sm:h-24 rounded-[24px]" />
+        )}
+      </div>
+    );
+  }
+
+  // 3. Default 2x2 Mobile-First Card & Quick-View Modal Showcase
+  const isModal = effectiveMode === 'modal';
+
   if (icons.length >= 3) {
     const tertiary = BRAND_STYLES[icons[2]] || secondary;
     return (
-      <div className="relative h-28 w-full flex items-center justify-center select-none">
+      <div className={`relative ${isModal ? 'h-28' : 'h-20 sm:h-24'} w-full flex items-center justify-center select-none`}>
         <div
-          className="absolute w-36 h-24 rounded-full blur-2xl opacity-75 pointer-events-none transition-opacity duration-300 group-hover:opacity-100"
+          className="absolute w-28 sm:w-36 h-16 sm:h-24 rounded-full blur-2xl opacity-75 pointer-events-none transition-all duration-500 group-hover:opacity-100 group-hover:scale-110"
           style={{
             background: `linear-gradient(90deg, ${primary.glow} 0%, ${secondary.glow} 50%, ${tertiary.glow} 100%)`,
           }}
         />
         <div className="relative flex items-center justify-center">
-          <div className="transform -rotate-12 translate-x-3 translate-y-1.5 transition-transform duration-300 group-hover:-translate-x-0.5">
-            <SingleSquircle iconKey={icons[0]} sizeClass="w-14 h-14 rounded-2xl" />
+          <div className="transform -rotate-12 translate-x-2.5 translate-y-1 transition-transform duration-300 group-hover:translate-x-1">
+            <SingleSquircle
+              iconKey={icons[0]}
+              sizeClass={isModal ? 'w-14 h-14 rounded-2xl' : 'w-11 h-11 sm:w-[52px] sm:h-[52px] rounded-xl sm:rounded-2xl'}
+            />
           </div>
-          <div className="relative z-10 transform -translate-y-1 scale-110 transition-transform duration-300 group-hover:scale-115">
-            <SingleSquircle iconKey={icons[1]} sizeClass="w-16 h-16 rounded-[20px]" />
+          <div className="relative z-10 transform -translate-y-1 scale-105 transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-1.5">
+            <SingleSquircle
+              iconKey={icons[1]}
+              sizeClass={isModal ? 'w-16 h-16 rounded-[20px]' : 'w-12 h-12 sm:w-[60px] sm:h-[60px] rounded-2xl sm:rounded-[18px]'}
+            />
           </div>
-          <div className="transform rotate-12 -translate-x-3 translate-y-1.5 transition-transform duration-300 group-hover:translate-x-0.5">
-            <SingleSquircle iconKey={icons[2]} sizeClass="w-14 h-14 rounded-2xl" />
+          <div className="transform rotate-12 -translate-x-2.5 translate-y-1 transition-transform duration-300 group-hover:-translate-x-1">
+            <SingleSquircle
+              iconKey={icons[2]}
+              sizeClass={isModal ? 'w-14 h-14 rounded-2xl' : 'w-11 h-11 sm:w-[52px] sm:h-[52px] rounded-xl sm:rounded-2xl'}
+            />
           </div>
         </div>
       </div>
@@ -611,22 +666,28 @@ export function ServiceArtwork({ icons = ['default'], compact = false }) {
 
   if (icons.length === 2) {
     return (
-      <div className="relative h-28 w-full flex items-center justify-center select-none">
+      <div className={`relative ${isModal ? 'h-28' : 'h-20 sm:h-24'} w-full flex items-center justify-center select-none`}>
         <div
-          className="absolute w-32 h-24 rounded-full blur-2xl opacity-75 pointer-events-none transition-opacity duration-300 group-hover:opacity-100"
+          className="absolute w-24 sm:w-32 h-16 sm:h-24 rounded-full blur-2xl opacity-75 pointer-events-none transition-all duration-500 group-hover:opacity-100 group-hover:scale-110"
           style={{
             background: `linear-gradient(110deg, ${primary.glow} 0%, ${secondary.glow} 100%)`,
           }}
         />
         <div className="relative flex items-center justify-center">
-          <div className="transform -rotate-6 translate-x-2 transition-transform duration-300 group-hover:translate-x-0.5">
-            <SingleSquircle iconKey={icons[0]} sizeClass="w-16 h-16 rounded-[20px]" />
+          <div className="transform -rotate-6 translate-x-1.5 transition-transform duration-300 group-hover:translate-x-0.5">
+            <SingleSquircle
+              iconKey={icons[0]}
+              sizeClass={isModal ? 'w-16 h-16 rounded-[20px]' : 'w-12 h-12 sm:w-[60px] sm:h-[60px] rounded-2xl sm:rounded-[18px]'}
+            />
           </div>
-          <div className="z-20 -mx-1.5 w-6 h-6 rounded-full bg-[#0A0A0A] border border-[#00D4FF]/60 text-[#00D4FF] text-xs font-extrabold flex items-center justify-center shadow-[0_0_12px_rgba(0,212,255,0.5)]">
+          <div className="z-20 -mx-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-[#0A0A0A] border border-[#00D4FF]/70 text-[#00D4FF] text-[10px] sm:text-xs font-extrabold flex items-center justify-center shadow-[0_0_12px_rgba(0,212,255,0.55)]">
             +
           </div>
-          <div className="transform rotate-6 -translate-x-2 transition-transform duration-300 group-hover:-translate-x-0.5 z-10">
-            <SingleSquircle iconKey={icons[1]} sizeClass="w-16 h-16 rounded-[20px]" />
+          <div className="transform rotate-6 -translate-x-1.5 transition-transform duration-300 group-hover:-translate-x-0.5 z-10">
+            <SingleSquircle
+              iconKey={icons[1]}
+              sizeClass={isModal ? 'w-16 h-16 rounded-[20px]' : 'w-12 h-12 sm:w-[60px] sm:h-[60px] rounded-2xl sm:rounded-[18px]'}
+            />
           </div>
         </div>
       </div>
@@ -634,13 +695,16 @@ export function ServiceArtwork({ icons = ['default'], compact = false }) {
   }
 
   return (
-    <div className="relative h-28 w-full flex items-center justify-center select-none">
+    <div className={`relative ${isModal ? 'h-28' : 'h-20 sm:h-24'} w-full flex items-center justify-center select-none`}>
       <div
-        className="absolute w-24 h-24 rounded-full blur-2xl opacity-80 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:scale-110"
+        className="absolute w-20 sm:w-24 h-20 sm:h-24 rounded-full blur-2xl opacity-80 pointer-events-none transition-all duration-500 group-hover:opacity-100 group-hover:scale-110"
         style={{ background: primary.glow }}
       />
-      <div className="relative z-10 transition-transform duration-300 group-hover:scale-105">
-        <SingleSquircle iconKey={icons[0]} sizeClass="w-20 h-20 rounded-[22px]" />
+      <div className="relative z-10 transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-0.5">
+        <SingleSquircle
+          iconKey={icons[0]}
+          sizeClass={isModal ? 'w-20 h-20 rounded-[22px]' : 'w-[60px] h-[60px] sm:w-[72px] sm:h-[72px] rounded-[18px] sm:rounded-[22px]'}
+        />
       </div>
     </div>
   );
