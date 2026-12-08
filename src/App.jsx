@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import {
   ShoppingCart,
   Search,
-  Sparkles,
   Flame,
   Tv,
   Film,
@@ -27,33 +26,37 @@ import {
   GalleryHorizontalEnd,
   Send,
 } from 'lucide-react';
-import { NovaStreamLogo, ServiceArtwork, SingleSquircle } from './components/ServiceArtwork';
+import {
+  NovaStreamLogo,
+  ServiceArtwork,
+  SingleSquircle,
+  inferBrandIconsFromIdOrName,
+} from './components/ServiceArtwork';
 
 /* ============================================================================
  * 1. CONFIGURACIÓN DEL SISTEMA (CONFIG - EDITABLE)
- * ============================================================================ */
+ * ============================================================================
+ * NOTA: EXCHANGE_RATE (1180) se mantiene únicamente para cálculos/referencia
+ * interna en código. Está estrictamente oculto al público en toda la tienda.
+ */
 export const CONFIG = {
   WHATSAPP_NUMBER: '584149647868',
-  EXCHANGE_RATE: 1180, // Tasa ref: 1.180 Bs/USDT
-  TELEGRAM_RESELLERS: 'https://t.me/TU_CANAL', // Reemplazar con tu canal de Telegram
-  GOOGLE_SHEET_CSV_URL: '', // Opcional: enlace CSV publicado de Google Sheets
+  EXCHANGE_RATE: 1180,
+  TELEGRAM_RESELLERS: 'https://t.me/TU_CANAL',
+  GOOGLE_SHEET_CSV_URL:
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vSs8IvX1h_yXA58GZsT1-d2n9FWQR3KEb7CEfmPg3aq0Qc1QLt30De2lxLhA2zJ8DoanC_v0l6BJZ2F/pub?gid=0&single=true&output=csv',
 };
 
 /* ============================================================================
- * 2. BANNERS DEL SLIDER SUPERIOR (PREPARADO PARA IMÁGENES HECHAS CON IA)
- * ============================================================================
- * Para colocar tus propios banners hechos con IA (recomendado 1200x500px o 16:7),
- * sube la imagen a la carpeta `public/banners/` (ej: `public/banners/oferta1.jpg`)
- * y escribe la ruta en `imageUrl: '/banners/oferta1.jpg'`.
- * Mientras `imageUrl` esté vacío (''), se muestra el banner visual 3D interactivo.
- */
+ * 2. BANNERS DEL SLIDER SUPERIOR (PREPARADO PARA IMÁGENES IA EN public/banners/)
+ * ============================================================================ */
 const PROMO_BANNERS = [
   {
     id: 'banner-cine-vip',
-    imageUrl: '', // Ej: '/banners/cine-vip-ia.jpg'
-    tag: 'COMBO ESTRELLA • 4K',
-    title: 'Cine VIP Total',
-    platforms: 'Netflix + Disney+ ESPN + Prime',
+    imageUrl: '', // Ej: '/banners/cine-vip.jpg'
+    tag: 'COMBO POPULAR • 4K',
+    title: 'Cine VIP',
+    platforms: 'Netflix Premium + Disney+ Premium + Prime Video',
     productId: 'combo-cine-vip',
     icons: ['netflix', 'disney', 'prime'],
     gradient: 'from-[#2A0810] via-[#0D1326] to-[#081A24]',
@@ -62,10 +65,10 @@ const PROMO_BANNERS = [
   },
   {
     id: 'banner-iptv-cine',
-    imageUrl: '', // Ej: '/banners/iptv-cine-ia.jpg'
-    tag: 'MÁS VENDIDO • EN VIVO + 4K',
+    imageUrl: '', // Ej: '/banners/iptv-cine.jpg'
+    tag: 'MÁS VENDIDO • TV + 4K',
     title: 'IPTV + Cine',
-    platforms: 'Flujo TV (+1.000 Canales) + Netflix',
+    platforms: 'Flujo TV (+1.000 canales) + Netflix Premium 4K',
     productId: 'combo-iptv-cine',
     icons: ['flujo', 'netflix'],
     gradient: 'from-[#261207] via-[#170D1C] to-[#091722]',
@@ -73,78 +76,84 @@ const PROMO_BANNERS = [
     ctaText: 'Lo Quiero',
   },
   {
-    id: 'banner-creador-master',
-    imageUrl: '', // Ej: '/banners/creador-ia.jpg'
-    tag: 'PACK CREADORES & IA',
-    title: 'Creador Máster',
-    platforms: 'CapCut Pro + Canva Pro + Gemini 18M',
-    productId: 'combo-creador-master',
-    icons: ['capcut', 'canva', 'gemini'],
-    gradient: 'from-[#180C2E] via-[#0D182E] to-[#071D24]',
-    accentGlow: 'rgba(139, 92, 246, 0.3)',
-    ctaText: 'Añadir Pack',
+    id: 'banner-f1-dazn',
+    imageUrl: '', // Ej: '/banners/deportes.jpg'
+    tag: 'DEPORTES EN VIVO • HD',
+    title: 'Formula 1 TV & Deportes',
+    platforms: 'Carreras en vivo, cámaras onboard y telemetría',
+    productId: 'formula-1',
+    icons: ['f1tv', 'dazn', 'disney'],
+    gradient: 'from-[#2B0709] via-[#12131F] to-[#081822]',
+    accentGlow: 'rgba(225, 6, 0, 0.3)',
+    ctaText: 'Añadir F1 TV',
   },
   {
-    id: 'banner-canva-lifetime',
+    id: 'banner-canva-pro',
     imageUrl: '', // Ej: '/banners/canva-ia.jpg'
     tag: 'DIRECTO A TU CORREO',
     title: 'Canva Pro Oficial',
-    platforms: 'Planes 1M, 3M, 6M, 1 Año y Lifetime',
+    platforms: 'Planes 1M, 3M, 6M, 1 Año, 2 Años y Lifetime',
     productId: 'canva-pro',
     icons: ['canva', 'gemini'],
     gradient: 'from-[#101935] via-[#140E29] to-[#071E26]',
     accentGlow: 'rgba(0, 212, 255, 0.3)',
-    ctaText: 'Ver Planes',
+    ctaText: 'Elegir Plan',
   },
 ];
-
-/* ============================================================================
- * GUÍA GOOGLE SHEETS CSV (OPCIONAL):
- * Columnas exactas fila 1: id, nombre, categoria, precio_usdt, disponible
- * 1) Sube `google-sheets-plantilla.csv` a Google Sheets.
- * 2) Ve a Archivo -> Compartir -> Publicar en la web -> Valores separados por comas (.csv).
- * 3) Pega el enlace en `CONFIG.GOOGLE_SHEET_CSV_URL`. Si queda vacío, usa el catálogo local.
- * ============================================================================ */
 
 const INDIVIDUAL_CATEGORIES = [
   { id: 'streaming', label: 'Streaming', icon: Film },
   { id: 'tv', label: 'TV en Vivo', icon: Tv },
   { id: 'musica', label: 'Música', icon: Music },
-  { id: 'diseno', label: 'Diseño', icon: Palette },
+  { id: 'diseno', label: 'Diseño y Edición', icon: Palette },
   { id: 'ia', label: 'IA', icon: Cpu },
 ];
 
 /* ============================================================================
- * CATÁLOGO OFICIAL NOVASTREAM (PRECIOS BASE EN USDT • TASA 1.180 Bs/USDT)
+ * 3. CATÁLOGO LOCAL DE RESPALDO (62 PRODUCTOS / VARIANTES EXACTOS EN BS)
+ * Los IDs coinciden 1 a 1 con las filas del CSV de Google Sheets.
  * ============================================================================ */
 const DEFAULT_CATALOG = [
-  // COMBOS AHORRO (10)
+  // ==================== COMBOS AHORRO (10) ====================
   {
     id: 'combo-cine-vip',
     name: 'Cine VIP',
-    shortList: 'Netflix + Disney+ + Prime',
-    subtitle: 'Netflix Premium + Disney+ Premium + Prime Video',
+    description: 'Netflix Premium + Disney+ Premium + Prime Video en 4K.',
     includes: [
       { label: 'Netflix Premium 4K', detail: 'Perfil privado • 30 días', icon: 'netflix' },
-      { label: 'Disney+ Premium (con ESPN)', detail: 'Deportes en vivo • 30 días', icon: 'disney' },
-      { label: 'Prime Video 4K', detail: 'Series y cine • 30 días', icon: 'prime' },
+      { label: 'Disney+ Premium (ESPN)', detail: 'Deportes en vivo • 30 días', icon: 'disney' },
+      { label: 'Prime Video 4K', detail: 'Series y películas • 30 días', icon: 'prime' },
     ],
     durationTag: '30 Días',
     category: 'combos',
     badge: 'Popular',
     badgeTone: 'cyan',
     icons: ['netflix', 'disney', 'prime'],
-    priceUsdt: 9.36, // 11.050 Bs
+    priceBs: 10000,
     available: true,
     whatsappTitle: 'Combo Cine VIP (Netflix Premium + Disney+ Premium + Prime Video)',
   },
   {
+    id: 'combo-duo-imparable',
+    name: 'Dúo Imparable',
+    description: 'Netflix Premium + Disney+ Premium con deportes en vivo.',
+    includes: [
+      { label: 'Netflix Premium 4K', detail: 'Perfil privado • 30 días', icon: 'netflix' },
+      { label: 'Disney+ Premium (ESPN)', detail: 'Deportes en vivo • 30 días', icon: 'disney' },
+    ],
+    durationTag: '30 Días',
+    category: 'combos',
+    icons: ['netflix', 'disney'],
+    priceBs: 8000,
+    available: true,
+    whatsappTitle: 'Combo Dúo Imparable (Netflix Premium + Disney+ Premium)',
+  },
+  {
     id: 'combo-iptv-cine',
     name: 'IPTV + Cine',
-    shortList: 'Flujo TV + Netflix 4K',
-    subtitle: 'Flujo TV + Netflix Premium',
+    description: 'Flujo TV (+1.000 canales) + Netflix Premium 4K.',
     includes: [
-      { label: 'Flujo TV HD', detail: '+1.000 canales y deportes • 30 días', icon: 'flujo' },
+      { label: 'Flujo TV HD', detail: '+1.000 canales en vivo • 30 días', icon: 'flujo' },
       { label: 'Netflix Premium 4K', detail: 'Perfil privado • 30 días', icon: 'netflix' },
     ],
     durationTag: '30 Días',
@@ -152,31 +161,14 @@ const DEFAULT_CATALOG = [
     badge: 'Más Vendido',
     badgeTone: 'emerald',
     icons: ['flujo', 'netflix'],
-    priceUsdt: 6.53, // 7.700 Bs
+    priceBs: 7000,
     available: true,
-    whatsappTitle: 'Combo IPTV + Cine (Flujo TV + Netflix Premium)',
-  },
-  {
-    id: 'combo-duo-imparable',
-    name: 'Dúo Imparable',
-    shortList: 'Netflix + Disney+ Premium',
-    subtitle: 'Netflix Premium + Disney+ Premium',
-    includes: [
-      { label: 'Netflix Premium 4K', detail: 'Perfil privado • 30 días', icon: 'netflix' },
-      { label: 'Disney+ Premium (con ESPN)', detail: 'Canales ESPN • 30 días', icon: 'disney' },
-    ],
-    durationTag: '30 Días',
-    category: 'combos',
-    icons: ['netflix', 'disney'],
-    priceUsdt: 7.84, // 9.250 Bs
-    available: true,
-    whatsappTitle: 'Combo Dúo Imparable (Netflix Premium + Disney+ Premium)',
+    whatsappTitle: 'Combo IPTV + Cine (Flujo TV + Netflix Premium 4K)',
   },
   {
     id: 'combo-total',
     name: 'Combo Total',
-    shortList: 'Flujo TV + Netflix + Disney+',
-    subtitle: 'Flujo TV + Netflix Premium + Disney+ Estándar',
+    description: 'Flujo TV + Netflix Premium + Disney+ Estándar.',
     includes: [
       { label: 'Flujo TV HD', detail: '+1.000 canales en vivo • 30 días', icon: 'flujo' },
       { label: 'Netflix Premium 4K', detail: 'Perfil privado • 30 días', icon: 'netflix' },
@@ -185,375 +177,516 @@ const DEFAULT_CATALOG = [
     durationTag: '30 Días',
     category: 'combos',
     icons: ['flujo', 'netflix', 'disney'],
-    priceUsdt: 8.69, // 10.250 Bs
+    priceBs: 9000,
     available: true,
     whatsappTitle: 'Combo Total (Flujo TV + Netflix Premium + Disney+ Estándar)',
   },
   {
     id: 'combo-entretenimiento-plus',
     name: 'Entretenimiento Plus',
-    shortList: 'Disney+ + Max + Paramount+',
-    subtitle: 'Disney+ Estándar + Max + Paramount+',
+    description: 'Disney+ Estándar + Max (HBO) + Paramount+.',
     includes: [
       { label: 'Disney+ Estándar', detail: 'Perfil privado • 30 días', icon: 'disney' },
-      { label: 'Max (HBO)', detail: 'Series y cine • 30 días', icon: 'max' },
-      { label: 'Paramount+', detail: 'Perfil privado • 30 días', icon: 'paramount' },
+      { label: 'Max (HBO)', detail: 'Cine, HBO y Champions • 30 días', icon: 'max' },
+      { label: 'Paramount+', detail: 'Series y cine • 30 días', icon: 'paramount' },
     ],
     durationTag: '30 Días',
     category: 'combos',
     icons: ['disney', 'max', 'paramount'],
-    priceUsdt: 6.91, // 8.150 Bs
+    priceBs: 7000,
     available: true,
     whatsappTitle: 'Combo Entretenimiento Plus (Disney+ Estándar + Max + Paramount+)',
   },
   {
     id: 'combo-creador-master',
     name: 'Creador Máster',
-    shortList: 'CapCut + Canva + Gemini 18M',
-    subtitle: 'CapCut Pro 1M + Canva Pro 1M + Gemini Pro 18M',
+    description: 'CapCut Pro (1M) + Canva Pro (1M) + Gemini Pro (18M).',
     includes: [
       { label: 'CapCut Pro', detail: 'Sin marca de agua • 1 Mes', icon: 'capcut' },
-      { label: 'Canva Pro a tu correo', detail: 'Cuenta personal • 1 Mes', icon: 'canva' },
+      { label: 'Canva Pro a tu correo', detail: 'Activación directa • 1 Mes', icon: 'canva' },
       { label: 'Gemini Pro IA', detail: 'Plan extendido • 18 Meses', icon: 'gemini' },
     ],
     durationTag: '1M + 18M',
     category: 'combos',
-    badge: 'Pro IA',
-    badgeTone: 'violet',
     icons: ['capcut', 'canva', 'gemini'],
-    priceUsdt: 9.49, // 11.200 Bs
+    priceBs: 12900,
     available: true,
     whatsappTitle: 'Combo Creador Máster (CapCut Pro 1M + Canva Pro 1M + Gemini Pro 18M)',
   },
   {
     id: 'combo-sonido-pro',
     name: 'Sonido Pro',
-    shortList: 'Spotify 3M + YouTube 1M',
-    subtitle: 'Spotify 3 Meses + YouTube Premium 1 Mes',
+    description: 'Spotify Premium (3 Meses) + YouTube Premium (1 Mes).',
     includes: [
       { label: 'Spotify Premium', detail: 'Sin anuncios • 3 Meses', icon: 'spotify' },
-      { label: 'YouTube Premium', detail: 'Videos + Music • 1 Mes', icon: 'youtube' },
+      { label: 'YouTube Premium', detail: 'Videos + YT Music • 1 Mes', icon: 'youtube' },
     ],
     durationTag: '3M + 1M',
     category: 'combos',
     icons: ['spotify', 'youtube'],
-    priceUsdt: 6.02, // 7.100 Bs
+    priceBs: 8500,
     available: true,
-    whatsappTitle: 'Combo Sonido Pro (Spotify 3 Meses + YouTube Premium 1 Mes)',
+    whatsappTitle: 'Combo Sonido Pro (Spotify Premium 3 Meses + YouTube Premium 1 Mes)',
   },
   {
     id: 'combo-noveleros',
     name: 'Noveleros',
-    shortList: 'DramaBox + ViX Premium',
-    subtitle: 'DramaBox + ViX Premium',
+    description: 'DramaBox + ViX Premium sin interrupciones.',
     includes: [
-      { label: 'DramaBox HD', detail: 'Miniseries completas • 30 días', icon: 'dramabox' },
-      { label: 'ViX Premium', detail: 'Novelas y deportes • 30 días', icon: 'vix' },
+      { label: 'DramaBox HD', detail: 'Dramas cortos completos • 30 días', icon: 'dramabox' },
+      { label: 'ViX Premium', detail: 'Novelas, cine y fútbol • 30 días', icon: 'vix' },
     ],
     durationTag: '30 Días',
     category: 'combos',
     icons: ['dramabox', 'vix'],
-    priceUsdt: 5.93, // 7.000 Bs
+    priceBs: 5500,
     available: true,
     whatsappTitle: 'Combo Noveleros (DramaBox + ViX Premium)',
   },
   {
     id: 'combo-anime-accion',
     name: 'Anime y Acción',
-    shortList: 'Crunchyroll + Prime Video',
-    subtitle: 'Crunchyroll Mega Fan + Prime Video',
+    description: 'Crunchyroll Mega Fan + Prime Video.',
     includes: [
       { label: 'Crunchyroll Mega Fan', detail: 'Simulcast sin anuncios • 30 días', icon: 'crunchyroll' },
-      { label: 'Prime Video 4K', detail: 'Perfil privado • 30 días', icon: 'prime' },
+      { label: 'Prime Video', detail: 'Series y cine HD • 30 días', icon: 'prime' },
     ],
     durationTag: '30 Días',
     category: 'combos',
     icons: ['crunchyroll', 'prime'],
-    priceUsdt: 3.05, // 3.600 Bs
+    priceBs: 3500,
     available: true,
     whatsappTitle: 'Combo Anime y Acción (Crunchyroll Mega Fan + Prime Video)',
   },
   {
     id: 'combo-duo-estudiantil',
     name: 'Dúo Estudiantil',
-    shortList: 'YouTube 1M + Canva Pro 1M',
-    subtitle: 'YouTube Premium 1M + Canva Pro 1M',
+    description: 'YouTube Premium (1M) + Canva Pro a tu correo (1M).',
     includes: [
-      { label: 'YouTube Premium', detail: 'Sin anuncios + Music • 1 Mes', icon: 'youtube' },
-      { label: 'Canva Pro a tu correo', detail: 'Activación directa • 1 Mes', icon: 'canva' },
+      { label: 'YouTube Premium', detail: 'Videos + YT Music • 1 Mes', icon: 'youtube' },
+      { label: 'Canva Pro a tu correo', detail: 'Activado en tu cuenta • 1 Mes', icon: 'canva' },
     ],
     durationTag: '1 Mes',
     category: 'combos',
     icons: ['youtube', 'canva'],
-    priceUsdt: 2.58, // 3.050 Bs
+    priceBs: 4100,
     available: true,
     whatsappTitle: 'Combo Dúo Estudiantil (YouTube Premium 1M + Canva Pro 1M)',
   },
 
-  // STREAMING (30 DÍAS) (13)
+  // ==================== STREAMING (30 DÍAS) (24) ====================
   {
-    id: 'netflix-premium',
+    id: 'netflix-4k',
     name: 'Netflix Premium',
-    shortMeta: 'Perfil 4K • 30 días',
-    subtitle: 'Perfil privado 4K Ultra HD sin caídas • 30 días de garantía',
+    description: 'Perfil privado 4K Ultra HD sin caídas.',
     durationTag: '30 Días',
     category: 'streaming',
-    badge: 'Top',
-    badgeTone: 'cyan',
     icons: ['netflix'],
-    priceUsdt: 4.11, // 4.850 Bs
+    priceBs: 4800,
     available: true,
     whatsappTitle: 'Netflix Premium 4K (30 días)',
   },
   {
     id: 'disney-premium',
     name: 'Disney+ Premium',
-    shortMeta: 'Con ESPN • 30 días',
-    subtitle: 'Incluye canales ESPN en vivo + todo Disney • 30 días',
+    description: 'Películas, series y todo el deporte de ESPN en vivo.',
     durationTag: '30 Días',
     category: 'streaming',
     icons: ['disney'],
-    priceUsdt: 3.81, // 4.500 Bs
+    priceBs: 4200,
     available: true,
     whatsappTitle: 'Disney+ Premium con ESPN (30 días)',
   },
   {
     id: 'disney-estandar',
     name: 'Disney+ Estándar',
-    shortMeta: 'Privado • 30 días',
-    subtitle: 'Series, películas y originales Disney+ • 30 días',
+    description: 'Catálogo completo de Disney, Pixar, Marvel y Star Wars.',
     durationTag: '30 Días',
     category: 'streaming',
     icons: ['disney'],
-    priceUsdt: 2.84, // 3.350 Bs
+    priceBs: 3000,
     available: true,
     whatsappTitle: 'Disney+ Estándar (30 días)',
   },
   {
     id: 'universal-plus',
     name: 'Universal+',
-    shortMeta: 'Privado • 30 días',
-    subtitle: 'Series exclusivas y estrenos Universal+ • 30 días',
+    description: 'Series exclusivas, cine y canales en vivo de Universal.',
     durationTag: '30 Días',
     category: 'streaming',
     icons: ['universal'],
-    priceUsdt: 4.03, // 4.750 Bs
+    priceBs: 3700,
     available: true,
     whatsappTitle: 'Universal+ (30 días)',
   },
   {
     id: 'dramabox',
     name: 'DramaBox',
-    shortMeta: 'Full HD • 30 días',
-    subtitle: 'Acceso completo a dramas y miniseries • 30 días',
+    description: 'Series verticales y dramas cortos completos en HD.',
     durationTag: '30 Días',
     category: 'streaming',
     icons: ['dramabox'],
-    priceUsdt: 5.0, // 5.900 Bs
+    priceBs: 4900,
     available: true,
     whatsappTitle: 'DramaBox (30 días)',
   },
   {
     id: 'max-hbo',
     name: 'Max (HBO)',
-    shortMeta: '4K Privado • 30 días',
-    subtitle: 'Catálogo HBO, Warner y estrenos • 30 días',
+    description: 'Estrenos de cine, series originales de HBO y Champions.',
     durationTag: '30 Días',
     category: 'streaming',
     icons: ['max'],
-    priceUsdt: 2.29, // 2.700 Bs
+    priceBs: 2400,
     available: true,
     whatsappTitle: 'Max (HBO) (30 días)',
   },
   {
-    id: 'crunchyroll-megafan',
+    id: 'crunchyroll',
     name: 'Crunchyroll Mega Fan',
-    shortMeta: 'Mega Fan • 30 días',
-    subtitle: 'Anime sin anuncios y modo offline • 30 días',
+    description: 'Anime en simulcast sin anuncios y en alta definición.',
     durationTag: '30 Días',
     category: 'streaming',
     icons: ['crunchyroll'],
-    priceUsdt: 2.12, // 2.500 Bs
+    priceBs: 2500,
     available: true,
     whatsappTitle: 'Crunchyroll Mega Fan (30 días)',
   },
   {
-    id: 'apple-tv-plus',
+    id: 'apple-tv',
     name: 'Apple TV+',
-    shortMeta: '4K HDR • 30 días',
-    subtitle: 'Series y películas Apple Originals • 30 días',
+    description: 'Producciones originales Apple Originals en calidad 4K HDR.',
     durationTag: '30 Días',
     category: 'streaming',
     icons: ['appletv'],
-    priceUsdt: 2.2, // 2.600 Bs
+    priceBs: 2500,
     available: true,
     whatsappTitle: 'Apple TV+ (30 días)',
   },
   {
     id: 'viki-rakuten',
     name: 'Viki Rakuten',
-    shortMeta: 'K-Dramas • 30 días',
-    subtitle: 'Doramas y cine asiático sin anuncios • 30 días',
+    description: 'Doramas coreanos y asiáticos con subtítulos en español.',
     durationTag: '30 Días',
     category: 'streaming',
     icons: ['viki'],
-    priceUsdt: 2.03, // 2.400 Bs
+    priceBs: 2400,
     available: true,
     whatsappTitle: 'Viki Rakuten (30 días)',
   },
   {
     id: 'prime-video',
     name: 'Prime Video',
-    shortMeta: '4K Privado • 30 días',
-    subtitle: 'Amazon Originals, películas y series • 30 días',
+    description: 'Películas, series Amazon Originals y envío de contenido HD.',
     durationTag: '30 Días',
     category: 'streaming',
     icons: ['prime'],
-    priceUsdt: 2.03, // 2.400 Bs
+    priceBs: 2200,
     available: true,
     whatsappTitle: 'Prime Video (30 días)',
   },
   {
     id: 'paramount-plus',
     name: 'Paramount+',
-    shortMeta: 'Privado • 30 días',
-    subtitle: 'Cine y series exclusivas Paramount+ • 30 días',
+    description: 'Cine de taquilla, series exclusivas y fútbol en vivo.',
     durationTag: '30 Días',
     category: 'streaming',
     icons: ['paramount'],
-    priceUsdt: 2.2, // 2.600 Bs
+    priceBs: 2400,
     available: true,
     whatsappTitle: 'Paramount+ (30 días)',
   },
   {
     id: 'vix-premium',
     name: 'ViX Premium',
-    shortMeta: 'Sin anuncios • 30 días',
-    subtitle: 'Novelas, películas y fútbol en vivo • 30 días',
+    description: 'Novelas, series en español, cine y fútbol en vivo.',
     durationTag: '30 Días',
     category: 'streaming',
     icons: ['vix'],
-    priceUsdt: 1.53, // 1.800 Bs
+    priceBs: 1800,
     available: true,
     whatsappTitle: 'ViX Premium (30 días)',
   },
   {
-    id: 'stella-tv',
-    name: 'Stella TV',
-    shortMeta: 'Estable • 30 días',
-    subtitle: 'Entretenimiento digital variado • 30 días',
+    id: 'atresplayer',
+    name: 'Atresplayer',
+    description: 'Series españolas, programas y canales de Atresmedia.',
     durationTag: '30 Días',
     category: 'streaming',
-    icons: ['stella'],
-    priceUsdt: 1.02, // 1.200 Bs
+    icons: ['atresplayer'],
+    priceBs: 3600,
     available: true,
-    whatsappTitle: 'Stella TV (30 días)',
+    whatsappTitle: 'Atresplayer (30 días)',
+  },
+  {
+    id: 'dazn',
+    name: 'DAZN',
+    description: 'Boxeo, MMA, fútbol europeo y deportes en vivo.',
+    durationTag: '30 Días',
+    category: 'streaming',
+    icons: ['dazn'],
+    priceBs: 4400,
+    available: true,
+    whatsappTitle: 'DAZN (30 días)',
+  },
+  {
+    id: 'flixole',
+    name: 'FlixOlé',
+    description: 'El mayor catálogo de cine español y clásicos restaurados.',
+    durationTag: '30 Días',
+    category: 'streaming',
+    icons: ['flixole'],
+    priceBs: 3500,
+    available: true,
+    whatsappTitle: 'FlixOlé (30 días)',
+  },
+  {
+    id: 'gagaoolala',
+    name: 'GagaOOLala',
+    description: 'Cine y series asiáticas e internacionales LGBTQ+.',
+    durationTag: '30 Días',
+    category: 'streaming',
+    icons: ['gagaoolala'],
+    priceBs: 3500,
+    available: true,
+    whatsappTitle: 'GagaOOLala (30 días)',
+  },
+  {
+    id: 'formula-1',
+    name: 'Formula 1 TV',
+    description: 'Todas las carreras en vivo, cámaras onboard y telemetría.',
+    durationTag: '30 Días',
+    category: 'streaming',
+    icons: ['f1tv'],
+    priceBs: 7000,
+    available: true,
+    whatsappTitle: 'Formula 1 TV (30 días)',
+  },
+  {
+    id: 'passionflix',
+    name: 'Passionflix',
+    description: 'Películas y series románticas basadas en best-sellers.',
+    durationTag: '30 Días',
+    category: 'streaming',
+    icons: ['passionflix'],
+    priceBs: 3600,
+    available: true,
+    whatsappTitle: 'Passionflix (30 días)',
+  },
+  {
+    id: 'peacock',
+    name: 'Peacock',
+    description: 'Cine de Universal, series de NBC y deportes en vivo.',
+    durationTag: '30 Días',
+    category: 'streaming',
+    icons: ['peacock'],
+    priceBs: 4000,
+    available: true,
+    whatsappTitle: 'Peacock (30 días)',
+  },
+  {
+    id: 'plex',
+    name: 'Plex',
+    description: 'Películas, series bajo demanda y canales en vivo gratis de anuncios.',
+    durationTag: '30 Días',
+    category: 'streaming',
+    icons: ['plex'],
+    priceBs: 2500,
+    available: true,
+    whatsappTitle: 'Plex (30 días)',
+  },
+  {
+    id: 'youku',
+    name: 'Youku',
+    description: 'Dramas chinos, variedades y anime asiático en HD.',
+    durationTag: '30 Días',
+    category: 'streaming',
+    icons: ['youku'],
+    priceBs: 3500,
+    available: true,
+    whatsappTitle: 'Youku (30 días)',
+  },
+  {
+    id: 'mangotv',
+    name: 'MangoTV',
+    description: 'Reality shows, dramas y entretenimiento asiático exclusivo.',
+    durationTag: '30 Días',
+    category: 'streaming',
+    icons: ['mangotv'],
+    priceBs: 4400,
+    available: true,
+    whatsappTitle: 'MangoTV (30 días)',
+  },
+  {
+    id: 'iqiyi',
+    name: 'iQIYI',
+    description: 'K-Dramas, C-Dramas y anime asiático en alta definición.',
+    durationTag: '30 Días',
+    category: 'streaming',
+    icons: ['iqiyi'],
+    priceBs: 3500,
+    available: true,
+    whatsappTitle: 'iQIYI (30 días)',
+  },
+  {
+    id: 'kocowa',
+    name: 'Kocowa',
+    description: 'Programas de variedades, K-Pop y dramas coreanos al día.',
+    durationTag: '30 Días',
+    category: 'streaming',
+    icons: ['kocowa'],
+    priceBs: 3500,
+    available: true,
+    whatsappTitle: 'Kocowa (30 días)',
   },
 
-  // TV EN VIVO (3)
+  // ==================== TV EN VIVO (30 DÍAS) (3) ====================
   {
     id: 'flujo-tv',
     name: 'Flujo TV',
-    shortMeta: '+1.000 canales • 30d',
-    subtitle: '30 días • +1.000 canales en vivo, cine y deportes',
+    description: '+1.000 canales en vivo, deportes PPV, películas y series.',
     durationTag: '30 Días',
     category: 'tv',
-    badge: 'Deportes',
-    badgeTone: 'emerald',
     icons: ['flujo'],
-    priceUsdt: 2.5, // 2.950 Bs
+    priceBs: 3200,
     available: true,
     whatsappTitle: 'Flujo TV (30 días)',
   },
   {
     id: 'tele-latino',
     name: 'Tele Latino',
-    shortMeta: 'TV + Cine • 30 días',
-    subtitle: '30 días • Canales latinos en vivo, series y películas',
+    description: 'Televisión en vivo internacional, deportes y cine.',
     durationTag: '30 Días',
     category: 'tv',
     icons: ['telelatino'],
-    priceUsdt: 2.5, // 2.950 Bs
+    priceBs: 3200,
     available: true,
     whatsappTitle: 'Tele Latino (30 días)',
   },
   {
     id: 'oleada-tv',
     name: 'Oleada TV',
-    shortMeta: 'Señal HD • 30 días',
-    subtitle: '30 días • Señal estable HD para Smart TV y celular',
+    description: 'Señal estable HD con canales latinos, deportivos y cine.',
     durationTag: '30 Días',
     category: 'tv',
     icons: ['oleada'],
-    priceUsdt: 2.5, // 2.950 Bs
+    priceBs: 3200,
     available: true,
     whatsappTitle: 'Oleada TV (30 días)',
   },
 
-  // MÚSICA (3)
+  // ==================== MÚSICA (5 TARJETAS / 9 FILAS CSV) ====================
   {
     id: 'youtube-premium',
-    name: 'YouTube Premium',
-    shortMeta: 'Video + Music • 1 Mes',
-    subtitle: 'YouTube sin anuncios + YouTube Music • 1 Mes',
-    durationTag: '1 Mes',
+    name: 'YouTube Premium (Correo personal)',
+    description: 'Videos sin anuncios, reproducción en segundo plano y YT Music.',
+    durationTag: 'Multi-Plan',
     category: 'musica',
     icons: ['youtube'],
-    priceUsdt: 2.03, // 2.400 Bs
     available: true,
-    whatsappTitle: 'YouTube Premium (1 Mes)',
+    variants: [
+      {
+        id: 'youtube-1m',
+        label: '1 Mes',
+        shortLabel: '1 Mes',
+        priceBs: 3000,
+        available: true,
+        whatsappTitle: 'YouTube Premium Correo personal (1 Mes)',
+      },
+      {
+        id: 'youtube-3m',
+        label: '3 Meses',
+        shortLabel: '3 Meses',
+        priceBs: 7500,
+        available: true,
+        whatsappTitle: 'YouTube Premium Correo personal (3 Meses)',
+      },
+    ],
   },
   {
     id: 'spotify-premium',
     name: 'Spotify Premium',
-    shortMeta: 'Sin anuncios • Offline',
-    subtitle: 'Música sin anuncios y descargas offline',
+    description: 'Música sin anuncios, descargas offline y audio de alta calidad.',
     durationTag: 'Multi-Plan',
     category: 'musica',
     icons: ['spotify'],
     available: true,
     variants: [
       {
-        id: 'spotify-1m',
-        label: '1 Mes',
-        shortLabel: '1M',
-        priceUsdt: 2.5, // 2.950 Bs
+        id: 'spotify-nueva-1m',
+        label: 'Cuenta nueva 1 Mes',
+        shortLabel: 'Nueva 1M',
+        priceBs: 3500,
         available: true,
-        whatsappTitle: 'Spotify Premium (1 Mes)',
+        whatsappTitle: 'Spotify Premium Cuenta nueva (1 Mes)',
       },
       {
-        id: 'spotify-3m',
-        label: '3 Meses',
-        shortLabel: '3M',
-        priceUsdt: 5.5, // 6.500 Bs
+        id: 'spotify-propia-1m',
+        label: 'A tu cuenta 1 Mes',
+        shortLabel: 'Tu cuenta 1M',
+        priceBs: 4400,
         available: true,
-        whatsappTitle: 'Spotify Premium (3 Meses)',
+        whatsappTitle: 'Spotify Premium a tu cuenta (1 Mes)',
+      },
+      {
+        id: 'spotify-nueva-3m',
+        label: 'Cuenta nueva 3 Meses',
+        shortLabel: 'Nueva 3M',
+        priceBs: 7000,
+        available: true,
+        whatsappTitle: 'Spotify Premium Cuenta nueva (3 Meses)',
+      },
+      {
+        id: 'spotify-propia-3m',
+        label: 'A correo personal 3 Meses',
+        shortLabel: 'Tu correo 3M',
+        priceBs: 11000,
+        available: true,
+        whatsappTitle: 'Spotify Premium a correo personal (3 Meses)',
       },
     ],
   },
   {
     id: 'apple-music',
-    name: 'Apple Music',
-    shortMeta: 'Lossless • 1 Mes',
-    subtitle: 'Audio Lossless y Dolby Atmos • 1 Mes',
+    name: 'Apple Music (1 Mes)',
+    description: 'Audio espacial Dolby Atmos y catálogo sin pérdida (Lossless).',
     durationTag: '1 Mes',
     category: 'musica',
     icons: ['applemusic'],
-    priceUsdt: 4.83, // 5.700 Bs
+    priceBs: 4000,
     available: true,
     whatsappTitle: 'Apple Music (1 Mes)',
   },
+  {
+    id: 'deezer',
+    name: 'Deezer (1 Mes)',
+    description: 'Música en alta fidelidad HiFi y playlists personalizadas.',
+    durationTag: '1 Mes',
+    category: 'musica',
+    icons: ['deezer'],
+    priceBs: 4000,
+    available: true,
+    whatsappTitle: 'Deezer (1 Mes)',
+  },
+  {
+    id: 'tidal',
+    name: 'Tidal (1 Mes)',
+    description: 'Sonido de estudio Máster/HiFi sin anuncios ni interrupciones.',
+    durationTag: '1 Mes',
+    category: 'musica',
+    icons: ['tidal'],
+    priceBs: 4000,
+    available: true,
+    whatsappTitle: 'Tidal (1 Mes)',
+  },
 
-  // DISEÑO Y EDICIÓN (4)
+  // ==================== DISEÑO Y EDICIÓN (4 TARJETAS / 9 FILAS CSV) ====================
   {
     id: 'canva-pro',
-    name: 'Canva Pro',
-    shortMeta: 'A tu correo personal',
-    subtitle: 'Activación directa a tu correo • Kit Pro e IA',
+    name: 'Canva Pro (A tu correo)',
+    description: 'Plantillas premium, quitafondos IA y kit de marca activado en tu cuenta.',
     durationTag: 'Multi-Plan',
     category: 'diseno',
-    badge: 'Top',
-    badgeTone: 'emerald',
     icons: ['canva'],
     available: true,
     variants: [
@@ -561,151 +694,124 @@ const DEFAULT_CATALOG = [
         id: 'canva-1m',
         label: '1 Mes',
         shortLabel: '1M',
-        priceUsdt: 1.1, // 1.300 Bs
+        priceBs: 2000,
         available: true,
-        whatsappTitle: 'Canva Pro 1M (a tu correo)',
+        whatsappTitle: 'Canva Pro a tu correo (1 Mes)',
       },
       {
         id: 'canva-3m',
         label: '3 Meses',
         shortLabel: '3M',
-        priceUsdt: 1.91, // 2.250 Bs
+        priceBs: 3000,
         available: true,
-        whatsappTitle: 'Canva Pro 3M (a tu correo)',
+        whatsappTitle: 'Canva Pro a tu correo (3 Meses)',
       },
       {
         id: 'canva-6m',
         label: '6 Meses',
         shortLabel: '6M',
-        priceUsdt: 3.01, // 3.550 Bs
+        priceBs: 4500,
         available: true,
-        whatsappTitle: 'Canva Pro 6M (a tu correo)',
+        whatsappTitle: 'Canva Pro a tu correo (6 Meses)',
       },
       {
-        id: 'canva-1y',
+        id: 'canva-1a',
         label: '1 Año',
         shortLabel: '1 Año',
-        priceUsdt: 3.52, // 4.150 Bs
+        priceBs: 5500,
         available: true,
-        whatsappTitle: 'Canva Pro 1 Año (a tu correo)',
+        whatsappTitle: 'Canva Pro a tu correo (1 Año)',
       },
       {
-        id: 'canva-2y',
+        id: 'canva-2a',
         label: '2 Años',
         shortLabel: '2 Años',
-        priceUsdt: 4.53, // 5.350 Bs
+        priceBs: 7500,
         available: true,
-        whatsappTitle: 'Canva Pro 2 Años (a tu correo)',
+        whatsappTitle: 'Canva Pro a tu correo (2 Años)',
       },
       {
         id: 'canva-lifetime',
         label: 'Lifetime',
-        shortLabel: 'Life',
-        priceUsdt: 20.0, // 23.600 Bs
+        shortLabel: 'Lifetime',
+        priceBs: 20000,
         available: true,
-        whatsappTitle: 'Canva Pro Lifetime (a tu correo)',
+        whatsappTitle: 'Canva Pro a tu correo (Lifetime)',
       },
     ],
   },
   {
-    id: 'capcut-pro',
-    name: 'CapCut Pro',
-    shortMeta: 'Sin marca de agua',
-    subtitle: 'Edición 4K profesional y efectos IA sin marca de agua',
-    durationTag: 'Multi-Plan',
+    id: 'capcut-1m',
+    name: 'CapCut Pro (1 Mes)',
+    description: 'Efectos Pro, subtítulos automáticos y exportación sin marca de agua.',
+    durationTag: '1 Mes',
     category: 'diseno',
     icons: ['capcut'],
+    priceBs: 4700,
     available: true,
-    variants: [
-      {
-        id: 'capcut-1m',
-        label: '1 Mes',
-        shortLabel: '1M',
-        priceUsdt: 4.53, // 5.350 Bs
-        available: true,
-        whatsappTitle: 'CapCut Pro (1 Mes)',
-      },
-      {
-        id: 'capcut-1y',
-        label: '1 Año',
-        shortLabel: '1 Año',
-        priceUsdt: 70.0, // 82.600 Bs
-        available: true,
-        whatsappTitle: 'CapCut Pro (1 Año)',
-      },
-    ],
+    whatsappTitle: 'CapCut Pro (1 Mes)',
   },
   {
-    id: 'adobe-cc',
-    name: 'Adobe Creative Cloud',
-    shortMeta: 'Suite Completa • 1M',
-    subtitle: 'Photoshop, Illustrator, Premiere, After Effects +20 apps • 1 Mes',
+    id: 'adobe-cc-1m',
+    name: 'Adobe Creative Cloud Completo (1 Mes)',
+    description: 'Acceso a Photoshop, Premiere, Illustrator, After Effects y más.',
     durationTag: '1 Mes',
     category: 'diseno',
     icons: ['adobecc'],
-    priceUsdt: 18.01, // 21.250 Bs
+    priceBs: 21250,
     available: true,
     whatsappTitle: 'Adobe Creative Cloud Completo (1 Mes)',
   },
   {
-    id: 'adobe-express',
-    name: 'Adobe Express',
-    shortMeta: 'Plan 3 Meses',
-    subtitle: 'Plantillas premium y Adobe Firefly IA • 3 Meses',
+    id: 'adobe-express-3m',
+    name: 'Adobe Express (3 Meses)',
+    description: 'Diseño rápido para redes sociales con recursos premium incluidos.',
     durationTag: '3 Meses',
     category: 'diseno',
     icons: ['adobeexpress'],
-    priceUsdt: 5.0, // 5.900 Bs
+    priceBs: 5900,
     available: true,
     whatsappTitle: 'Adobe Express (3 Meses)',
   },
 
-  // INTELIGENCIA ARTIFICIAL (4)
+  // ==================== INTELIGENCIA ARTIFICIAL (4 TARJETAS / 7 FILAS CSV) ====================
   {
     id: 'chatgpt-plus',
-    name: 'ChatGPT Plus',
-    shortMeta: 'OpenAI Pro • 1 Mes',
-    subtitle: 'Modelos avanzados OpenAI, imágenes y archivos • 1 Mes',
+    name: 'ChatGPT Plus (1 Mes)',
+    description: 'Acceso prioritario a modelos avanzados, análisis de archivos e imágenes.',
     durationTag: '1 Mes',
     category: 'ia',
-    badge: 'Top IA',
-    badgeTone: 'cyan',
     icons: ['chatgpt'],
-    priceUsdt: 6.53, // 7.700 Bs
+    priceBs: 6700,
     available: true,
     whatsappTitle: 'ChatGPT Plus (1 Mes)',
   },
   {
     id: 'claude-pro',
-    name: 'Claude Pro',
-    shortMeta: 'Anthropic • 1 Mes',
-    subtitle: 'Máxima potencia en redacción, código y análisis • 1 Mes',
+    name: 'Claude Pro (1 Mes)',
+    description: 'Redacción avanzada, programación y análisis profundo de documentos.',
     durationTag: '1 Mes',
     category: 'ia',
     icons: ['claude'],
-    priceUsdt: 20.0, // 23.600 Bs
+    priceBs: 23600,
     available: true,
     whatsappTitle: 'Claude Pro (1 Mes)',
   },
   {
     id: 'gemini-pro-18m',
-    name: 'Gemini Pro 18M',
-    shortMeta: 'Plan 18 Meses',
-    subtitle: 'IA avanzada de Google • Suscripción extendida de 18 Meses',
+    name: 'Gemini Pro (18 Meses)',
+    description: 'IA avanzada de Google con integración en Workspace y almacenamiento.',
     durationTag: '18 Meses',
     category: 'ia',
-    badge: '18 Meses',
-    badgeTone: 'cyan',
     icons: ['gemini'],
-    priceUsdt: 6.53, // 7.700 Bs
+    priceBs: 9000,
     available: true,
     whatsappTitle: 'Gemini Pro (18 Meses)',
   },
   {
     id: 'gemini-plus',
     name: 'Gemini Plus',
-    shortMeta: 'Multimodal Google',
-    subtitle: 'Acceso avanzado Gemini Plus • Elige tu duración',
+    description: 'Potencia extra de IA de Google para tareas, estudio y creación.',
     durationTag: 'Multi-Plan',
     category: 'ia',
     icons: ['gemini'],
@@ -714,54 +820,42 @@ const DEFAULT_CATALOG = [
       {
         id: 'gemini-plus-1m',
         label: '1 Mes',
-        shortLabel: '1M',
-        priceUsdt: 2.2, // 2.600 Bs
+        shortLabel: '1 Mes',
+        priceBs: 1500,
         available: true,
         whatsappTitle: 'Gemini Plus (1 Mes)',
       },
       {
         id: 'gemini-plus-3m',
         label: '3 Meses',
-        shortLabel: '3M',
-        priceUsdt: 5.0, // 5.900 Bs
+        shortLabel: '3 Meses',
+        priceBs: 3900,
         available: true,
         whatsappTitle: 'Gemini Plus (3 Meses)',
       },
       {
         id: 'gemini-plus-6m',
         label: '6 Meses',
-        shortLabel: '6M',
-        priceUsdt: 8.01, // 9.450 Bs
+        shortLabel: '6 Meses',
+        priceBs: 6000,
         available: true,
         whatsappTitle: 'Gemini Plus (6 Meses)',
       },
       {
         id: 'gemini-plus-12m',
         label: '12 Meses',
-        shortLabel: '12M',
-        priceUsdt: 12.03, // 14.200 Bs
+        shortLabel: '12 Meses',
+        priceBs: 7000,
         available: true,
         whatsappTitle: 'Gemini Plus (12 Meses)',
-      },
-      {
-        id: 'gemini-plus-18m',
-        label: '18 Meses',
-        shortLabel: '18M',
-        priceUsdt: 15.0, // 17.700 Bs
-        available: true,
-        whatsappTitle: 'Gemini Plus (18 Meses)',
       },
     ],
   },
 ];
 
 /* ============================================================================
- * UTILIDADES MATEMÁTICAS Y SINCRONIZACIÓN CSV
+ * 4. UTILIDADES DE FORMATO Y MOTOR CSV EN TIEMPO REAL (GOOGLE SHEETS)
  * ============================================================================ */
-function calculateBsPrice(priceUsdt, exchangeRate) {
-  const raw = Number(priceUsdt || 0) * Number(exchangeRate || CONFIG.EXCHANGE_RATE);
-  return Math.round(raw / 50) * 50;
-}
 
 function formatBs(value) {
   const rounded = Math.round(Number(value || 0));
@@ -770,6 +864,60 @@ function formatBs(value) {
 
 function generateOrderId() {
   return `#NS-${Math.floor(100000 + Math.random() * 900000)}`;
+}
+
+/**
+ * Limpia cualquier formato de moneda en `precio_bs` (ej: "Bs. 4.800,00", "4.800", "4800")
+ * convirtiéndolo de forma exacta a número entero (4800).
+ */
+export function parsePrecioBs(raw) {
+  if (typeof raw === 'number' && !Number.isNaN(raw)) {
+    return Math.round(raw);
+  }
+  const str = String(raw || '').trim();
+  if (!str) return null;
+
+  // Extraer únicamente dígitos, puntos y comas, limpiando "Bs." o espacios iniciales
+  const numeric = str.replace(/[^0-9.,]/g, '').replace(/^[.,]+|[.,]+$/g, '');
+  if (!numeric) return null;
+
+  let normalized = numeric;
+
+  if (numeric.includes(',') && numeric.includes('.')) {
+    if (numeric.lastIndexOf(',') > numeric.lastIndexOf('.')) {
+      // Formato venezolano/español: "4.800,00" o "21.250,50"
+      normalized = numeric.replace(/\./g, '').replace(',', '.');
+    } else {
+      // Formato anglosajón: "4,800.00"
+      normalized = numeric.replace(/,/g, '');
+    }
+  } else if (numeric.includes(',')) {
+    // Si termina en ,0 o ,00 es separador decimal ("4800,00"); si tiene 3 dígitos ("4,800") es miles
+    if (/,\d{1,2}$/.test(numeric)) {
+      normalized = numeric.replace(',', '.');
+    } else {
+      normalized = numeric.replace(/,/g, '');
+    }
+  } else if (numeric.includes('.')) {
+    // Si tiene patrón de miles ("4.800" o "1.250.000") quitar puntos; si es ".00" dejar decimal
+    if (/^\d{1,3}(\.\d{3})+$/.test(numeric)) {
+      normalized = numeric.replace(/\./g, '');
+    }
+  }
+
+  const parsed = parseFloat(normalized);
+  return !Number.isNaN(parsed) && parsed > 0 ? Math.round(parsed) : null;
+}
+
+/**
+ * Evita mostrar errores de fórmula de Google Sheets (ej. "#ERROR!" cuando una celda inicia con "+")
+ */
+function sanitizeDescription(rawDesc, fallbackDesc = '') {
+  const trimmed = String(rawDesc || '').trim();
+  if (!trimmed || /^#[A-Z0-9/¿?¡!]+$/i.test(trimmed) || trimmed.startsWith('#ERROR')) {
+    return fallbackDesc;
+  }
+  return trimmed;
 }
 
 function splitCsvLine(line, delimiter = ',') {
@@ -821,108 +969,142 @@ function normalizeSheetCategory(rawCat) {
   return 'streaming';
 }
 
-function applyGoogleSheetCsv(csvText, baseCatalog, baseRate) {
+/**
+ * Sincroniza el CSV de Google Sheets (`id, nombre, categoria, descripcion, precio_bs, disponible`)
+ * sobre el catálogo agrupado local, soportando actualización de precios, textos, stock y filas nuevas.
+ */
+export function applyGoogleSheetCsv(csvText, baseCatalog) {
   const lines = csvText
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter(Boolean);
 
-  if (lines.length < 2) return { catalog: baseCatalog, rate: baseRate };
+  if (lines.length < 2) return baseCatalog;
 
   const delimiter = lines[0].includes(';') && !lines[0].includes(',') ? ';' : ',';
   const headers = splitCsvLine(lines[0], delimiter).map((h) =>
-    h.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim()
+    h
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim()
   );
 
   const idxId = headers.indexOf('id');
   const idxNombre = headers.indexOf('nombre');
   const idxCategoria = headers.indexOf('categoria');
-  const idxPrecio = headers.indexOf('precio_usdt');
+  const idxDescripcion = headers.indexOf('descripcion');
+  const idxPrecioBs = headers.indexOf('precio_bs');
+  const idxPrecioUsdt = headers.indexOf('precio_usdt');
   const idxDisponible = headers.indexOf('disponible');
 
-  if (idxId === -1 || idxPrecio === -1) return { catalog: baseCatalog, rate: baseRate };
+  if (idxId === -1 || (idxPrecioBs === -1 && idxPrecioUsdt === -1)) {
+    return baseCatalog;
+  }
 
-  let updatedRate = baseRate;
   const rowMap = new Map();
 
+  // Ignorar fila 1 (encabezados) y procesar todas las filas de productos
   for (let i = 1; i < lines.length; i += 1) {
     const cols = splitCsvLine(lines[i], delimiter);
     const id = (cols[idxId] || '').trim();
-    if (!id) continue;
+    if (!id || ['TASA', 'EXCHANGE_RATE', 'CONFIG_TASA'].includes(id.toUpperCase())) continue;
 
-    const rawPrice = String(cols[idxPrecio] || '').replace(',', '.').replace(/[^0-9.]/g, '');
-    const parsedPrice = parseFloat(rawPrice);
+    let priceBs = idxPrecioBs !== -1 ? parsePrecioBs(cols[idxPrecioBs]) : null;
+    if (priceBs === null && idxPrecioUsdt !== -1) {
+      const usdtVal = parseFloat(String(cols[idxPrecioUsdt] || '').replace(',', '.'));
+      if (!Number.isNaN(usdtVal) && usdtVal > 0) {
+        priceBs = Math.round((usdtVal * CONFIG.EXCHANGE_RATE) / 50) * 50;
+      }
+    }
+
     const available = idxDisponible !== -1 ? parseAvailableFlag(cols[idxDisponible]) : true;
     const nombre = idxNombre !== -1 ? (cols[idxNombre] || '').trim() : '';
     const categoria = idxCategoria !== -1 ? (cols[idxCategoria] || '').trim() : '';
-
-    if (['TASA', 'EXCHANGE_RATE', 'CONFIG_TASA'].includes(id.toUpperCase())) {
-      if (!Number.isNaN(parsedPrice) && parsedPrice > 0) updatedRate = parsedPrice;
-      continue;
-    }
+    const descripcion = idxDescripcion !== -1 ? (cols[idxDescripcion] || '').trim() : '';
 
     rowMap.set(id, {
       id,
       nombre,
       categoria,
-      priceUsdt: !Number.isNaN(parsedPrice) && parsedPrice > 0 ? parsedPrice : null,
+      descripcion,
+      priceBs,
       available,
     });
   }
 
+  if (rowMap.size === 0) return baseCatalog;
+
   const knownIds = new Set();
+
   const mergedCatalog = baseCatalog.map((product) => {
     knownIds.add(product.id);
+
     if (product.variants && product.variants.length > 0) {
-      const parentOverride = rowMap.get(product.id);
+      const parentRow = rowMap.get(product.id);
       const updatedVariants = product.variants.map((variant) => {
         knownIds.add(variant.id);
         const vRow = rowMap.get(variant.id);
         if (!vRow) return variant;
+
         return {
           ...variant,
-          priceUsdt: vRow.priceUsdt !== null ? vRow.priceUsdt : variant.priceUsdt,
-          available: parentOverride && !parentOverride.available ? false : vRow.available,
+          priceBs: vRow.priceBs !== null ? vRow.priceBs : variant.priceBs,
+          description: sanitizeDescription(vRow.descripcion, ''),
+          whatsappTitle: vRow.nombre || variant.whatsappTitle,
+          available: parentRow && !parentRow.available ? false : vRow.available,
         };
       });
-      const anyAvail = updatedVariants.some((v) => v.available);
+
+      const anyVariantAvailable = updatedVariants.some((v) => v.available);
+
       return {
         ...product,
-        name: parentOverride && parentOverride.nombre ? parentOverride.nombre : product.name,
-        available: parentOverride ? parentOverride.available && anyAvail : anyAvail,
+        name: parentRow && parentRow.nombre ? parentRow.nombre : product.name,
+        description:
+          parentRow && parentRow.descripcion
+            ? sanitizeDescription(parentRow.descripcion, product.description)
+            : product.description,
+        available: parentRow ? parentRow.available && anyVariantAvailable : anyVariantAvailable,
         variants: updatedVariants,
       };
     }
 
     const row = rowMap.get(product.id);
     if (!row) return product;
+
+    const wasRenamed = Boolean(row.nombre && row.nombre !== product.name);
     return {
       ...product,
       name: row.nombre || product.name,
-      priceUsdt: row.priceUsdt !== null ? row.priceUsdt : product.priceUsdt,
+      description: sanitizeDescription(row.descripcion, product.description),
+      priceBs: row.priceBs !== null ? row.priceBs : product.priceBs,
       available: row.available,
+      whatsappTitle: wasRenamed ? row.nombre : product.whatsappTitle,
     };
   });
 
+  // Soportar filas adicionales nuevas creadas directamente en Google Sheets
   rowMap.forEach((row, rowId) => {
-    if (!knownIds.has(rowId) && row.nombre && row.priceUsdt !== null) {
+    if (!knownIds.has(rowId) && row.nombre && row.priceBs !== null) {
       mergedCatalog.push({
         id: rowId,
         name: row.nombre,
-        shortList: 'Suscripción Digital',
-        shortMeta: '30 días',
-        subtitle: 'Activación inmediata • 30 días de garantía',
+        description: sanitizeDescription(
+          row.descripcion,
+          'Suscripción digital con activación inmediata.'
+        ),
         durationTag: '30 Días',
         category: normalizeSheetCategory(row.categoria),
-        icons: ['default'],
-        priceUsdt: row.priceUsdt,
+        icons: inferBrandIconsFromIdOrName(rowId, row.nombre),
+        priceBs: row.priceBs,
         available: row.available,
         whatsappTitle: row.nombre,
       });
     }
   });
 
-  return { catalog: mergedCatalog, rate: updatedRate };
+  return mergedCatalog;
 }
 
 function WhatsAppIcon({ className = 'w-5 h-5' }) {
@@ -934,9 +1116,9 @@ function WhatsAppIcon({ className = 'w-5 h-5' }) {
 }
 
 /* ============================================================================
- * PASO 2: SLIDER / CARRUSEL DE OFERTAS SUPERIOR (AUTOMÁTICO + DESLIZABLE TÁCTIL)
+ * SLIDER / CARRUSEL DE OFERTAS SUPERIOR (AUTOMÁTICO + SWIPE TÁCTIL)
  * ============================================================================ */
-function PromoCarousel({ catalog, exchangeRate, onActionProduct }) {
+function PromoCarousel({ catalog, onActionProduct }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [touchDeltaX, setTouchDeltaX] = useState(0);
@@ -945,15 +1127,19 @@ function PromoCarousel({ catalog, exchangeRate, onActionProduct }) {
   const slides = useMemo(() => {
     return PROMO_BANNERS.map((banner) => {
       const product = catalog.find((p) => p.id === banner.productId);
-      let priceBs = null;
       if (product) {
-        const baseUsdt = product.variants ? product.variants[0].priceUsdt : product.priceUsdt;
-        priceBs = calculateBsPrice(baseUsdt, exchangeRate);
-        return { ...banner, product, priceBs, isFromPrice: Boolean(product.variants) };
+        const priceBs = product.variants ? product.variants[0].priceBs : product.priceBs;
+        return {
+          ...banner,
+          product,
+          priceBs,
+          isFromPrice: Boolean(product.variants),
+          available: product.available,
+        };
       }
-      return { ...banner, product: null, priceBs: null, isFromPrice: false };
+      return { ...banner, product: null, priceBs: null, isFromPrice: false, available: true };
     });
-  }, [catalog, exchangeRate]);
+  }, [catalog]);
 
   const nextSlide = useCallback(() => {
     setActiveIndex((prev) => (prev + 1) % slides.length);
@@ -1001,12 +1187,11 @@ function PromoCarousel({ catalog, exchangeRate, onActionProduct }) {
     >
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div
-          className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/[0.1] bg-[#111319] shadow-[0_18px_45px_-15px_rgba(0,0,0,0.95)] select-none"
+          className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-white/[0.1] bg-[#121212] shadow-[0_18px_45px_-15px_rgba(0,0,0,0.95)] select-none"
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
         >
-          {/* Pista Deslizable con Aceleración por Hardware */}
           <div
             className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
             style={{
@@ -1016,9 +1201,8 @@ function PromoCarousel({ catalog, exchangeRate, onActionProduct }) {
             {slides.map((slide) => (
               <div key={slide.id} className="w-full shrink-0 relative">
                 {slide.imageUrl ? (
-                  /* MODO BANNER IA PERSONALIZADO */
                   <div
-                    onClick={() => slide.product && onActionProduct(slide.product)}
+                    onClick={() => slide.product && slide.available && onActionProduct(slide.product)}
                     className="relative w-full h-[178px] sm:h-[250px] lg:h-[290px] cursor-pointer group overflow-hidden"
                   >
                     <img
@@ -1026,7 +1210,7 @@ function PromoCarousel({ catalog, exchangeRate, onActionProduct }) {
                       alt={slide.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end justify-between p-4 sm:p-6">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex items-end justify-between p-4 sm:p-6">
                       <div>
                         <span className="px-2.5 py-0.5 rounded-full bg-[#00D4FF] text-slate-950 font-extrabold text-[10px] sm:text-xs">
                           {slide.tag}
@@ -1044,18 +1228,15 @@ function PromoCarousel({ catalog, exchangeRate, onActionProduct }) {
                     </div>
                   </div>
                 ) : (
-                  /* MODO BANNER VISUAL 3D INTERACTIVO */
                   <div
                     className={`relative w-full min-h-[178px] sm:min-h-[240px] lg:min-h-[268px] bg-gradient-to-r ${slide.gradient} px-4 py-4 sm:px-10 sm:py-7 flex items-center justify-between gap-3 overflow-hidden`}
                   >
-                    {/* Malla luminosa ambiental */}
                     <div
                       className="absolute -right-10 top-1/2 -translate-y-1/2 w-56 sm:w-96 h-56 sm:h-96 rounded-full blur-3xl pointer-events-none"
                       style={{ background: slide.accentGlow }}
                     />
                     <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:18px_18px] opacity-35 pointer-events-none" />
 
-                    {/* Columna Izquierda: Oferta Directa */}
                     <div className="relative z-10 flex-1 min-w-0">
                       <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#00D4FF]/15 border border-[#00D4FF]/40 text-[#00D4FF] text-[10px] sm:text-xs font-extrabold tracking-wide">
                         <Zap className="w-3 h-3 fill-[#00D4FF]" />
@@ -1074,7 +1255,7 @@ function PromoCarousel({ catalog, exchangeRate, onActionProduct }) {
                         {slide.priceBs && (
                           <div className="px-3 py-1.5 rounded-xl bg-black/45 border border-white/10 backdrop-blur-md">
                             <span className="text-[10px] sm:text-xs text-zinc-400 mr-1">
-                              {slide.isFromPrice ? 'Desde' : 'Oferta'}
+                              {slide.isFromPrice ? 'Desde' : 'Precio'}
                             </span>
                             <span className="text-sm sm:text-xl font-extrabold text-white">
                               {formatBs(slide.priceBs)}{' '}
@@ -1086,17 +1267,21 @@ function PromoCarousel({ catalog, exchangeRate, onActionProduct }) {
                         {slide.product && (
                           <button
                             type="button"
+                            disabled={!slide.available}
                             onClick={() => onActionProduct(slide.product)}
-                            className="btn-cyan-glow px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-slate-950 font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5"
+                            className={`px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5 ${
+                              slide.available
+                                ? 'btn-cyan-glow text-slate-950'
+                                : 'bg-zinc-800 text-zinc-400 cursor-not-allowed'
+                            }`}
                           >
-                            <span>{slide.ctaText}</span>
-                            <ArrowRight className="w-3.5 h-3.5 stroke-[2.6]" />
+                            <span>{slide.available ? slide.ctaText : 'Agotado'}</span>
+                            {slide.available && <ArrowRight className="w-3.5 h-3.5 stroke-[2.6]" />}
                           </button>
                         )}
                       </div>
                     </div>
 
-                    {/* Columna Derecha: Íconos 3D Flotantes */}
                     <div className="relative z-10 shrink-0 pr-1 sm:pr-6">
                       <ServiceArtwork icons={slide.icons} mode="banner" />
                     </div>
@@ -1106,7 +1291,6 @@ function PromoCarousel({ catalog, exchangeRate, onActionProduct }) {
             ))}
           </div>
 
-          {/* Controles Laterales Desktop */}
           <button
             type="button"
             onClick={prevSlide}
@@ -1124,7 +1308,6 @@ function PromoCarousel({ catalog, exchangeRate, onActionProduct }) {
             <ChevronRight className="w-4 h-4" />
           </button>
 
-          {/* Indicadores de Progreso Animados */}
           <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/[0.08]">
             {slides.map((s, idx) => {
               const isActive = idx === activeIndex;
@@ -1158,11 +1341,10 @@ function PromoCarousel({ catalog, exchangeRate, onActionProduct }) {
 }
 
 /* ============================================================================
- * PASO 3: TARJETA ULTRA LIMPIA DE COMBO (2 EN 2 MÓVIL + VER MÁS + AÑADIR)
+ * TARJETA DE COMBO AHORRO (LOGO + NOMBRE + DESCRIPCIÓN CORTA + BS + ACCIONES)
  * ============================================================================ */
-function ComboCard({ combo, exchangeRate, onQuickView, onAddToCart, index = 0 }) {
+function ComboCard({ combo, onQuickView, onAddToCart, index = 0 }) {
   const [justAdded, setJustAdded] = useState(false);
-  const priceBs = calculateBsPrice(combo.priceUsdt, exchangeRate);
 
   const badgeColors = {
     cyan: 'bg-[#00D4FF]/15 text-[#00D4FF] border-[#00D4FF]/40',
@@ -1187,47 +1369,54 @@ function ComboCard({ combo, exchangeRate, onQuickView, onAddToCart, index = 0 })
 
   return (
     <article
-      style={{ animationDelay: `${Math.min(index * 45, 360)}ms` }}
-      className="animate-card-in group glass-card glass-card-interactive rounded-2xl p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden"
+      style={{ animationDelay: `${Math.min(index * 40, 320)}ms` }}
+      className="animate-card-in group bg-[#121212] border border-white/[0.08] glass-card-interactive rounded-2xl p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden"
     >
-      {/* Badge Flotante Discreto */}
-      {combo.badge && (
-        <span
-          className={`absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold border backdrop-blur-md ${
-            badgeColors[combo.badgeTone] || badgeColors.cyan
-          }`}
-        >
-          {combo.badge}
+      {/* Etiqueta Agotado o Badge Promocional */}
+      {!combo.available ? (
+        <span className="absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold bg-zinc-900/95 text-rose-300 border border-rose-500/35 backdrop-blur-md">
+          Agotado
         </span>
+      ) : (
+        combo.badge && (
+          <span
+            className={`absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold border backdrop-blur-md ${
+              badgeColors[combo.badgeTone] || badgeColors.cyan
+            }`}
+          >
+            {combo.badge}
+          </span>
+        )
       )}
 
-      {/* 1. Íconos / Logos Visuales de las Plataformas Incluidas */}
-      <div
-        onClick={() => onQuickView(combo)}
-        className="pt-2 pb-1 cursor-pointer"
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => e.key === 'Enter' && onQuickView(combo)}
-        aria-label={`Ver detalles de ${combo.name}`}
-      >
-        <ServiceArtwork icons={combo.icons} />
+      <div>
+        <div
+          onClick={() => onQuickView(combo)}
+          className={`pt-2 pb-1 cursor-pointer transition-opacity ${
+            !combo.available ? 'opacity-55' : ''
+          }`}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => e.key === 'Enter' && onQuickView(combo)}
+          aria-label={`Ver detalles de ${combo.name}`}
+        >
+          <ServiceArtwork icons={combo.icons} />
+        </div>
+
+        <div className="text-center mt-1">
+          <h3 className="text-[13px] sm:text-[15px] font-extrabold text-white tracking-tight leading-snug group-hover:text-[#00D4FF] transition-colors">
+            {combo.name}
+          </h3>
+          <p className="text-[11px] sm:text-xs text-zinc-400 font-medium mt-1 leading-snug line-clamp-2 min-h-[30px]">
+            {combo.description}
+          </p>
+        </div>
       </div>
 
-      {/* 2. Nombre Corto del Combo + Lista Ultra Breve */}
-      <div className="text-center mt-1">
-        <h3 className="text-[13px] sm:text-[15px] font-extrabold text-white tracking-tight leading-snug truncate group-hover:text-[#00D4FF] transition-colors">
-          {combo.name}
-        </h3>
-        <p className="text-[11px] sm:text-xs text-zinc-400 font-medium mt-0.5 line-clamp-1">
-          {combo.shortList || combo.subtitle}
-        </p>
-      </div>
-
-      {/* 3. Precio en Bs + 4. Dos Botones Compactos ("Ver más" y "Añadir al carrito") */}
-      <div className="mt-2.5 pt-2.5 border-t border-white/[0.06]">
+      <div className="mt-2.5 pt-2.5 border-t border-white/[0.07]">
         <div className="text-center mb-2.5">
           <span className="text-base sm:text-xl font-extrabold text-white tracking-tight">
-            {formatBs(priceBs)} <span className="text-xs font-bold text-[#00D4FF]">Bs</span>
+            {formatBs(combo.priceBs)} <span className="text-xs font-bold text-[#00D4FF]">Bs</span>
           </span>
         </div>
 
@@ -1247,7 +1436,7 @@ function ComboCard({ combo, exchangeRate, onQuickView, onAddToCart, index = 0 })
             disabled={!combo.available}
             className={`flex-1 py-2 px-2.5 rounded-xl font-extrabold text-[11px] sm:text-xs flex items-center justify-center gap-1 transition-all ${
               !combo.available
-                ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
+                ? 'bg-zinc-800/80 text-zinc-500 border border-white/[0.05] cursor-not-allowed'
                 : justAdded
                 ? 'bg-emerald-500 text-slate-950 shadow-[0_0_16px_rgba(16,185,129,0.5)]'
                 : 'btn-cyan-glow text-slate-950'
@@ -1274,28 +1463,38 @@ function ComboCard({ combo, exchangeRate, onQuickView, onAddToCart, index = 0 })
 }
 
 /* ============================================================================
- * PASO 4: TARJETA INDIVIDUAL ULTRA LIMPIA (CUADRÍCULA 2 EN 2)
+ * TARJETA INDIVIDUAL (LOGO OFICIAL + NOMBRE + DESCRIPCIÓN BREVE + SELECTOR + BS)
  * ============================================================================ */
-function ServiceCard({ product, exchangeRate, onQuickView, onAddToCart, index = 0 }) {
+function ServiceCard({ product, onQuickView, onAddToCart, index = 0 }) {
   const hasVariants = Boolean(product.variants && product.variants.length > 0);
 
-  const defaultVariantId = useMemo(() => {
+  const firstAvailableId = useMemo(() => {
     if (!hasVariants) return null;
     const avail = product.variants.find((v) => v.available);
     return avail ? avail.id : product.variants[0].id;
   }, [hasVariants, product.variants]);
 
-  const [selectedVariantId, setSelectedVariantId] = useState(defaultVariantId);
+  const [selectedVariantId, setSelectedVariantId] = useState(firstAvailableId);
   const [justAdded, setJustAdded] = useState(false);
+
+  useEffect(() => {
+    if (hasVariants) {
+      const exists = product.variants.find((v) => v.id === selectedVariantId);
+      if (!exists) {
+        setSelectedVariantId(firstAvailableId);
+      }
+    }
+  }, [hasVariants, product.variants, selectedVariantId, firstAvailableId]);
 
   const activeVariant = useMemo(() => {
     if (!hasVariants) return null;
     return product.variants.find((v) => v.id === selectedVariantId) || product.variants[0];
   }, [hasVariants, product.variants, selectedVariantId]);
 
-  const currentUsdt = hasVariants ? activeVariant.priceUsdt : product.priceUsdt;
-  const currentBs = calculateBsPrice(currentUsdt, exchangeRate);
-  const isAvailable = product.available && (!hasVariants || activeVariant?.available);
+  const currentBs = hasVariants ? activeVariant.priceBs : product.priceBs;
+  const isAvailable = product.available && (!hasVariants || Boolean(activeVariant?.available));
+  const displayDescription =
+    (hasVariants && activeVariant?.description) || product.description;
 
   const handleAdd = () => {
     if (!isAvailable) return;
@@ -1315,21 +1514,29 @@ function ServiceCard({ product, exchangeRate, onQuickView, onAddToCart, index = 
 
   return (
     <article
-      style={{ animationDelay: `${Math.min(index * 40, 320)}ms` }}
-      className="animate-card-in group glass-card glass-card-interactive rounded-2xl p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden"
+      style={{ animationDelay: `${Math.min(index * 35, 300)}ms` }}
+      className="animate-card-in group bg-[#121212] border border-white/[0.08] glass-card-interactive rounded-2xl p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden"
     >
-      {/* Badge Superior Opcional */}
-      {product.badge && (
-        <span className="absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold bg-[#00D4FF]/15 text-[#00D4FF] border border-[#00D4FF]/35">
-          {product.badge}
+      {/* Etiqueta discreta de Agotado cuando disponible === "NO" */}
+      {!isAvailable ? (
+        <span className="absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold bg-zinc-900/95 text-rose-300 border border-rose-500/35 backdrop-blur-md">
+          Agotado
         </span>
+      ) : (
+        product.badge && (
+          <span className="absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-extrabold bg-[#00D4FF]/15 text-[#00D4FF] border border-[#00D4FF]/35">
+            {product.badge}
+          </span>
+        )
       )}
 
       <div>
-        {/* Ícono / Logo Grande */}
+        {/* Logo Oficial */}
         <div
           onClick={() => onQuickView(product)}
-          className="pt-1.5 pb-1 cursor-pointer"
+          className={`pt-1.5 pb-1 cursor-pointer transition-opacity ${
+            !isAvailable ? 'opacity-55' : ''
+          }`}
           role="button"
           tabIndex={0}
           onKeyDown={(e) => e.key === 'Enter' && onQuickView(product)}
@@ -1338,49 +1545,59 @@ function ServiceCard({ product, exchangeRate, onQuickView, onAddToCart, index = 
           <ServiceArtwork icons={product.icons} />
         </div>
 
-        {/* Nombre Corto + Etiqueta Mínima */}
+        {/* Nombre + Descripción Breve */}
         <div className="text-center mt-1">
-          <h3 className="text-[13px] sm:text-[15px] font-extrabold text-white tracking-tight leading-snug truncate group-hover:text-[#00D4FF] transition-colors">
+          <h3 className="text-[13px] sm:text-[15px] font-extrabold text-white tracking-tight leading-snug group-hover:text-[#00D4FF] transition-colors">
             {product.name}
           </h3>
-          <p className="text-[10px] sm:text-xs text-zinc-400 font-medium mt-0.5 truncate">
-            {hasVariants ? `Plan: ${activeVariant?.label}` : product.shortMeta || product.durationTag}
+          <p className="text-[11px] sm:text-xs text-zinc-400 font-medium mt-1 leading-snug line-clamp-2 min-h-[30px]">
+            {displayDescription}
           </p>
         </div>
 
-        {/* Selector Compacto de Duración (Si Aplica) */}
+        {/* Selector Compacto de Duración / Modalidad */}
         {hasVariants && (
-          <div
-            className={`mt-2.5 grid gap-1 ${
-              product.variants.length <= 2 ? 'grid-cols-2' : 'grid-cols-3'
-            }`}
-          >
-            {product.variants.map((variant) => {
-              const isSelected = variant.id === activeVariant?.id;
-              return (
-                <button
-                  key={variant.id}
-                  type="button"
-                  disabled={!variant.available}
-                  onClick={() => setSelectedVariantId(variant.id)}
-                  className={`py-1 px-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold transition-all border truncate ${
-                    isSelected
-                      ? 'bg-[#00D4FF]/20 border-[#00D4FF] text-[#00D4FF] shadow-[0_0_10px_rgba(0,212,255,0.25)]'
-                      : variant.available
-                      ? 'bg-white/[0.03] border-white/[0.08] text-zinc-400 hover:text-white hover:border-white/20'
-                      : 'bg-white/[0.01] border-white/[0.03] text-zinc-600 line-through cursor-not-allowed'
-                  }`}
-                >
-                  {variant.shortLabel || variant.label}
-                </button>
-              );
-            })}
+          <div className="mt-2.5">
+            <p className="text-[10px] font-bold text-[#00D4FF] text-center truncate mb-1">
+              {activeVariant?.label}
+            </p>
+            <div
+              className={`grid gap-1 ${
+                product.variants.length <= 2
+                  ? 'grid-cols-2'
+                  : product.variants.length === 4
+                  ? 'grid-cols-2'
+                  : 'grid-cols-3'
+              }`}
+            >
+              {product.variants.map((variant) => {
+                const isSelected = variant.id === activeVariant?.id;
+                return (
+                  <button
+                    key={variant.id}
+                    type="button"
+                    onClick={() => setSelectedVariantId(variant.id)}
+                    className={`py-1 px-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold transition-all border truncate ${
+                      isSelected
+                        ? variant.available
+                          ? 'bg-[#00D4FF]/20 border-[#00D4FF] text-[#00D4FF] shadow-[0_0_10px_rgba(0,212,255,0.25)]'
+                          : 'bg-rose-500/15 border-rose-500/50 text-rose-300'
+                        : variant.available
+                        ? 'bg-white/[0.03] border-white/[0.08] text-zinc-400 hover:text-white hover:border-white/20'
+                        : 'bg-white/[0.01] border-white/[0.04] text-zinc-600 line-through'
+                    }`}
+                  >
+                    {variant.shortLabel || variant.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         )}
       </div>
 
-      {/* Precio en Bs + Botón "Añadir al carrito" */}
-      <div className="mt-2.5 pt-2.5 border-t border-white/[0.06]">
+      {/* Precio Exacto en Bs + Botón Añadir */}
+      <div className="mt-2.5 pt-2.5 border-t border-white/[0.07]">
         <div className="text-center mb-2">
           <span
             key={currentBs}
@@ -1396,7 +1613,7 @@ function ServiceCard({ product, exchangeRate, onQuickView, onAddToCart, index = 
           disabled={!isAvailable}
           className={`w-full py-2 px-2.5 rounded-xl font-extrabold text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-all ${
             !isAvailable
-              ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
+              ? 'bg-zinc-800/80 text-zinc-500 border border-white/[0.05] cursor-not-allowed'
               : justAdded
               ? 'bg-emerald-500 text-slate-950 shadow-[0_0_16px_rgba(16,185,129,0.5)]'
               : 'btn-cyan-glow text-slate-950'
@@ -1422,16 +1639,11 @@ function ServiceCard({ product, exchangeRate, onQuickView, onAddToCart, index = 
 }
 
 /* ============================================================================
- * APLICACIÓN PRINCIPAL NOVASTREAM (MOBILE-FIRST VISUAL E-COMMERCE)
+ * APLICACIÓN PRINCIPAL NOVASTREAM
  * ============================================================================ */
 export default function App() {
   const [catalog, setCatalog] = useState(DEFAULT_CATALOG);
-  const [exchangeRate, setExchangeRate] = useState(CONFIG.EXCHANGE_RATE);
-
-  // Vista de Combos: 'grid' (2 en 2 por defecto) | 'carousel' (deslizable horizontal)
   const [combosLayout, setCombosLayout] = useState('grid');
-
-  // Pestaña activa del Catálogo Individual
   const [activeCategory, setActiveCategory] = useState('streaming');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -1442,7 +1654,7 @@ export default function App() {
   // Carrito persistente
   const [cart, setCart] = useState(() => {
     try {
-      const saved = localStorage.getItem('novastream_cart_v1');
+      const saved = localStorage.getItem('novastream_cart_v2');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -1451,25 +1663,23 @@ export default function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [badgePulse, setBadgePulse] = useState(false);
 
-  // Checkout Rápido en el mismo Drawer (Solo Nombre + Método de Pago)
+  // Checkout Simplificado (Solo Nombre + Método de Pago)
   const [customerName, setCustomerName] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('Pago Móvil');
   const [formError, setFormError] = useState('');
 
-  // Orden Confirmada
+  // Confirmación de Orden
   const [completedOrder, setCompletedOrder] = useState(null);
   const [isSuccessModalOpen, setIsSuccessModalOpen] = useState(false);
   const [copiedOrder, setCopiedOrder] = useState(false);
 
   useEffect(() => {
     try {
-      localStorage.setItem('novastream_cart_v1', JSON.stringify(cart));
-    } catch {
-      // Ignorar bloqueo en modo incógnito estricto
-    }
+      localStorage.setItem('novastream_cart_v2', JSON.stringify(cart));
+    } catch {}
   }, [cart]);
 
-  // Sincronización opcional con Google Sheets CSV
+  // Conexión en tiempo real con Google Sheets CSV + respaldo silencioso local
   useEffect(() => {
     const csvUrl = (CONFIG.GOOGLE_SHEET_CSV_URL || '').trim();
     if (!csvUrl) return undefined;
@@ -1477,24 +1687,20 @@ export default function App() {
     const controller = new AbortController();
     fetch(csvUrl, { signal: controller.signal, cache: 'no-store' })
       .then((res) => {
-        if (!res.ok) throw new Error('CSV error');
+        if (!res.ok) throw new Error('Network response was not ok');
         return res.text();
       })
       .then((csvText) => {
-        const { catalog: syncedCatalog, rate: syncedRate } = applyGoogleSheetCsv(
-          csvText,
-          DEFAULT_CATALOG,
-          CONFIG.EXCHANGE_RATE
-        );
+        const syncedCatalog = applyGoogleSheetCsv(csvText, DEFAULT_CATALOG);
         setCatalog(syncedCatalog);
-        setExchangeRate(syncedRate);
       })
-      .catch(() => {});
+      .catch(() => {
+        // Respaldo automático silencioso: mantiene los 62 productos locales sin mostrar errores
+      });
 
     return () => controller.abort();
   }, []);
 
-  // Bloquear scroll de fondo cuando un modal o drawer está activo
   useEffect(() => {
     if (isCartOpen || quickViewProduct || isSuccessModalOpen) {
       document.body.style.overflow = 'hidden';
@@ -1506,39 +1712,37 @@ export default function App() {
     };
   }, [isCartOpen, quickViewProduct, isSuccessModalOpen]);
 
-  // Detalle calculado en tiempo real del Carrito
+  // Cálculo dinámico del carrito en Bs según el catálogo sincronizado
   const detailedCart = useMemo(() => {
     return cart
       .map((item) => {
         const product = catalog.find((p) => p.id === item.productId);
         if (!product) return null;
 
-        let unitUsdt = product.priceUsdt;
+        let unitPriceBs = product.priceBs;
         let planLabel = item.planLabel || product.durationTag;
         let whatsappTitle = product.whatsappTitle || product.name;
 
         if (item.variantId && product.variants) {
           const variant = product.variants.find((v) => v.id === item.variantId);
           if (!variant) return null;
-          unitUsdt = variant.priceUsdt;
+          unitPriceBs = variant.priceBs;
           planLabel = variant.label;
           whatsappTitle = variant.whatsappTitle || `${product.name} (${variant.label})`;
         }
 
-        const unitPriceBs = calculateBsPrice(unitUsdt, exchangeRate);
         return {
           ...item,
           name: product.name,
           planLabel,
           whatsappTitle,
           icons: product.icons || ['default'],
-          unitUsdt,
           unitPriceBs,
           lineTotalBs: unitPriceBs * item.quantity,
         };
       })
       .filter(Boolean);
-  }, [cart, catalog, exchangeRate]);
+  }, [cart, catalog]);
 
   const totalItemsCount = useMemo(
     () => detailedCart.reduce((acc, item) => acc + item.quantity, 0),
@@ -1550,7 +1754,6 @@ export default function App() {
     [detailedCart]
   );
 
-  // Separación de Combos vs Catálogo Individual + Buscador Instantáneo
   const combosList = useMemo(
     () => catalog.filter((item) => item.category === 'combos'),
     [catalog]
@@ -1572,10 +1775,8 @@ export default function App() {
     return catalog.filter((product) => {
       const haystack = [
         product.name,
-        product.shortList || '',
-        product.shortMeta || '',
-        product.subtitle || '',
-        ...(product.variants ? product.variants.map((v) => v.label) : []),
+        product.description || '',
+        ...(product.variants ? product.variants.map((v) => `${v.label} ${v.whatsappTitle}`) : []),
       ]
         .join(' ')
         .toLowerCase()
@@ -1585,7 +1786,6 @@ export default function App() {
     });
   }, [catalog, normalizedQuery]);
 
-  // Acciones de Producto / Carrito
   const triggerCartBadgePop = () => {
     setBadgePulse(true);
     setTimeout(() => setBadgePulse(false), 420);
@@ -1618,6 +1818,7 @@ export default function App() {
   };
 
   const handleBannerAction = (product) => {
+    if (!product.available) return;
     if (product.variants && product.variants.length > 0) {
       handleOpenQuickView(product);
       return;
@@ -1650,7 +1851,7 @@ export default function App() {
     setCart((prev) => prev.filter((item) => item.cartKey !== cartKey));
   };
 
-  // Confirmar y Enviar por WhatsApp -> ID #NS-XXXXXX -> Mensaje limpio solo en Bs
+  // Envío directo a WhatsApp (+58 414-9647868) con mensaje limpio solo en Bs
   const handleConfirmOrder = (e) => {
     e.preventDefault();
     const cleanName = customerName.trim();
@@ -1708,17 +1909,13 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-white relative pb-24 sm:pb-12">
-      {/* Luz Ambiental Superior Discreta */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
         <div className="absolute -top-48 left-1/2 -translate-x-1/2 w-[640px] h-[300px] rounded-full bg-[#00D4FF]/[0.07] blur-[120px]" />
       </div>
 
-      {/* ====================================================================
-       * NAVBAR MINIMALISTA: LOGO + BUSCADOR RÁPIDO + CARRITO CON CONTADOR
-       * ==================================================================== */}
+      {/* NAVBAR MINIMALISTA */}
       <header className="sticky top-0 z-40 bg-[#0A0A0A]/90 backdrop-blur-xl border-b border-white/[0.07]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2.5 sm:gap-4">
-          {/* Logo NOVASTREAM */}
           <button
             type="button"
             onClick={() => {
@@ -1730,15 +1927,14 @@ export default function App() {
             <NovaStreamLogo size="sm" />
           </button>
 
-          {/* Buscador Rápido Integrado */}
           <div className="relative flex-1 max-w-md">
             <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar Netflix, Canva, IA..."
-              className="w-full bg-[#14151a] border border-white/[0.09] focus:border-[#00D4FF] rounded-full pl-8 sm:pl-9 pr-8 py-1.5 sm:py-2 text-base sm:text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors"
+              placeholder="Buscar Netflix, DAZN, F1, Canva..."
+              className="w-full bg-[#121212] border border-white/[0.09] focus:border-[#00D4FF] rounded-full pl-8 sm:pl-9 pr-8 py-1.5 sm:py-2 text-base sm:text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors"
             />
             {searchQuery && (
               <button
@@ -1752,12 +1948,11 @@ export default function App() {
             )}
           </div>
 
-          {/* Botón Carrito con Contador Animado */}
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
             aria-label="Abrir carrito"
-            className="relative shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-[#14151a] hover:bg-[#1b1d24] border border-white/[0.1] hover:border-[#00D4FF]/50 transition-all active:scale-95"
+            className="relative shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-[#121212] hover:bg-[#191b22] border border-white/[0.1] hover:border-[#00D4FF]/50 transition-all active:scale-95"
           >
             <ShoppingCart className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#00D4FF]" />
             <span
@@ -1773,12 +1968,9 @@ export default function App() {
         </div>
       </header>
 
-      {/* ====================================================================
-       * CONTENIDO PRINCIPAL (100% VISUAL Y DIRECTO A LA COMPRA)
-       * ==================================================================== */}
+      {/* CONTENIDO PRINCIPAL */}
       <main className="relative z-10">
         {normalizedQuery ? (
-          /* VISTA INSTANTÁNEA DE BÚSQUEDA EN 2 COLUMNAS */
           <section className="pt-4 pb-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div className="flex items-center justify-between mb-3.5">
               <h2 className="text-sm sm:text-base font-extrabold text-white">
@@ -1800,7 +1992,6 @@ export default function App() {
                     <ComboCard
                       key={item.id}
                       combo={item}
-                      exchangeRate={exchangeRate}
                       onQuickView={handleOpenQuickView}
                       onAddToCart={handleAddToCart}
                       index={idx}
@@ -1809,7 +2000,6 @@ export default function App() {
                     <ServiceCard
                       key={item.id}
                       product={item}
-                      exchangeRate={exchangeRate}
                       onQuickView={handleOpenQuickView}
                       onAddToCart={handleAddToCart}
                       index={idx}
@@ -1818,7 +2008,7 @@ export default function App() {
                 )}
               </div>
             ) : (
-              <div className="glass-card rounded-2xl p-8 text-center my-4">
+              <div className="bg-[#121212] border border-white/[0.08] rounded-2xl p-8 text-center my-4">
                 <p className="text-sm font-bold text-white">Sin resultados para tu búsqueda</p>
                 <button
                   type="button"
@@ -1832,14 +2022,10 @@ export default function App() {
           </section>
         ) : (
           <>
-            {/* PASO 2: SLIDER / CARRUSEL DE OFERTAS ARRIBA */}
-            <PromoCarousel
-              catalog={catalog}
-              exchangeRate={exchangeRate}
-              onActionProduct={handleBannerAction}
-            />
+            {/* SLIDER DE OFERTAS */}
+            <PromoCarousel catalog={catalog} onActionProduct={handleBannerAction} />
 
-            {/* PASO 3: SECCIÓN "NUESTROS MEJORES COMBOS" (CUADRÍCULA DE 2 EN 2 / CARRUSEL) */}
+            {/* NUESTROS MEJORES COMBOS */}
             <section className="pt-3 pb-6 sm:pt-5 sm:pb-8">
               <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between gap-2 mb-3.5 sm:mb-4">
@@ -1852,8 +2038,7 @@ export default function App() {
                     </h2>
                   </div>
 
-                  {/* Selector Rápido: Cuadrícula 2x2 vs Carrusel Deslizable */}
-                  <div className="inline-flex items-center rounded-xl bg-[#13151b] border border-white/[0.08] p-0.5">
+                  <div className="inline-flex items-center rounded-xl bg-[#121212] border border-white/[0.08] p-0.5">
                     <button
                       type="button"
                       onClick={() => setCombosLayout('grid')}
@@ -1865,7 +2050,7 @@ export default function App() {
                       title="Ver en cuadrícula de 2 en 2"
                     >
                       <LayoutGrid className="w-3.5 h-3.5" />
-                      <span className="hidden xs:inline">2x2</span>
+                      <span>2x2</span>
                     </button>
                     <button
                       type="button"
@@ -1884,13 +2069,11 @@ export default function App() {
                 </div>
 
                 {combosLayout === 'grid' ? (
-                  /* Cuadrícula limpia de 2 columnas en móvil (de 2 en 2) */
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-4">
                     {combosList.map((combo, idx) => (
                       <ComboCard
                         key={combo.id}
                         combo={combo}
-                        exchangeRate={exchangeRate}
                         onQuickView={handleOpenQuickView}
                         onAddToCart={handleAddToCart}
                         index={idx}
@@ -1898,16 +2081,14 @@ export default function App() {
                     ))}
                   </div>
                 ) : (
-                  /* Modo Carrusel Deslizable Horizontal */
                   <div className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 -mx-3 px-3 sm:mx-0 sm:px-0">
                     {combosList.map((combo, idx) => (
                       <div
                         key={combo.id}
-                        className="w-[46%] min-w-[164px] sm:w-[230px] shrink-0 snap-start"
+                        className="w-[46%] min-w-[168px] sm:w-[235px] shrink-0 snap-start"
                       >
                         <ComboCard
                           combo={combo}
-                          exchangeRate={exchangeRate}
                           onQuickView={handleOpenQuickView}
                           onAddToCart={handleAddToCart}
                           index={idx}
@@ -1919,10 +2100,9 @@ export default function App() {
               </div>
             </section>
 
-            {/* PASO 4: CATÁLOGO INDIVIDUAL INTUITIVO POR CATEGORÍAS (2 EN 2) */}
+            {/* CATÁLOGO INDIVIDUAL POR CATEGORÍAS */}
             <section className="pt-2 pb-8">
               <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-                {/* Pestañas Rápidas de Categorías */}
                 <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 -mx-3 px-3 sm:mx-0 sm:px-0">
                   {INDIVIDUAL_CATEGORIES.map((cat) => {
                     const Icon = cat.icon;
@@ -1935,7 +2115,7 @@ export default function App() {
                         className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all border active:scale-95 ${
                           isActive
                             ? 'bg-[#00D4FF] border-[#00D4FF] text-slate-950 shadow-[0_6px_20px_-4px_rgba(0,212,255,0.55)]'
-                            : 'bg-[#121318] border-white/[0.08] text-zinc-300 hover:border-white/20 hover:text-white'
+                            : 'bg-[#121212] border-white/[0.08] text-zinc-300 hover:border-white/20 hover:text-white'
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -1945,7 +2125,6 @@ export default function App() {
                   })}
                 </div>
 
-                {/* Cuadrícula 2 en 2 de Servicios Individuales */}
                 <div
                   key={activeCategory}
                   className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-4 mt-1"
@@ -1954,7 +2133,6 @@ export default function App() {
                     <ServiceCard
                       key={product.id}
                       product={product}
-                      exchangeRate={exchangeRate}
                       onQuickView={handleOpenQuickView}
                       onAddToCart={handleAddToCart}
                       index={idx}
@@ -1967,7 +2145,7 @@ export default function App() {
         )}
       </main>
 
-      {/* FOOTER COMPACTO DE 1 LÍNEA (CERO RELLENO, SIN TASA VISIBLE) */}
+      {/* FOOTER COMPACTO (CERO MENCIONES DE TASA O DÓLARES) */}
       <footer className="relative z-10 border-t border-white/[0.06] py-5">
         <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
           <div className="flex items-center gap-2">
@@ -1998,15 +2176,13 @@ export default function App() {
         </div>
       </footer>
 
-      {/* ====================================================================
-       * BARRA FLOTANTE MÓVIL DE COMPRA RÁPIDA
-       * ==================================================================== */}
+      {/* BARRA FLOTANTE MÓVIL DE COMPRA RÁPIDA */}
       {totalItemsCount > 0 && !isCartOpen && (
         <div className="fixed bottom-3 inset-x-3 z-30 sm:hidden pb-[env(safe-area-inset-bottom)] animate-modal-pop">
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
-            className="w-full p-3 rounded-2xl bg-[#12151e]/95 backdrop-blur-xl border border-[#00D4FF]/50 shadow-[0_14px_35px_rgba(0,0,0,0.92),0_0_24px_rgba(0,212,255,0.28)] flex items-center justify-between gap-2"
+            className="w-full p-3 rounded-2xl bg-[#121212]/95 backdrop-blur-xl border border-[#00D4FF]/50 shadow-[0_14px_35px_rgba(0,0,0,0.92),0_0_24px_rgba(0,212,255,0.28)] flex items-center justify-between gap-2"
           >
             <div className="flex items-center gap-2.5">
               <span className="w-9 h-9 rounded-xl bg-[#00D4FF] text-slate-950 font-extrabold text-sm flex items-center justify-center">
@@ -2028,9 +2204,7 @@ export default function App() {
         </div>
       )}
 
-      {/* ====================================================================
-       * MODAL RÁPIDO "VER MÁS" (DETALLES Y DURACIÓN SIN SALIR DEL CATÁLOGO)
-       * ==================================================================== */}
+      {/* MODAL RÁPIDO "VER MÁS" */}
       {quickViewProduct && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4">
           <div
@@ -2039,7 +2213,7 @@ export default function App() {
             aria-hidden="true"
           />
 
-          <div className="relative z-10 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#11131a] border-t sm:border border-white/[0.12] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_25px_70px_rgba(0,0,0,0.95)] animate-modal-pop">
+          <div className="relative z-10 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#121212] border-t sm:border border-white/[0.12] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_25px_70px_rgba(0,0,0,0.95)] animate-modal-pop">
             <button
               type="button"
               onClick={() => setQuickViewProduct(null)}
@@ -2049,7 +2223,6 @@ export default function App() {
               <X className="w-4 h-4" />
             </button>
 
-            {/* Showcase Visual 3D */}
             <ServiceArtwork icons={quickViewProduct.icons} mode="modal" />
 
             <div className="text-center mt-2">
@@ -2062,10 +2235,14 @@ export default function App() {
               </span>
 
               <h3 className="text-xl font-extrabold text-white mt-2">{quickViewProduct.name}</h3>
-              <p className="text-xs text-zinc-400 mt-1">{quickViewProduct.subtitle}</p>
+              <p className="text-xs text-zinc-400 mt-1">
+                {(quickViewProduct.variants &&
+                  quickViewProduct.variants.find((v) => v.id === quickViewVariantId)
+                    ?.description) ||
+                  quickViewProduct.description}
+              </p>
             </div>
 
-            {/* Desglose Visual de Plataformas (para Combos) */}
             {quickViewProduct.includes && quickViewProduct.includes.length > 0 && (
               <div className="mt-4 space-y-2">
                 {quickViewProduct.includes.map((inc) => (
@@ -2084,21 +2261,31 @@ export default function App() {
               </div>
             )}
 
-            {/* Selector de Duración en el Modal (si tiene variantes) */}
             {quickViewProduct.variants && (
-              <div className="mt-4 grid grid-cols-3 gap-1.5">
+              <div
+                className={`mt-4 grid gap-1.5 ${
+                  quickViewProduct.variants.length <= 2
+                    ? 'grid-cols-2'
+                    : quickViewProduct.variants.length === 4
+                    ? 'grid-cols-2'
+                    : 'grid-cols-3'
+                }`}
+              >
                 {quickViewProduct.variants.map((v) => {
                   const active = v.id === quickViewVariantId;
                   return (
                     <button
                       key={v.id}
                       type="button"
-                      disabled={!v.available}
                       onClick={() => setQuickViewVariantId(v.id)}
-                      className={`py-2 px-2 rounded-xl text-xs font-extrabold border transition-all ${
+                      className={`py-2 px-2 rounded-xl text-xs font-extrabold border transition-all truncate ${
                         active
-                          ? 'bg-[#00D4FF]/20 border-[#00D4FF] text-[#00D4FF]'
-                          : 'bg-white/[0.03] border-white/[0.08] text-zinc-300'
+                          ? v.available
+                            ? 'bg-[#00D4FF]/20 border-[#00D4FF] text-[#00D4FF]'
+                            : 'bg-rose-500/15 border-rose-500/50 text-rose-300'
+                          : v.available
+                          ? 'bg-white/[0.03] border-white/[0.08] text-zinc-300'
+                          : 'bg-white/[0.01] border-white/[0.04] text-zinc-600 line-through'
                       }`}
                     >
                       {v.label}
@@ -2108,13 +2295,13 @@ export default function App() {
               </div>
             )}
 
-            {/* Precio + CTA Directo */}
             {(() => {
               const activeVar = quickViewProduct.variants?.find(
                 (v) => v.id === quickViewVariantId
               );
-              const modalUsdt = activeVar ? activeVar.priceUsdt : quickViewProduct.priceUsdt;
-              const modalBs = calculateBsPrice(modalUsdt, exchangeRate);
+              const modalBs = activeVar ? activeVar.priceBs : quickViewProduct.priceBs;
+              const modalAvail =
+                quickViewProduct.available && (!activeVar || Boolean(activeVar.available));
 
               return (
                 <div className="mt-5 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
@@ -2127,7 +2314,9 @@ export default function App() {
 
                   <button
                     type="button"
+                    disabled={!modalAvail}
                     onClick={() => {
+                      if (!modalAvail) return;
                       const cartKey = activeVar
                         ? `${quickViewProduct.id}__${activeVar.id}`
                         : quickViewProduct.id;
@@ -2147,10 +2336,20 @@ export default function App() {
                       );
                       setQuickViewProduct(null);
                     }}
-                    className="flex-1 btn-cyan-glow py-3 px-4 rounded-xl text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2"
+                    className={`flex-1 py-3 px-4 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 ${
+                      modalAvail
+                        ? 'btn-cyan-glow text-slate-950'
+                        : 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
+                    }`}
                   >
-                    <ShoppingCart className="w-4 h-4 stroke-[2.5]" />
-                    <span>Añadir al carrito</span>
+                    {modalAvail ? (
+                      <>
+                        <ShoppingCart className="w-4 h-4 stroke-[2.5]" />
+                        <span>Añadir al carrito</span>
+                      </>
+                    ) : (
+                      <span>Agotado</span>
+                    )}
                   </button>
                 </div>
               );
@@ -2159,9 +2358,7 @@ export default function App() {
         </div>
       )}
 
-      {/* ====================================================================
-       * PASO 5: CARRITO DESLIZABLE + CHECKOUT RÁPIDO UNIFICADO A WHATSAPP
-       * ==================================================================== */}
+      {/* CARRITO DESLIZABLE + CHECKOUT SIMPLIFICADO (SOLO NOMBRE Y MÉTODO DE PAGO) */}
       {isCartOpen && (
         <div className="fixed inset-0 z-50 flex justify-end">
           <div
@@ -2171,7 +2368,6 @@ export default function App() {
           />
 
           <aside className="relative z-10 w-full max-w-md bg-[#0E1015] border-l border-white/[0.1] h-full flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.95)] animate-drawer-in">
-            {/* Cabecera del Carrito */}
             <div className="px-4 py-3.5 border-b border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-[#00D4FF]/15 border border-[#00D4FF]/30 flex items-center justify-center text-[#00D4FF]">
@@ -2207,12 +2403,11 @@ export default function App() {
             ) : (
               <form onSubmit={handleConfirmOrder} className="flex-1 flex flex-col overflow-hidden">
                 <div className="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-4">
-                  {/* 1. Lista Compacta de Productos Seleccionados */}
                   <div className="space-y-2">
                     {detailedCart.map((item) => (
                       <div
                         key={item.cartKey}
-                        className="rounded-2xl bg-[#151821] border border-white/[0.07] p-3 flex items-center gap-3"
+                        className="rounded-2xl bg-[#121212] border border-white/[0.08] p-3 flex items-center gap-3"
                       >
                         <ServiceArtwork icons={item.icons} compact />
 
@@ -2265,8 +2460,8 @@ export default function App() {
                     ))}
                   </div>
 
-                  {/* 2. Datos Rápidos de Checkout (Solo Nombre y Método de Pago) */}
-                  <div className="rounded-2xl bg-[#13161f] border border-white/[0.08] p-3.5 space-y-3">
+                  {/* Formulario Simplificado: Solo Nombre del Cliente + Método de Pago */}
+                  <div className="rounded-2xl bg-[#121212] border border-white/[0.08] p-3.5 space-y-3">
                     <p className="text-xs font-extrabold uppercase tracking-wider text-[#00D4FF]">
                       Completa tu pedido
                     </p>
@@ -2293,11 +2488,10 @@ export default function App() {
                         value={customerName}
                         onChange={(e) => setCustomerName(e.target.value)}
                         placeholder="Ej. Carlos Rodríguez"
-                        className="w-full bg-[#0B0C10] border border-white/[0.1] focus:border-[#00D4FF] rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none"
+                        className="w-full bg-[#0A0A0A] border border-white/[0.1] focus:border-[#00D4FF] rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none"
                       />
                     </div>
 
-                    {/* Selector Visual 1-Toque: Pago Móvil o Binance Pay */}
                     <div>
                       <span className="block text-[11px] font-bold text-zinc-400 mb-1.5">
                         Método de pago
@@ -2313,7 +2507,7 @@ export default function App() {
                               className={`py-2.5 px-3 rounded-xl text-xs font-extrabold border transition-all flex items-center justify-center gap-1.5 ${
                                 active
                                   ? 'bg-[#00D4FF]/15 border-[#00D4FF] text-[#00D4FF] shadow-[0_0_14px_rgba(0,212,255,0.22)]'
-                                  : 'bg-[#0B0C10] border-white/[0.08] text-zinc-400 hover:text-white'
+                                  : 'bg-[#0A0A0A] border-white/[0.08] text-zinc-400 hover:text-white'
                               }`}
                             >
                               {active && <Check className="w-3.5 h-3.5 stroke-[2.8]" />}
@@ -2326,8 +2520,8 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Pie Fijo: Total Solo en Bs + Botón Confirmar y Enviar por WhatsApp */}
-                <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-[#11131a] border-t border-white/[0.08] space-y-3">
+                {/* Pie Fijo: Precio Final Solo en Bs + Confirmar y Enviar por WhatsApp */}
+                <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-[#121212] border-t border-white/[0.08] space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-bold text-zinc-300">Total a pagar</span>
                     <span className="text-xl font-extrabold text-white">
@@ -2349,9 +2543,7 @@ export default function App() {
         </div>
       )}
 
-      {/* ====================================================================
-       * MODAL COMPACTO DE ORDEN GENERADA (#NS-XXXXXX)
-       * ==================================================================== */}
+      {/* MODAL DE ORDEN GENERADA (#NS-XXXXXX) */}
       {isSuccessModalOpen && completedOrder && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
@@ -2360,7 +2552,7 @@ export default function App() {
             aria-hidden="true"
           />
 
-          <div className="relative z-10 w-full max-w-sm rounded-3xl bg-[#11131a] border border-[#00D4FF]/35 p-6 text-center shadow-[0_25px_80px_rgba(0,0,0,0.95)] animate-modal-pop">
+          <div className="relative z-10 w-full max-w-sm rounded-3xl bg-[#121212] border border-[#00D4FF]/35 p-6 text-center shadow-[0_25px_80px_rgba(0,0,0,0.95)] animate-modal-pop">
             <button
               type="button"
               onClick={() => setIsSuccessModalOpen(false)}

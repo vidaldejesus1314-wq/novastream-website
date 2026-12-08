@@ -1,50 +1,63 @@
-id,nombre,categoria,precio_usdt,disponible
-TASA,Tasa Referencial Bs/USDT,CONFIG,1180,SI
-combo-cine-vip,Cine VIP (Netflix Premium + Disney+ Premium + Prime Video),combos,9.36,SI
-combo-duo-imparable,Dúo Imparable (Netflix Premium + Disney+ Premium),combos,7.84,SI
-combo-iptv-cine,IPTV + Cine (Flujo TV + Netflix Premium),combos,6.53,SI
-combo-total,Combo Total (Flujo TV + Netflix Premium + Disney+ Estándar),combos,8.69,SI
-combo-entretenimiento-plus,Entretenimiento Plus (Disney+ Estándar + Max + Paramount+),combos,6.91,SI
-combo-creador-master,Creador Máster (CapCut Pro 1M + Canva Pro 1M + Gemini Pro 18M),combos,9.49,SI
-combo-sonido-pro,Sonido Pro (Spotify 3 Meses + YouTube Premium 1 Mes),combos,6.02,SI
-combo-noveleros,Noveleros (DramaBox + ViX Premium),combos,5.93,SI
-combo-anime-accion,Anime y Acción (Crunchyroll Mega Fan + Prime Video),combos,3.05,SI
-combo-duo-estudiantil,Dúo Estudiantil (YouTube Premium 1M + Canva Pro 1M),combos,2.58,SI
-netflix-premium,Netflix Premium (Perfil privado 4K),streaming,4.11,SI
-disney-premium,Disney+ Premium (Con ESPN),streaming,3.81,SI
-disney-estandar,Disney+ Estándar,streaming,2.84,SI
-universal-plus,Universal+,streaming,4.03,SI
-dramabox,DramaBox,streaming,5.00,SI
-max-hbo,Max (HBO),streaming,2.29,SI
-crunchyroll-megafan,Crunchyroll Mega Fan,streaming,2.12,SI
-apple-tv-plus,Apple TV+,streaming,2.20,SI
-viki-rakuten,Viki Rakuten,streaming,2.03,SI
-prime-video,Prime Video,streaming,2.03,SI
-paramount-plus,Paramount+,streaming,2.20,SI
-vix-premium,ViX Premium,streaming,1.53,SI
-stella-tv,Stella TV,streaming,1.02,SI
-flujo-tv,Flujo TV (30 días • +1.000 canales y deportes),tv,2.50,SI
-tele-latino,Tele Latino (30 días • TV en vivo y películas),tv,2.50,SI
-oleada-tv,Oleada TV (30 días • Señal estable HD),tv,2.50,SI
-youtube-premium,YouTube Premium (1 Mes),musica,2.03,SI
-spotify-1m,Spotify Premium - 1 Mes,musica,2.50,SI
-spotify-3m,Spotify Premium - 3 Meses,musica,5.50,SI
-apple-music,Apple Music (1 Mes),musica,4.83,SI
-canva-1m,Canva Pro a tu correo - 1 Mes,diseno,1.10,SI
-canva-3m,Canva Pro a tu correo - 3 Meses,diseno,1.91,SI
-canva-6m,Canva Pro a tu correo - 6 Meses,diseno,3.01,SI
-canva-1y,Canva Pro a tu correo - 1 Año,diseno,3.52,SI
-canva-2y,Canva Pro a tu correo - 2 Años,diseno,4.53,SI
-canva-lifetime,Canva Pro a tu correo - Lifetime,diseno,20.00,SI
-capcut-1m,CapCut Pro - 1 Mes,diseno,4.53,SI
-capcut-1y,CapCut Pro - 1 Año,diseno,70.00,SI
-adobe-cc,Adobe Creative Cloud Completo (1 Mes),diseno,18.01,SI
-adobe-express,Adobe Express (3 Meses),diseno,5.00,SI
-chatgpt-plus,ChatGPT Plus (1 Mes),ia,6.53,SI
-claude-pro,Claude Pro (1 Mes),ia,20.00,SI
-gemini-pro-18m,Gemini Pro (18 Meses),ia,6.53,SI
-gemini-plus-1m,Gemini Plus - 1 Mes,ia,2.20,SI
-gemini-plus-3m,Gemini Plus - 3 Meses,ia,5.00,SI
-gemini-plus-6m,Gemini Plus - 6 Meses,ia,8.01,SI
-gemini-plus-12m,Gemini Plus - 12 Meses,ia,12.03,SI
-gemini-plus-18m,Gemini Plus - 18 Meses,ia,15.00,SI
+id,nombre,categoria,descripcion,precio_bs,disponible
+combo-cine-vip,Cine VIP,Combos Ahorro,Netflix Premium + Disney+ Premium + Prime Video en 4K,"Bs. 10.000,00",SI
+combo-duo-imparable,Dúo Imparable,Combos Ahorro,Netflix Premium + Disney+ Premium con deportes en vivo,"Bs. 8.000,00",SI
+combo-iptv-cine,IPTV + Cine,Combos Ahorro,Flujo TV (+1.000 canales) + Netflix Premium 4K,"Bs. 7.000,00",SI
+combo-total,Combo Total,Combos Ahorro,Flujo TV + Netflix Premium + Disney+ Estándar,"Bs. 9.000,00",SI
+combo-entretenimiento-plus,Entretenimiento Plus,Combos Ahorro,Disney+ Estándar + Max (HBO) + Paramount+,"Bs. 7.000,00",SI
+combo-creador-master,Creador Máster,Combos Ahorro,CapCut Pro (1M) + Canva Pro (1M) + Gemini Pro (18M),"Bs. 12.900,00",SI
+combo-sonido-pro,Sonido Pro,Combos Ahorro,Spotify Premium (3 Meses) + YouTube Premium (1 Mes),"Bs. 8.500,00",SI
+combo-noveleros,Noveleros,Combos Ahorro,DramaBox + ViX Premium sin interrupciones,"Bs. 5.500,00",SI
+combo-anime-accion,Anime y Acción,Combos Ahorro,Crunchyroll Mega Fan + Prime Video,"Bs. 3.500,00",SI
+combo-duo-estudiantil,Dúo Estudiantil,Combos Ahorro,YouTube Premium (1M) + Canva Pro a tu correo (1M),"Bs. 4.100,00",SI
+netflix-4k,Netflix Premium,Streaming,Perfil privado 4K Ultra HD sin caídas,"Bs. 4.800,00",SI
+disney-premium,Disney+ Premium,Streaming,"Películas, series y todo el deporte de ESPN en vivo","Bs. 4.200,00",SI
+disney-estandar,Disney+ Estándar,Streaming,"Catálogo completo de Disney, Pixar, Marvel y Star Wars","Bs. 3.000,00",SI
+universal-plus,Universal+,Streaming,"Series exclusivas, cine y canales en vivo de Universal","Bs. 3.700,00",SI
+dramabox,DramaBox,Streaming,Series verticales y dramas cortos completos en HD,"Bs. 4.900,00",SI
+max-hbo,Max (HBO),Streaming,"Estrenos de cine, series originales de HBO y Champions","Bs. 2.400,00",SI
+crunchyroll,Crunchyroll Mega Fan,Streaming,Anime en simulcast sin anuncios y en alta definición,"Bs. 2.500,00",SI
+apple-tv,Apple TV+,Streaming,Producciones originales Apple Originals en calidad 4K HDR,"Bs. 2.500,00",SI
+viki-rakuten,Viki Rakuten,Streaming,Doramas coreanos y asiáticos con subtítulos en español,"Bs. 2.400,00",SI
+prime-video,Prime Video,Streaming,"Películas, series Amazon Originals y envío de contenido HD","Bs. 2.200,00",SI
+paramount-plus,Paramount+,Streaming,"Cine de taquilla, series exclusivas y fútbol en vivo","Bs. 2.400,00",SI
+vix-premium,ViX Premium,Streaming,"Novelas, series en español, cine y fútbol en vivo","Bs. 1.800,00",SI
+atresplayer,Atresplayer,Streaming,"Series españolas, programas y canales de Atresmedia","Bs. 3.600,00",SI
+dazn,DAZN,Streaming,"Boxeo, MMA, fútbol europeo y deportes en vivo","Bs. 4.400,00",SI
+flixole,FlixOlé,Streaming,El mayor catálogo de cine español y clásicos restaurados,"Bs. 3.500,00",SI
+gagaoolala,GagaOOLala,Streaming,Cine y series asiáticas e internacionales LGBTQ+,"Bs. 3.500,00",SI
+formula-1,Formula 1 TV,Streaming,"Todas las carreras en vivo, cámaras onboard y telemetría","Bs. 7.000,00",SI
+passionflix,Passionflix,Streaming,Películas y series románticas basadas en best-sellers,"Bs. 3.600,00",SI
+peacock,Peacock,Streaming,"Cine de Universal, series de NBC y deportes en vivo","Bs. 4.000,00",SI
+plex,Plex,Streaming,"Películas, series bajo demanda y canales en vivo gratis de anuncios","Bs. 2.500,00",SI
+youku,Youku,Streaming,"Dramas chinos, variedades y anime asiático en HD","Bs. 3.500,00",SI
+mangotv,MangoTV,Streaming,"Reality shows, dramas y entretenimiento asiático exclusivo","Bs. 4.400,00",SI
+iqiyi,iQIYI,Streaming,"K-Dramas, C-Dramas y anime asiático en alta definición","Bs. 3.500,00",SI
+kocowa,Kocowa,Streaming,"Programas de variedades, K-Pop y dramas coreanos al día","Bs. 3.500,00",SI
+flujo-tv,Flujo TV,TV en Vivo,"+1.000 canales en vivo, deportes PPV, películas y series","Bs. 3.200,00",SI
+tele-latino,Tele Latino,TV en Vivo,"Televisión en vivo internacional, deportes y cine","Bs. 3.200,00",SI
+oleada-tv,Oleada TV,TV en Vivo,"Señal estable HD con canales latinos, deportivos y cine","Bs. 3.200,00",SI
+youtube-1m,YouTube Premium (1 Mes),Música,Videos sin anuncios y YT Music a correo personal,"Bs. 3.000,00",SI
+youtube-3m,YouTube Premium (3 Meses),Música,Videos sin anuncios y YT Music a correo personal,"Bs. 7.500,00",SI
+spotify-nueva-1m,Spotify Premium Cuenta nueva (1 Mes),Música,Música sin anuncios y descargas offline en cuenta nueva,"Bs. 3.500,00",SI
+spotify-propia-1m,Spotify Premium a tu cuenta (1 Mes),Música,Música sin anuncios y descargas offline en tu propia cuenta,"Bs. 4.400,00",SI
+spotify-nueva-3m,Spotify Premium Cuenta nueva (3 Meses),Música,Música sin anuncios y descargas offline en cuenta nueva,"Bs. 7.000,00",SI
+spotify-propia-3m,Spotify Premium a correo personal (3 Meses),Música,Música sin anuncios y descargas offline en tu correo personal,"Bs. 11.000,00",SI
+apple-music,Apple Music (1 Mes),Música,Audio espacial Dolby Atmos y catálogo Lossless,"Bs. 4.000,00",SI
+deezer,Deezer (1 Mes),Música,Música en alta fidelidad HiFi y playlists personalizadas,"Bs. 4.000,00",SI
+tidal,Tidal (1 Mes),Música,Sonido de estudio Máster/HiFi sin anuncios,"Bs. 4.000,00",SI
+canva-1m,Canva Pro a tu correo (1 Mes),Diseño y Edición,"Plantillas premium, quitafondos IA y kit de marca en tu correo","Bs. 2.000,00",SI
+canva-3m,Canva Pro a tu correo (3 Meses),Diseño y Edición,"Plantillas premium, quitafondos IA y kit de marca en tu correo","Bs. 3.000,00",SI
+canva-6m,Canva Pro a tu correo (6 Meses),Diseño y Edición,"Plantillas premium, quitafondos IA y kit de marca en tu correo","Bs. 4.500,00",SI
+canva-1a,Canva Pro a tu correo (1 Año),Diseño y Edición,"Plantillas premium, quitafondos IA y kit de marca en tu correo","Bs. 5.500,00",SI
+canva-2a,Canva Pro a tu correo (2 Años),Diseño y Edición,"Plantillas premium, quitafondos IA y kit de marca en tu correo","Bs. 7.500,00",SI
+canva-lifetime,Canva Pro a tu correo (Lifetime),Diseño y Edición,"Plantillas premium, quitafondos IA y kit de marca en tu correo","Bs. 20.000,00",SI
+capcut-1m,CapCut Pro (1 Mes),Diseño y Edición,"Efectos Pro, subtítulos automáticos y exportación sin marca de agua","Bs. 4.700,00",SI
+adobe-cc-1m,Adobe Creative Cloud Completo (1 Mes),Diseño y Edición,"Acceso a Photoshop, Premiere, Illustrator, After Effects y más","Bs. 21.250,00",SI
+adobe-express-3m,Adobe Express (3 Meses),Diseño y Edición,Diseño rápido para redes sociales con recursos premium,"Bs. 5.900,00",SI
+chatgpt-plus,ChatGPT Plus (1 Mes),Inteligencia Artificial,"Acceso prioritario a modelos avanzados, archivos e imágenes","Bs. 6.700,00",SI
+claude-pro,Claude Pro (1 Mes),Inteligencia Artificial,"Redacción avanzada, programación y análisis de documentos","Bs. 23.600,00",SI
+gemini-pro-18m,Gemini Pro (18 Meses),Inteligencia Artificial,IA avanzada de Google con integración en Workspace y almacenamiento,"Bs. 9.000,00",SI
+gemini-plus-1m,Gemini Plus (1 Mes),Inteligencia Artificial,"Potencia extra de IA de Google para tareas, estudio y creación","Bs. 1.500,00",SI
+gemini-plus-3m,Gemini Plus (3 Meses),Inteligencia Artificial,"Potencia extra de IA de Google para tareas, estudio y creación","Bs. 3.900,00",SI
+gemini-plus-6m,Gemini Plus (6 Meses),Inteligencia Artificial,"Potencia extra de IA de Google para tareas, estudio y creación","Bs. 6.000,00",SI
+gemini-plus-12m,Gemini Plus (12 Meses),Inteligencia Artificial,"Potencia extra de IA de Google para tareas, estudio y creación","Bs. 7.000,00",SI
