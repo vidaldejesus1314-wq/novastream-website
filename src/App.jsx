@@ -768,10 +768,6 @@ function formatBs(value) {
   return rounded.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 }
 
-function formatUsdt(value) {
-  return Number(value || 0).toFixed(2).replace('.', ',');
-}
-
 function generateOrderId() {
   return `#NS-${Math.floor(100000 + Math.random() * 900000)}`;
 }
@@ -1455,9 +1451,8 @@ export default function App() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [badgePulse, setBadgePulse] = useState(false);
 
-  // Checkout Rápido en el mismo Drawer
+  // Checkout Rápido en el mismo Drawer (Solo Nombre + Método de Pago)
   const [customerName, setCustomerName] = useState('');
-  const [customerPhone, setCustomerPhone] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('Pago Móvil');
   const [formError, setFormError] = useState('');
 
@@ -1553,11 +1548,6 @@ export default function App() {
   const totalBs = useMemo(
     () => detailedCart.reduce((acc, item) => acc + item.lineTotalBs, 0),
     [detailedCart]
-  );
-
-  const totalUsdt = useMemo(
-    () => (exchangeRate > 0 ? totalBs / exchangeRate : 0),
-    [totalBs, exchangeRate]
   );
 
   // Separación de Combos vs Catálogo Individual + Buscador Instantáneo
@@ -1660,18 +1650,13 @@ export default function App() {
     setCart((prev) => prev.filter((item) => item.cartKey !== cartKey));
   };
 
-  // PASO 5: Confirmar Pedido -> ID #NS-XXXXXX -> Redirección directa a WhatsApp
+  // Confirmar y Enviar por WhatsApp -> ID #NS-XXXXXX -> Mensaje limpio solo en Bs
   const handleConfirmOrder = (e) => {
     e.preventDefault();
     const cleanName = customerName.trim();
-    const cleanPhone = customerPhone.trim();
 
     if (!cleanName || cleanName.length < 2) {
-      setFormError('Ingresa tu nombre.');
-      return;
-    }
-    if (!cleanPhone || cleanPhone.replace(/\D/g, '').length < 7) {
-      setFormError('Ingresa un teléfono válido.');
+      setFormError('Por favor ingresa tu nombre.');
       return;
     }
     if (detailedCart.length === 0) return;
@@ -1680,23 +1665,19 @@ export default function App() {
     const orderId = generateOrderId();
 
     const orderLines = detailedCart
-      .map((item) => `- ${item.quantity}x ${item.whatsappTitle}: ${formatBs(item.lineTotalBs)} Bs`)
+      .map((item) => `• ${item.quantity}x ${item.whatsappTitle} — ${formatBs(item.lineTotalBs)} Bs`)
       .join('\n');
 
     const whatsappMessage = [
-      '¡Hola NOVASTREAM! 🚀 He realizado un nuevo pedido.',
-      `🆔 Orden: ${orderId}`,
-      `👤 Cliente: ${cleanName}`,
-      `📞 Contacto: ${cleanPhone}`,
-      `💰 Método: ${paymentMethod}`,
+      'Nuevo pedido NOVASTREAM',
+      `Orden: ${orderId}`,
+      `Cliente: ${cleanName}`,
+      `Método: ${paymentMethod}`,
       '',
-      '📦 Detalle del Pedido:',
+      'Detalle del pedido:',
       orderLines,
       '',
-      `💵 Total a Pagar: ${formatBs(totalBs)} Bs ($${formatUsdt(totalUsdt)} USDT)`,
-      '---------------------------------',
-      `(Conversión: ${formatBs(exchangeRate)} Bs/USDT)`,
-      '¿Me pasas los datos de pago para confirmar?',
+      `*Total a pagar: ${formatBs(totalBs)} Bs*`,
     ].join('\n');
 
     const cleanWaNumber = String(CONFIG.WHATSAPP_NUMBER).replace(/\D/g, '');
@@ -1707,7 +1688,6 @@ export default function App() {
       customerName: cleanName,
       paymentMethod,
       totalBs,
-      totalUsdt,
       whatsappUrl,
     });
 
@@ -1987,12 +1967,11 @@ export default function App() {
         )}
       </main>
 
-      {/* FOOTER COMPACTO DE 1 LÍNEA (CERO RELLENO) */}
+      {/* FOOTER COMPACTO DE 1 LÍNEA (CERO RELLENO, SIN TASA VISIBLE) */}
       <footer className="relative z-10 border-t border-white/[0.06] py-5">
         <div className="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
           <div className="flex items-center gap-2">
             <NovaStreamLogo size="sm" />
-            <span>• Tasa {formatBs(exchangeRate)} Bs/USDT</span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -2286,10 +2265,10 @@ export default function App() {
                     ))}
                   </div>
 
-                  {/* 2. Datos Rápidos de Envío (Directo en el mismo panel) */}
+                  {/* 2. Datos Rápidos de Checkout (Solo Nombre y Método de Pago) */}
                   <div className="rounded-2xl bg-[#13161f] border border-white/[0.08] p-3.5 space-y-3">
                     <p className="text-xs font-extrabold uppercase tracking-wider text-[#00D4FF]">
-                      Datos para activar tu pedido
+                      Completa tu pedido
                     </p>
 
                     {formError && (
@@ -2299,28 +2278,26 @@ export default function App() {
                       </div>
                     )}
 
-                    <input
-                      type="text"
-                      required
-                      autoComplete="name"
-                      value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
-                      placeholder="Tu Nombre"
-                      className="w-full bg-[#0B0C10] border border-white/[0.1] focus:border-[#00D4FF] rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none"
-                    />
+                    <div>
+                      <label
+                        htmlFor="checkout-client-name"
+                        className="block text-[11px] font-bold text-zinc-400 mb-1.5"
+                      >
+                        Nombre del cliente
+                      </label>
+                      <input
+                        id="checkout-client-name"
+                        type="text"
+                        required
+                        autoComplete="name"
+                        value={customerName}
+                        onChange={(e) => setCustomerName(e.target.value)}
+                        placeholder="Ej. Carlos Rodríguez"
+                        className="w-full bg-[#0B0C10] border border-white/[0.1] focus:border-[#00D4FF] rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none"
+                      />
+                    </div>
 
-                    <input
-                      type="tel"
-                      inputMode="tel"
-                      autoComplete="tel"
-                      required
-                      value={customerPhone}
-                      onChange={(e) => setCustomerPhone(e.target.value)}
-                      placeholder="Tu Teléfono / WhatsApp"
-                      className="w-full bg-[#0B0C10] border border-white/[0.1] focus:border-[#00D4FF] rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none"
-                    />
-
-                    {/* Selector Visual 1-Toque: Pago Móvil o Binance */}
+                    {/* Selector Visual 1-Toque: Pago Móvil o Binance Pay */}
                     <div>
                       <span className="block text-[11px] font-bold text-zinc-400 mb-1.5">
                         Método de pago
@@ -2349,23 +2326,13 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Pie Fijo: Total + Botón Confirmar Pedido */}
+                {/* Pie Fijo: Total Solo en Bs + Botón Confirmar y Enviar por WhatsApp */}
                 <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-[#11131a] border-t border-white/[0.08] space-y-3">
-                  <div className="flex items-baseline justify-between">
-                    <div>
-                      <span className="text-xs font-bold text-zinc-300 block">Total a Pagar</span>
-                      <span className="text-[10px] text-zinc-500">
-                        Tasa: {formatBs(exchangeRate)} Bs/USDT
-                      </span>
-                    </div>
-                    <div className="text-right">
-                      <span className="text-xl font-extrabold text-white block leading-none">
-                        {formatBs(totalBs)} <span className="text-xs text-[#00D4FF]">Bs</span>
-                      </span>
-                      <span className="text-xs font-bold text-zinc-400">
-                        ${formatUsdt(totalUsdt)} USDT
-                      </span>
-                    </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm font-bold text-zinc-300">Total a pagar</span>
+                    <span className="text-xl font-extrabold text-white">
+                      {formatBs(totalBs)} <span className="text-sm text-[#00D4FF]">Bs</span>
+                    </span>
                   </div>
 
                   <button
@@ -2373,7 +2340,7 @@ export default function App() {
                     className="w-full btn-cyan-glow py-3.5 px-5 rounded-xl text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2"
                   >
                     <WhatsAppIcon className="w-5 h-5" />
-                    <span>Confirmar Pedido</span>
+                    <span>Confirmar y Enviar por WhatsApp</span>
                   </button>
                 </div>
               </form>
@@ -2428,8 +2395,8 @@ export default function App() {
             </div>
 
             <p className="text-xs text-zinc-400 mt-2.5">
-              Total: <strong className="text-white">{formatBs(completedOrder.totalBs)} Bs</strong>{' '}
-              (${formatUsdt(completedOrder.totalUsdt)} USDT) • {completedOrder.paymentMethod}
+              Total: <strong className="text-white">{formatBs(completedOrder.totalBs)} Bs</strong> •{' '}
+              {completedOrder.paymentMethod}
             </p>
 
             <div className="mt-5 space-y-2">
