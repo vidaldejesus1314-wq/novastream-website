@@ -25,6 +25,9 @@ import {
   LayoutGrid,
   GalleryHorizontalEnd,
   Send,
+  Headphones,
+  Smartphone,
+  Wallet,
 } from 'lucide-react';
 import {
   NovaStreamLogo,
@@ -1345,6 +1348,13 @@ function PromoCarousel({ catalog, onActionProduct }) {
  * ============================================================================ */
 function ComboCard({ combo, onQuickView, onAddToCart, index = 0 }) {
   const [justAdded, setJustAdded] = useState(false);
+  const addedTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
+    };
+  }, []);
 
   const badgeColors = {
     cyan: 'bg-[#00D4FF]/15 text-[#00D4FF] border-[#00D4FF]/40',
@@ -1364,7 +1374,8 @@ function ComboCard({ combo, onQuickView, onAddToCart, index = 0 }) {
       icons: combo.icons,
     });
     setJustAdded(true);
-    setTimeout(() => setJustAdded(false), 950);
+    if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
+    addedTimerRef.current = setTimeout(() => setJustAdded(false), 1800);
   };
 
   return (
@@ -1424,7 +1435,7 @@ function ComboCard({ combo, onQuickView, onAddToCart, index = 0 }) {
           <button
             type="button"
             onClick={() => onQuickView(combo)}
-            className="sm:w-auto px-2.5 py-1.5 sm:py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.11] border border-white/[0.08] text-[11px] sm:text-xs font-bold text-zinc-200 flex items-center justify-center gap-1 transition-all active:scale-95"
+            className="sm:w-auto px-2.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.11] border border-white/[0.08] hover:border-white/20 text-[11px] sm:text-xs font-bold text-zinc-200 flex items-center justify-center gap-1 whitespace-nowrap transition-all active:scale-95"
           >
             <Eye className="w-3.5 h-3.5 text-[#00D4FF] shrink-0" />
             <span>Ver más</span>
@@ -1434,26 +1445,22 @@ function ComboCard({ combo, onQuickView, onAddToCart, index = 0 }) {
             type="button"
             onClick={handleAdd}
             disabled={!combo.available}
-            className={`flex-1 py-2 px-2.5 rounded-xl font-extrabold text-[11px] sm:text-xs flex items-center justify-center gap-1 transition-all ${
+            className={`flex-1 py-2 px-3 rounded-xl font-extrabold text-xs flex items-center justify-center whitespace-nowrap transition-all active:scale-95 ${
               !combo.available
                 ? 'bg-zinc-800/80 text-zinc-500 border border-white/[0.05] cursor-not-allowed'
                 : justAdded
-                ? 'bg-emerald-500 text-slate-950 shadow-[0_0_16px_rgba(16,185,129,0.5)]'
+                ? 'btn-added-state text-slate-950'
                 : 'btn-cyan-glow text-slate-950'
             }`}
           >
             {!combo.available ? (
               <span>Agotado</span>
             ) : justAdded ? (
-              <>
-                <Check className="w-3.5 h-3.5 stroke-[3]" />
-                <span>¡Añadido!</span>
-              </>
+              <span className="inline-flex items-center gap-1 animate-fade-in">
+                <span>✓ Añadido</span>
+              </span>
             ) : (
-              <>
-                <Plus className="w-3.5 h-3.5 stroke-[2.8] shrink-0" />
-                <span className="truncate">Añadir al carrito</span>
-              </>
+              <span>+ Añadir</span>
             )}
           </button>
         </div>
@@ -1476,6 +1483,13 @@ function ServiceCard({ product, onQuickView, onAddToCart, index = 0 }) {
 
   const [selectedVariantId, setSelectedVariantId] = useState(firstAvailableId);
   const [justAdded, setJustAdded] = useState(false);
+  const addedTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (hasVariants) {
@@ -1509,7 +1523,8 @@ function ServiceCard({ product, onQuickView, onAddToCart, index = 0 }) {
       icons: product.icons,
     });
     setJustAdded(true);
-    setTimeout(() => setJustAdded(false), 950);
+    if (addedTimerRef.current) clearTimeout(addedTimerRef.current);
+    addedTimerRef.current = setTimeout(() => setJustAdded(false), 1800);
   };
 
   return (
@@ -1577,7 +1592,7 @@ function ServiceCard({ product, onQuickView, onAddToCart, index = 0 }) {
                     key={variant.id}
                     type="button"
                     onClick={() => setSelectedVariantId(variant.id)}
-                    className={`py-1 px-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold transition-all border truncate ${
+                    className={`py-1 px-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold transition-all active:scale-95 border truncate ${
                       isSelected
                         ? variant.available
                           ? 'bg-[#00D4FF]/20 border-[#00D4FF] text-[#00D4FF] shadow-[0_0_10px_rgba(0,212,255,0.25)]'
@@ -1596,7 +1611,7 @@ function ServiceCard({ product, onQuickView, onAddToCart, index = 0 }) {
         )}
       </div>
 
-      {/* Precio Exacto en Bs + Botón Añadir */}
+      {/* Precio Exacto en Bs + Botón "+ Añadir" limpio sin cortes */}
       <div className="mt-2.5 pt-2.5 border-t border-white/[0.07]">
         <div className="text-center mb-2">
           <span
@@ -1611,26 +1626,22 @@ function ServiceCard({ product, onQuickView, onAddToCart, index = 0 }) {
           type="button"
           onClick={handleAdd}
           disabled={!isAvailable}
-          className={`w-full py-2 px-2.5 rounded-xl font-extrabold text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-all ${
+          className={`w-full py-2 px-3 rounded-xl font-extrabold text-xs flex items-center justify-center whitespace-nowrap transition-all active:scale-95 ${
             !isAvailable
               ? 'bg-zinc-800/80 text-zinc-500 border border-white/[0.05] cursor-not-allowed'
               : justAdded
-              ? 'bg-emerald-500 text-slate-950 shadow-[0_0_16px_rgba(16,185,129,0.5)]'
+              ? 'btn-added-state text-slate-950'
               : 'btn-cyan-glow text-slate-950'
           }`}
         >
           {!isAvailable ? (
             <span>Agotado</span>
           ) : justAdded ? (
-            <>
-              <Check className="w-3.5 h-3.5 stroke-[3]" />
-              <span>¡Añadido!</span>
-            </>
+            <span className="inline-flex items-center gap-1 animate-fade-in">
+              <span>✓ Añadido</span>
+            </span>
           ) : (
-            <>
-              <ShoppingCart className="w-3.5 h-3.5 stroke-[2.4] shrink-0" />
-              <span className="truncate">Añadir al carrito</span>
-            </>
+            <span>+ Añadir</span>
           )}
         </button>
       </div>
@@ -1647,11 +1658,14 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState('streaming');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Modal Rápido "Ver más"
+  // Modal Rápido "Ver más" con transición suave de cierre y estado "+ Añadir"
   const [quickViewProduct, setQuickViewProduct] = useState(null);
   const [quickViewVariantId, setQuickViewVariantId] = useState(null);
+  const [isClosingQuickView, setIsClosingQuickView] = useState(false);
+  const [modalJustAdded, setModalJustAdded] = useState(false);
+  const modalAddedTimerRef = useRef(null);
 
-  // Carrito persistente
+  // Carrito persistente + Rebote de ícono + Toast flotante "✓ Añadido al carrito"
   const [cart, setCart] = useState(() => {
     try {
       const saved = localStorage.getItem('novastream_cart_v2');
@@ -1661,9 +1675,13 @@ export default function App() {
     }
   });
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [badgePulse, setBadgePulse] = useState(false);
+  const [isClosingCart, setIsClosingCart] = useState(false);
+  const [cartBounceKey, setCartBounceKey] = useState(0);
+  const [toastState, setToastState] = useState({ visible: false, closing: false });
+  const toastTimerRef = useRef(null);
+  const toastCloseTimerRef = useRef(null);
 
-  // Checkout Simplificado (Solo Nombre + Método de Pago)
+  // Checkout Inteligente con Validación en Tiempo Real (Solo Nombre + Método de Pago)
   const [customerName, setCustomerName] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('Pago Móvil');
   const [formError, setFormError] = useState('');
@@ -1786,10 +1804,55 @@ export default function App() {
     });
   }, [catalog, normalizedQuery]);
 
-  const triggerCartBadgePop = () => {
-    setBadgePulse(true);
-    setTimeout(() => setBadgePulse(false), 420);
-  };
+  const showCartToast = useCallback(() => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    if (toastCloseTimerRef.current) clearTimeout(toastCloseTimerRef.current);
+    setToastState({ visible: true, closing: false });
+
+    toastTimerRef.current = setTimeout(() => {
+      setToastState({ visible: true, closing: true });
+      toastCloseTimerRef.current = setTimeout(() => {
+        setToastState({ visible: false, closing: false });
+      }, 220);
+    }, 3600);
+  }, []);
+
+  const dismissCartToast = useCallback(() => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    if (toastCloseTimerRef.current) clearTimeout(toastCloseTimerRef.current);
+    setToastState({ visible: false, closing: false });
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      if (toastCloseTimerRef.current) clearTimeout(toastCloseTimerRef.current);
+      if (modalAddedTimerRef.current) clearTimeout(modalAddedTimerRef.current);
+    };
+  }, []);
+
+  const openCartDrawer = useCallback(() => {
+    setIsClosingCart(false);
+    setIsCartOpen(true);
+    dismissCartToast();
+  }, [dismissCartToast]);
+
+  const closeCartDrawer = useCallback(() => {
+    setIsClosingCart(true);
+    setTimeout(() => {
+      setIsCartOpen(false);
+      setIsClosingCart(false);
+    }, 230);
+  }, []);
+
+  const closeQuickView = useCallback(() => {
+    setIsClosingQuickView(true);
+    setTimeout(() => {
+      setQuickViewProduct(null);
+      setIsClosingQuickView(false);
+      setModalJustAdded(false);
+    }, 190);
+  }, []);
 
   const handleAddToCart = (newItem, openDrawerImmediately = false) => {
     setCart((prev) => {
@@ -1801,13 +1864,20 @@ export default function App() {
       }
       return [...prev, { ...newItem, quantity: 1 }];
     });
-    triggerCartBadgePop();
+    // Rebote animado del ícono y contador del carrito en cada clic
+    setCartBounceKey((k) => k + 1);
+
     if (openDrawerImmediately) {
-      setIsCartOpen(true);
+      openCartDrawer();
+    } else {
+      showCartToast();
     }
   };
 
   const handleOpenQuickView = (product) => {
+    if (modalAddedTimerRef.current) clearTimeout(modalAddedTimerRef.current);
+    setModalJustAdded(false);
+    setIsClosingQuickView(false);
     if (product.variants && product.variants.length > 0) {
       const avail = product.variants.find((v) => v.available);
       setQuickViewVariantId(avail ? avail.id : product.variants[0].id);
@@ -1851,13 +1921,22 @@ export default function App() {
     setCart((prev) => prev.filter((item) => item.cartKey !== cartKey));
   };
 
+  // Validación en Tiempo Real del Checkout
+  const isNameValid = customerName.trim().length >= 2;
+  const isPaymentValid = Boolean(paymentMethod);
+  const isCheckoutReady = isNameValid && isPaymentValid && detailedCart.length > 0;
+
   // Envío directo a WhatsApp (+58 414-9647868) con mensaje limpio solo en Bs
   const handleConfirmOrder = (e) => {
     e.preventDefault();
     const cleanName = customerName.trim();
 
     if (!cleanName || cleanName.length < 2) {
-      setFormError('Por favor ingresa tu nombre.');
+      setFormError('Completa tu nombre para enviar el pedido');
+      return;
+    }
+    if (!paymentMethod) {
+      setFormError('Selecciona un método de pago');
       return;
     }
     if (detailedCart.length === 0) return;
@@ -1950,17 +2029,23 @@ export default function App() {
 
           <button
             type="button"
-            onClick={() => setIsCartOpen(true)}
+            onClick={openCartDrawer}
             aria-label="Abrir carrito"
             className="relative shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-[#121212] hover:bg-[#191b22] border border-white/[0.1] hover:border-[#00D4FF]/50 transition-all active:scale-95"
           >
-            <ShoppingCart className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#00D4FF]" />
             <span
+              key={`icon-${cartBounceKey}`}
+              className={cartBounceKey > 0 ? 'inline-flex animate-cart-bounce' : 'inline-flex'}
+            >
+              <ShoppingCart className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#00D4FF]" />
+            </span>
+            <span
+              key={`badge-${cartBounceKey}`}
               className={`min-w-[19px] h-[19px] px-1 rounded-full text-[11px] font-extrabold flex items-center justify-center ${
                 totalItemsCount > 0
                   ? 'bg-[#00D4FF] text-slate-950 shadow-[0_0_12px_rgba(0,212,255,0.65)]'
                   : 'bg-white/10 text-zinc-400'
-              } ${badgePulse ? 'animate-badge-pop' : ''}`}
+              } ${cartBounceKey > 0 ? 'animate-badge-pop' : ''}`}
             >
               {totalItemsCount}
             </span>
@@ -2069,7 +2154,10 @@ export default function App() {
                 </div>
 
                 {combosLayout === 'grid' ? (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-4">
+                  <div
+                    key="combos-grid"
+                    className="animate-tab-glide grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-4"
+                  >
                     {combosList.map((combo, idx) => (
                       <ComboCard
                         key={combo.id}
@@ -2081,7 +2169,10 @@ export default function App() {
                     ))}
                   </div>
                 ) : (
-                  <div className="flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 -mx-3 px-3 sm:mx-0 sm:px-0">
+                  <div
+                    key="combos-carousel"
+                    className="animate-tab-glide flex gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-2 -mx-3 px-3 sm:mx-0 sm:px-0"
+                  >
                     {combosList.map((combo, idx) => (
                       <div
                         key={combo.id}
@@ -2127,7 +2218,7 @@ export default function App() {
 
                 <div
                   key={activeCategory}
-                  className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-4 mt-1"
+                  className="animate-tab-glide min-h-[360px] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-4 mt-1 content-start"
                 >
                   {individualByTab.map((product, idx) => (
                     <ServiceCard
@@ -2176,66 +2267,105 @@ export default function App() {
         </div>
       </footer>
 
-      {/* BARRA FLOTANTE MÓVIL DE COMPRA RÁPIDA */}
-      {totalItemsCount > 0 && !isCartOpen && (
+      {/* NOTIFICACIÓN FLOTANTE (TOAST) DE CARRITO */}
+      {toastState.visible && !isCartOpen && (
+        <div
+          role="status"
+          aria-live="polite"
+          className={`fixed bottom-5 left-1/2 z-[60] w-[calc(100%-1.5rem)] max-w-sm pb-[env(safe-area-inset-bottom)] pointer-events-none ${
+            toastState.closing ? 'animate-toast-out' : 'animate-toast-in'
+          }`}
+        >
+          <div className="pointer-events-auto rounded-full bg-[#111318]/95 backdrop-blur-xl border border-[#00D4FF]/45 shadow-[0_16px_40px_rgba(0,0,0,0.92),0_0_24px_rgba(0,212,255,0.26)] pl-4 pr-2 py-2 flex items-center justify-between gap-3">
+            <span className="text-xs sm:text-[13px] font-bold text-white whitespace-nowrap flex items-center gap-1.5">
+              <span className="text-[#00D4FF] font-black">✓</span>
+              <span>Añadido al carrito</span>
+            </span>
+
+            <button
+              type="button"
+              onClick={() => {
+                if (quickViewProduct) {
+                  setQuickViewProduct(null);
+                  setIsClosingQuickView(false);
+                }
+                openCartDrawer();
+              }}
+              className="btn-cyan-glow shrink-0 px-3.5 py-1.5 rounded-full text-slate-950 font-extrabold text-xs whitespace-nowrap"
+            >
+              Ver carrito
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* BARRA FLOTANTE MÓVIL DE COMPRA RÁPIDA (Visible cuando no está el toast activo) */}
+      {totalItemsCount > 0 && !isCartOpen && !toastState.visible && !quickViewProduct && (
         <div className="fixed bottom-3 inset-x-3 z-30 sm:hidden pb-[env(safe-area-inset-bottom)] animate-modal-pop">
           <button
             type="button"
-            onClick={() => setIsCartOpen(true)}
-            className="w-full p-3 rounded-2xl bg-[#121212]/95 backdrop-blur-xl border border-[#00D4FF]/50 shadow-[0_14px_35px_rgba(0,0,0,0.92),0_0_24px_rgba(0,212,255,0.28)] flex items-center justify-between gap-2"
+            onClick={openCartDrawer}
+            className="w-full p-3 rounded-2xl bg-[#121212]/95 backdrop-blur-xl border border-[#00D4FF]/45 shadow-[0_14px_35px_rgba(0,0,0,0.92),0_0_24px_rgba(0,212,255,0.24)] flex items-center justify-between gap-2 active:scale-[0.98] transition-transform"
           >
             <div className="flex items-center gap-2.5">
               <span className="w-9 h-9 rounded-xl bg-[#00D4FF] text-slate-950 font-extrabold text-sm flex items-center justify-center">
                 {totalItemsCount}
               </span>
               <div className="text-left">
-                <p className="text-[11px] text-zinc-400 leading-none">Total pedido</p>
+                <p className="text-[11px] text-zinc-400 leading-none">Total en tu carrito</p>
                 <p className="text-sm font-extrabold text-white mt-0.5">
                   {formatBs(totalBs)} <span className="text-xs text-[#00D4FF]">Bs</span>
                 </p>
               </div>
             </div>
 
-            <span className="btn-cyan-glow px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-950 inline-flex items-center gap-1">
-              <span>Confirmar</span>
+            <span className="btn-cyan-glow px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-950 inline-flex items-center gap-1 whitespace-nowrap">
+              <span>Ver carrito</span>
               <ArrowRight className="w-3.5 h-3.5 stroke-[2.6]" />
             </span>
           </button>
         </div>
       )}
 
-      {/* MODAL RÁPIDO "VER MÁS" */}
+      {/* MODAL DE DETALLE RÁPIDO ENRIQUECIDO (TRANSICIÓN SUAVE + BENEFICIOS) */}
       {quickViewProduct && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4">
           <div
-            className="fixed inset-0 bg-black/80 backdrop-blur-md animate-fade-in"
-            onClick={() => setQuickViewProduct(null)}
+            className={`fixed inset-0 bg-black/80 backdrop-blur-md ${
+              isClosingQuickView ? 'animate-fade-out' : 'animate-fade-in'
+            }`}
+            onClick={closeQuickView}
             aria-hidden="true"
           />
 
-          <div className="relative z-10 w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-[#121212] border-t sm:border border-white/[0.12] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_25px_70px_rgba(0,0,0,0.95)] animate-modal-pop">
+          <div
+            className={`relative z-10 w-full sm:max-w-md max-h-[90vh] overflow-y-auto custom-scrollbar rounded-t-3xl sm:rounded-3xl bg-[#121212] border-t sm:border border-white/[0.12] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_25px_70px_rgba(0,0,0,0.95)] ${
+              isClosingQuickView ? 'animate-modal-out' : 'animate-modal-pop'
+            }`}
+          >
             <button
               type="button"
-              onClick={() => setQuickViewProduct(null)}
+              onClick={closeQuickView}
               aria-label="Cerrar detalles"
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.14] flex items-center justify-center text-zinc-300"
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.14] flex items-center justify-center text-zinc-300 transition-transform active:scale-90"
             >
               <X className="w-4 h-4" />
             </button>
 
+            {/* Logo en Grande */}
             <ServiceArtwork icons={quickViewProduct.icons} mode="modal" />
 
+            {/* Nombre y Descripción Completa */}
             <div className="text-center mt-2">
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#00D4FF]/15 border border-[#00D4FF]/30 text-[#00D4FF] text-[11px] font-extrabold">
-                <ShieldCheck className="w-3.5 h-3.5" />
+                <Zap className="w-3 h-3 fill-[#00D4FF]" />
                 {quickViewProduct.variants
                   ? quickViewProduct.variants.find((v) => v.id === quickViewVariantId)?.label
-                  : quickViewProduct.durationTag}{' '}
-                • Garantía 30 días
+                  : quickViewProduct.durationTag}
               </span>
 
               <h3 className="text-xl font-extrabold text-white mt-2">{quickViewProduct.name}</h3>
-              <p className="text-xs text-zinc-400 mt-1">
+              <p className="text-xs sm:text-[13px] text-zinc-300 mt-1.5 leading-relaxed">
                 {(quickViewProduct.variants &&
                   quickViewProduct.variants.find((v) => v.id === quickViewVariantId)
                     ?.description) ||
@@ -2243,8 +2373,9 @@ export default function App() {
               </p>
             </div>
 
+            {/* Plataformas Incluidas (si es Combo) */}
             {quickViewProduct.includes && quickViewProduct.includes.length > 0 && (
-              <div className="mt-4 space-y-2">
+              <div className="mt-4 space-y-1.5">
                 {quickViewProduct.includes.map((inc) => (
                   <div
                     key={inc.label}
@@ -2261,40 +2392,72 @@ export default function App() {
               </div>
             )}
 
+            {/* Selector de Duración / Plan (si aplica) */}
             {quickViewProduct.variants && (
-              <div
-                className={`mt-4 grid gap-1.5 ${
-                  quickViewProduct.variants.length <= 2
-                    ? 'grid-cols-2'
-                    : quickViewProduct.variants.length === 4
-                    ? 'grid-cols-2'
-                    : 'grid-cols-3'
-                }`}
-              >
-                {quickViewProduct.variants.map((v) => {
-                  const active = v.id === quickViewVariantId;
-                  return (
-                    <button
-                      key={v.id}
-                      type="button"
-                      onClick={() => setQuickViewVariantId(v.id)}
-                      className={`py-2 px-2 rounded-xl text-xs font-extrabold border transition-all truncate ${
-                        active
-                          ? v.available
-                            ? 'bg-[#00D4FF]/20 border-[#00D4FF] text-[#00D4FF]'
-                            : 'bg-rose-500/15 border-rose-500/50 text-rose-300'
-                          : v.available
-                          ? 'bg-white/[0.03] border-white/[0.08] text-zinc-300'
-                          : 'bg-white/[0.01] border-white/[0.04] text-zinc-600 line-through'
-                      }`}
-                    >
-                      {v.label}
-                    </button>
-                  );
-                })}
+              <div className="mt-4">
+                <span className="block text-[11px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">
+                  Selecciona tu plan
+                </span>
+                <div
+                  className={`grid gap-1.5 ${
+                    quickViewProduct.variants.length <= 2
+                      ? 'grid-cols-2'
+                      : quickViewProduct.variants.length === 4
+                      ? 'grid-cols-2'
+                      : 'grid-cols-3'
+                  }`}
+                >
+                  {quickViewProduct.variants.map((v) => {
+                    const active = v.id === quickViewVariantId;
+                    return (
+                      <button
+                        key={v.id}
+                        type="button"
+                        onClick={() => {
+                          setQuickViewVariantId(v.id);
+                          setModalJustAdded(false);
+                        }}
+                        className={`py-2 px-2 rounded-xl text-xs font-extrabold border transition-all active:scale-95 truncate ${
+                          active
+                            ? v.available
+                              ? 'bg-[#00D4FF]/20 border-[#00D4FF] text-[#00D4FF] shadow-[0_0_12px_rgba(0,212,255,0.22)]'
+                              : 'bg-rose-500/15 border-rose-500/50 text-rose-300'
+                            : v.available
+                            ? 'bg-white/[0.03] border-white/[0.08] text-zinc-300 hover:border-white/20'
+                            : 'bg-white/[0.01] border-white/[0.04] text-zinc-600 line-through'
+                        }`}
+                      >
+                        {v.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             )}
 
+            {/* Lista de Beneficios Oficiales NOVASTREAM */}
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              <div className="rounded-xl bg-[#0A0A0A] border border-white/[0.07] p-2.5 text-center">
+                <Zap className="w-4 h-4 text-[#00D4FF] mx-auto mb-1" />
+                <p className="text-[11px] font-extrabold text-white leading-tight">
+                  Activación rápida
+                </p>
+              </div>
+              <div className="rounded-xl bg-[#0A0A0A] border border-white/[0.07] p-2.5 text-center">
+                <ShieldCheck className="w-4 h-4 text-[#00D4FF] mx-auto mb-1" />
+                <p className="text-[11px] font-extrabold text-white leading-tight">
+                  Garantía 30 días
+                </p>
+              </div>
+              <div className="rounded-xl bg-[#0A0A0A] border border-white/[0.07] p-2.5 text-center">
+                <Headphones className="w-4 h-4 text-[#00D4FF] mx-auto mb-1" />
+                <p className="text-[11px] font-extrabold text-white leading-tight">
+                  Soporte directo
+                </p>
+              </div>
+            </div>
+
+            {/* Precio + Botón Animado de Añadir al Carrito */}
             {(() => {
               const activeVar = quickViewProduct.variants?.find(
                 (v) => v.id === quickViewVariantId
@@ -2306,8 +2469,11 @@ export default function App() {
               return (
                 <div className="mt-5 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3">
                   <div>
-                    <span className="text-[11px] text-zinc-400 block">Precio total</span>
-                    <span className="text-xl font-extrabold text-white">
+                    <span className="text-[11px] text-zinc-400 block">Precio final</span>
+                    <span
+                      key={modalBs}
+                      className="inline-block text-xl font-extrabold text-white animate-fade-in"
+                    >
                       {formatBs(modalBs)} <span className="text-xs text-[#00D4FF]">Bs</span>
                     </span>
                   </div>
@@ -2332,23 +2498,28 @@ export default function App() {
                             : quickViewProduct.whatsappTitle,
                           icons: quickViewProduct.icons,
                         },
-                        true
+                        false
                       );
-                      setQuickViewProduct(null);
+                      setModalJustAdded(true);
+                      if (modalAddedTimerRef.current) clearTimeout(modalAddedTimerRef.current);
+                      modalAddedTimerRef.current = setTimeout(() => {
+                        setModalJustAdded(false);
+                      }, 1800);
                     }}
-                    className={`flex-1 py-3 px-4 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 ${
-                      modalAvail
-                        ? 'btn-cyan-glow text-slate-950'
-                        : 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
+                    className={`flex-1 py-3 px-4 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 whitespace-nowrap transition-all active:scale-95 ${
+                      !modalAvail
+                        ? 'bg-zinc-800 text-zinc-500 cursor-not-allowed'
+                        : modalJustAdded
+                        ? 'btn-added-state text-slate-950'
+                        : 'btn-cyan-glow text-slate-950'
                     }`}
                   >
-                    {modalAvail ? (
-                      <>
-                        <ShoppingCart className="w-4 h-4 stroke-[2.5]" />
-                        <span>Añadir al carrito</span>
-                      </>
-                    ) : (
+                    {!modalAvail ? (
                       <span>Agotado</span>
+                    ) : modalJustAdded ? (
+                      <span className="animate-fade-in">✓ Añadido</span>
+                    ) : (
+                      <span>+ Añadir</span>
                     )}
                   </button>
                 </div>
@@ -2358,16 +2529,22 @@ export default function App() {
         </div>
       )}
 
-      {/* CARRITO DESLIZABLE + CHECKOUT SIMPLIFICADO (SOLO NOMBRE Y MÉTODO DE PAGO) */}
+      {/* CARRITO DESLIZABLE + CHECKOUT INTELIGENTE CON VALIDACIÓN VISUAL */}
       {isCartOpen && (
         <div className="fixed inset-0 z-50 flex justify-end">
           <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm animate-fade-in"
-            onClick={() => setIsCartOpen(false)}
+            className={`fixed inset-0 bg-black/75 backdrop-blur-sm ${
+              isClosingCart ? 'animate-fade-out' : 'animate-fade-in'
+            }`}
+            onClick={closeCartDrawer}
             aria-hidden="true"
           />
 
-          <aside className="relative z-10 w-full max-w-md bg-[#0E1015] border-l border-white/[0.1] h-full flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.95)] animate-drawer-in">
+          <aside
+            className={`relative z-10 w-full max-w-md bg-[#0E1015] border-l border-white/[0.1] h-full flex flex-col shadow-[0_0_60px_rgba(0,0,0,0.95)] ${
+              isClosingCart ? 'animate-drawer-out' : 'animate-drawer-in'
+            }`}
+          >
             <div className="px-4 py-3.5 border-b border-white/[0.08] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-[#00D4FF]/15 border border-[#00D4FF]/30 flex items-center justify-center text-[#00D4FF]">
@@ -2380,9 +2557,9 @@ export default function App() {
 
               <button
                 type="button"
-                onClick={() => setIsCartOpen(false)}
+                onClick={closeCartDrawer}
                 aria-label="Cerrar carrito"
-                className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.14] flex items-center justify-center text-zinc-300"
+                className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.14] flex items-center justify-center text-zinc-300 transition-transform active:scale-90"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -2394,7 +2571,7 @@ export default function App() {
                 <p className="text-sm font-bold text-white">Tu carrito está vacío</p>
                 <button
                   type="button"
-                  onClick={() => setIsCartOpen(false)}
+                  onClick={closeCartDrawer}
                   className="mt-4 btn-cyan-glow px-5 py-2.5 rounded-xl text-xs font-extrabold text-slate-950"
                 >
                   Ver Ofertas y Combos
@@ -2420,7 +2597,7 @@ export default function App() {
                               type="button"
                               onClick={() => handleRemoveItem(item.cartKey)}
                               aria-label={`Quitar ${item.name}`}
-                              className="text-zinc-500 hover:text-rose-400 transition-colors"
+                              className="text-zinc-500 hover:text-rose-400 transition-colors active:scale-90"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
@@ -2435,7 +2612,7 @@ export default function App() {
                               <button
                                 type="button"
                                 onClick={() => handleUpdateQuantity(item.cartKey, -1)}
-                                className="w-6 h-6 rounded flex items-center justify-center text-zinc-300 hover:bg-white/10"
+                                className="w-6 h-6 rounded flex items-center justify-center text-zinc-300 hover:bg-white/10 active:scale-90 transition-transform"
                               >
                                 <Minus className="w-3 h-3" />
                               </button>
@@ -2445,7 +2622,7 @@ export default function App() {
                               <button
                                 type="button"
                                 onClick={() => handleUpdateQuantity(item.cartKey, 1)}
-                                className="w-6 h-6 rounded flex items-center justify-center text-zinc-300 hover:bg-white/10"
+                                className="w-6 h-6 rounded flex items-center justify-center text-zinc-300 hover:bg-white/10 active:scale-90 transition-transform"
                               >
                                 <Plus className="w-3 h-3" />
                               </button>
@@ -2460,8 +2637,8 @@ export default function App() {
                     ))}
                   </div>
 
-                  {/* Formulario Simplificado: Solo Nombre del Cliente + Método de Pago */}
-                  <div className="rounded-2xl bg-[#121212] border border-white/[0.08] p-3.5 space-y-3">
+                  {/* Checkout Inteligente: Nombre del Cliente + Tarjetas Visuales de Pago */}
+                  <div className="rounded-2xl bg-[#121212] border border-white/[0.08] p-3.5 space-y-3.5">
                     <p className="text-xs font-extrabold uppercase tracking-wider text-[#00D4FF]">
                       Completa tu pedido
                     </p>
@@ -2476,42 +2653,79 @@ export default function App() {
                     <div>
                       <label
                         htmlFor="checkout-client-name"
-                        className="block text-[11px] font-bold text-zinc-400 mb-1.5"
+                        className="block text-[11px] font-bold text-zinc-300 mb-1.5"
                       >
                         Nombre del cliente
                       </label>
-                      <input
-                        id="checkout-client-name"
-                        type="text"
-                        required
-                        autoComplete="name"
-                        value={customerName}
-                        onChange={(e) => setCustomerName(e.target.value)}
-                        placeholder="Ej. Carlos Rodríguez"
-                        className="w-full bg-[#0A0A0A] border border-white/[0.1] focus:border-[#00D4FF] rounded-xl px-3.5 py-2.5 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none"
-                      />
+                      <div className="relative">
+                        <input
+                          id="checkout-client-name"
+                          type="text"
+                          autoComplete="name"
+                          value={customerName}
+                          onChange={(e) => {
+                            setCustomerName(e.target.value);
+                            if (formError) setFormError('');
+                          }}
+                          placeholder="Escribe tu nombre aquí..."
+                          className={`w-full bg-[#0A0A0A] border rounded-xl pl-3.5 pr-9 py-2.5 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors ${
+                            isNameValid
+                              ? 'border-emerald-400/50 focus:border-[#00D4FF]'
+                              : 'border-white/[0.1] focus:border-[#00D4FF]'
+                          }`}
+                        />
+                        {isNameValid && (
+                          <span className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center animate-check-pop">
+                            <Check className="w-3 h-3 stroke-[3]" />
+                          </span>
+                        )}
+                      </div>
                     </div>
 
                     <div>
-                      <span className="block text-[11px] font-bold text-zinc-400 mb-1.5">
+                      <span className="block text-[11px] font-bold text-zinc-300 mb-1.5">
                         Método de pago
                       </span>
                       <div className="grid grid-cols-2 gap-2">
-                        {['Pago Móvil', 'Binance Pay'].map((method) => {
-                          const active = paymentMethod === method;
+                        {[
+                          { id: 'Pago Móvil', subtitle: 'Transferencia rápida', icon: Smartphone },
+                          { id: 'Binance Pay', subtitle: ' Envío directo', icon: Wallet },
+                        ].map((option) => {
+                          const Icon = option.icon;
+                          const active = paymentMethod === option.id;
                           return (
                             <button
-                              key={method}
+                              key={option.id}
                               type="button"
-                              onClick={() => setPaymentMethod(method)}
-                              className={`py-2.5 px-3 rounded-xl text-xs font-extrabold border transition-all flex items-center justify-center gap-1.5 ${
+                              onClick={() => setPaymentMethod(option.id)}
+                              className={`p-2.5 rounded-xl text-left border transition-all active:scale-95 relative ${
                                 active
-                                  ? 'bg-[#00D4FF]/15 border-[#00D4FF] text-[#00D4FF] shadow-[0_0_14px_rgba(0,212,255,0.22)]'
-                                  : 'bg-[#0A0A0A] border-white/[0.08] text-zinc-400 hover:text-white'
+                                  ? 'bg-[#00D4FF]/12 border-[#00D4FF] shadow-[0_0_16px_rgba(0,212,255,0.2)]'
+                                  : 'bg-[#0A0A0A] border-white/[0.08] hover:border-white/20'
                               }`}
                             >
-                              {active && <Check className="w-3.5 h-3.5 stroke-[2.8]" />}
-                              <span>{method}</span>
+                              <div className="flex items-center justify-between mb-1">
+                                <Icon
+                                  className={`w-4 h-4 ${
+                                    active ? 'text-[#00D4FF]' : 'text-zinc-400'
+                                  }`}
+                                />
+                                {active && (
+                                  <span className="w-4 h-4 rounded-full bg-[#00D4FF] text-slate-950 flex items-center justify-center">
+                                    <Check className="w-2.5 h-2.5 stroke-[3.2]" />
+                                  </span>
+                                )}
+                              </div>
+                              <p
+                                className={`text-xs font-extrabold ${
+                                  active ? 'text-white' : 'text-zinc-300'
+                                }`}
+                              >
+                                {option.id}
+                              </p>
+                              <p className="text-[10px] text-zinc-500 leading-tight mt-0.5">
+                                {option.subtitle.trim()}
+                              </p>
                             </button>
                           );
                         })}
@@ -2520,8 +2734,8 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Pie Fijo: Precio Final Solo en Bs + Confirmar y Enviar por WhatsApp */}
-                <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-[#121212] border-t border-white/[0.08] space-y-3">
+                {/* Pie Fijo con Validación en Tiempo Real */}
+                <div className="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-[#121212] border-t border-white/[0.08] space-y-2.5">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-bold text-zinc-300">Total a pagar</span>
                     <span className="text-xl font-extrabold text-white">
@@ -2531,11 +2745,24 @@ export default function App() {
 
                   <button
                     type="submit"
-                    className="w-full btn-cyan-glow py-3.5 px-5 rounded-xl text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2"
+                    disabled={!isCheckoutReady}
+                    className={`w-full py-3.5 px-5 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 whitespace-nowrap transition-all ${
+                      isCheckoutReady
+                        ? 'btn-whatsapp-ready text-slate-950'
+                        : 'bg-zinc-800/85 text-zinc-500 border border-white/[0.06] cursor-not-allowed'
+                    }`}
                   >
-                    <WhatsAppIcon className="w-5 h-5" />
-                    <span>Confirmar y Enviar por WhatsApp</span>
+                    <WhatsAppIcon className="w-5 h-5 shrink-0" />
+                    <span>Enviar pedido por WhatsApp</span>
                   </button>
+
+                  {!isCheckoutReady && (
+                    <p className="text-[11px] text-zinc-400 text-center font-medium animate-fade-in">
+                      {!isNameValid
+                        ? 'Completa tu nombre para enviar el pedido'
+                        : 'Selecciona un método de pago para continuar'}
+                    </p>
+                  )}
                 </div>
               </form>
             )}

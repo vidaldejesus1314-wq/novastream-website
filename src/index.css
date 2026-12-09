@@ -26,27 +26,22 @@
   scrollbar-width: none;
 }
 
-/* Minimalist Luxury Dark-Glass Card (inspired by Quantum Dark UI) */
-.glass-card {
-  background: linear-gradient(170deg, rgba(22, 24, 30, 0.92) 0%, rgba(14, 15, 18, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+/* Minimalist Dark Card Micro-Elevation */
+.glass-card-interactive {
   box-shadow:
     0 10px 28px -12px rgba(0, 0, 0, 0.85),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-}
-
-.glass-card-interactive {
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
   transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.28s ease,
-    box-shadow 0.32s ease,
+    box-shadow 0.3s ease,
     background-color 0.28s ease;
 }
 
 @media (hover: hover) {
   .glass-card-interactive:hover {
     transform: translateY(-4px);
-    border-color: rgba(0, 212, 255, 0.36);
+    border-color: rgba(0, 212, 255, 0.38);
     box-shadow:
       0 20px 38px -14px rgba(0, 0, 0, 0.95),
       0 0 28px -8px rgba(0, 212, 255, 0.22),
@@ -54,17 +49,13 @@
   }
 }
 
-.glass-card-interactive:active {
-  transform: scale(0.985);
-}
-
-/* Modern Cyan CTA Button with Subtle Light Shimmer */
+/* Primary Electric Cyan Button (#00D4FF): Hover Gleam, Elevation & Tactile Press */
 .btn-cyan-glow {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #00E1FF 0%, #00B8FF 55%, #0088FF 100%);
+  background: linear-gradient(135deg, #1CE0FF 0%, #00D4FF 50%, #0099FF 100%);
   box-shadow:
-    0 8px 22px -6px rgba(0, 212, 255, 0.52),
+    0 6px 20px -6px rgba(0, 212, 255, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.45);
   transition:
     transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
@@ -72,18 +63,92 @@
     filter 0.25s ease;
 }
 
-.btn-cyan-glow:hover {
-  filter: brightness(1.06);
-  box-shadow:
-    0 12px 28px -6px rgba(0, 212, 255, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+@media (hover: hover) {
+  .btn-cyan-glow:hover {
+    transform: translateY(-1.5px);
+    filter: brightness(1.07);
+    box-shadow:
+      0 12px 26px -5px rgba(0, 212, 255, 0.72),
+      0 0 16px -2px rgba(0, 212, 255, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
 }
 
 .btn-cyan-glow:active {
-  transform: scale(0.96);
+  transform: scale(0.95) !important;
 }
 
-.btn-cyan-glow::after {
+/* Hover light flash sweep across primary buttons */
+.btn-cyan-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-22deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .btn-cyan-glow:hover::before {
+    left: 155%;
+  }
+}
+
+/* Confirmed "✓ Añadido" 1.8s Dynamic Button State */
+.btn-added-state {
+  background: linear-gradient(135deg, #10B981 0%, #00D4FF 100%);
+  box-shadow:
+    0 8px 22px -5px rgba(16, 185, 129, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+.btn-added-state:active {
+  transform: scale(0.95);
+}
+
+/* Ready-to-Send WhatsApp Checkout Button (Illuminated Emerald-Cyan) */
+.btn-whatsapp-ready {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #00E699 0%, #00D4FF 55%, #0099FF 100%);
+  box-shadow:
+    0 10px 28px -5px rgba(0, 212, 255, 0.62),
+    0 0 18px -4px rgba(0, 230, 153, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease,
+    filter 0.25s ease;
+}
+
+@media (hover: hover) {
+  .btn-whatsapp-ready:hover {
+    transform: translateY(-1.5px);
+    filter: brightness(1.06);
+    box-shadow:
+      0 14px 32px -5px rgba(0, 212, 255, 0.78),
+      0 0 22px -3px rgba(0, 230, 153, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+}
+
+.btn-whatsapp-ready:active {
+  transform: scale(0.95) !important;
+}
+
+.btn-whatsapp-ready::after {
   content: '';
   position: absolute;
   top: 0;
@@ -93,11 +158,11 @@
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.32) 50%,
+    rgba(255, 255, 255, 0.34) 50%,
     rgba(255, 255, 255, 0) 100%
   );
   transform: translateX(-160%) skewX(-20deg);
-  animation: shimmer 3.8s ease-in-out infinite;
+  animation: shimmer 3.2s ease-in-out infinite;
   pointer-events: none;
 }
 
