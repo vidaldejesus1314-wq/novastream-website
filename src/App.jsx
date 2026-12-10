@@ -51,58 +51,123 @@ export const CONFIG = {
 };
 
 /* ============================================================================
- * 2. BANNERS DEL SLIDER SUPERIOR (PREPARADO PARA IMÁGENES IA EN public/banners/)
+ * 2. BANNERS DEL SLIDER SUPERIOR (100% VISUAL • PREPARADO PARA IMÁGENES IA)
  * ============================================================================ */
 const PROMO_BANNERS = [
   {
     id: 'banner-cine-vip',
     imageUrl: '', // Ej: '/banners/cine-vip.jpg'
-    tag: 'COMBO POPULAR • 4K',
+    tag: 'COMBO TOP • 4K',
     title: 'Cine VIP',
-    platforms: 'Netflix Premium + Disney+ Premium + Prime Video',
+    chip: 'Netflix + Disney+ + Prime',
     productId: 'combo-cine-vip',
     icons: ['netflix', 'disney', 'prime'],
-    gradient: 'from-[#2A0810] via-[#0D1326] to-[#081A24]',
-    accentGlow: 'rgba(0, 212, 255, 0.28)',
-    ctaText: 'Añadir Combo',
+    gradient: 'from-[#2D0711] via-[#0E1428] to-[#061C27]',
+    accentGlow: 'rgba(0, 212, 255, 0.34)',
+    ctaText: '+ Comprar',
   },
   {
     id: 'banner-iptv-cine',
     imageUrl: '', // Ej: '/banners/iptv-cine.jpg'
-    tag: 'MÁS VENDIDO • TV + 4K',
+    tag: 'MÁS VENDIDO',
     title: 'IPTV + Cine',
-    platforms: 'Flujo TV (+1.000 canales) + Netflix Premium 4K',
+    chip: 'Flujo TV + Netflix 4K',
     productId: 'combo-iptv-cine',
     icons: ['flujo', 'netflix'],
-    gradient: 'from-[#261207] via-[#170D1C] to-[#091722]',
-    accentGlow: 'rgba(255, 115, 0, 0.26)',
-    ctaText: 'Lo Quiero',
+    gradient: 'from-[#2A1106] via-[#160D1E] to-[#081925]',
+    accentGlow: 'rgba(255, 115, 0, 0.32)',
+    ctaText: '+ Comprar',
   },
   {
     id: 'banner-f1-dazn',
     imageUrl: '', // Ej: '/banners/deportes.jpg'
-    tag: 'DEPORTES EN VIVO • HD',
-    title: 'Formula 1 TV & Deportes',
-    platforms: 'Carreras en vivo, cámaras onboard y telemetría',
+    tag: 'EN VIVO • HD',
+    title: 'Formula 1 TV',
+    chip: 'Carreras + Onboard',
     productId: 'formula-1',
     icons: ['f1tv', 'dazn', 'disney'],
-    gradient: 'from-[#2B0709] via-[#12131F] to-[#081822]',
-    accentGlow: 'rgba(225, 6, 0, 0.3)',
-    ctaText: 'Añadir F1 TV',
+    gradient: 'from-[#2E0609] via-[#121320] to-[#071923]',
+    accentGlow: 'rgba(225, 6, 0, 0.34)',
+    ctaText: '+ Comprar',
   },
   {
     id: 'banner-canva-pro',
     imageUrl: '', // Ej: '/banners/canva-ia.jpg'
-    tag: 'DIRECTO A TU CORREO',
-    title: 'Canva Pro Oficial',
-    platforms: 'Planes 1M, 3M, 6M, 1 Año, 2 Años y Lifetime',
+    tag: 'A TU CORREO',
+    title: 'Canva Pro',
+    chip: '1M • 1 Año • Lifetime',
     productId: 'canva-pro',
     icons: ['canva', 'gemini'],
-    gradient: 'from-[#101935] via-[#140E29] to-[#071E26]',
-    accentGlow: 'rgba(0, 212, 255, 0.3)',
-    ctaText: 'Elegir Plan',
+    gradient: 'from-[#111B3A] via-[#150E2C] to-[#062029]',
+    accentGlow: 'rgba(0, 212, 255, 0.34)',
+    ctaText: 'Ver Planes',
   },
 ];
+
+/* Textos ultra cortos y limpios para las tarjetas (la info completa vive en el modal) */
+const CARD_SHORT_META = {
+  'combo-cine-vip': { shortDesc: 'Netflix + Disney+ + Prime' },
+  'combo-duo-imparable': { shortDesc: 'Netflix + Disney+ ESPN' },
+  'combo-iptv-cine': { shortDesc: 'Flujo TV + Netflix 4K' },
+  'combo-total': { shortDesc: 'Flujo TV + Netflix + Disney+' },
+  'combo-entretenimiento-plus': { shortDesc: 'Disney+ + Max + Paramount+' },
+  'combo-creador-master': { shortDesc: 'CapCut + Canva + Gemini 18M' },
+  'combo-sonido-pro': { shortDesc: 'Spotify 3M + YouTube 1M' },
+  'combo-noveleros': { shortDesc: 'DramaBox + ViX Premium' },
+  'combo-anime-accion': { shortDesc: 'Crunchyroll + Prime Video' },
+  'combo-duo-estudiantil': { shortDesc: 'YouTube 1M + Canva Pro 1M' },
+  'netflix-4k': { shortDesc: 'Perfil privado 4K' },
+  'disney-premium': { shortDesc: 'Disney+ con ESPN en vivo' },
+  'disney-estandar': { shortDesc: 'Disney, Pixar, Marvel y SW' },
+  'universal-plus': { shortDesc: 'Series y cine Universal' },
+  dramabox: { shortDesc: 'Dramas cortos en HD' },
+  'max-hbo': { shortDesc: 'HBO, cine y Champions' },
+  crunchyroll: { shortDesc: 'Anime HD sin anuncios' },
+  'apple-tv': { shortDesc: 'Originales en 4K HDR' },
+  'viki-rakuten': { shortDesc: 'K-Dramas subtitulados' },
+  'prime-video': { shortDesc: 'Series y cine Amazon HD' },
+  'paramount-plus': { shortDesc: 'Cine, series y fútbol' },
+  'vix-premium': { shortDesc: 'Novelas, cine y fútbol' },
+  atresplayer: { shortDesc: 'Series y TV española' },
+  dazn: { shortDesc: 'Boxeo, MMA y fútbol' },
+  flixole: { shortDesc: 'Cine español y clásicos' },
+  gagaoolala: { shortDesc: 'Series y cine asiático' },
+  'formula-1': { shortDesc: 'Carreras F1 + onboard' },
+  passionflix: { shortDesc: 'Cine y series románticas' },
+  peacock: { shortDesc: 'NBC, cine y deportes' },
+  plex: { shortDesc: 'Cine, series y TV vivo' },
+  youku: { shortDesc: 'Dramas y anime chino' },
+  mangotv: { shortDesc: 'Shows y dramas asiáticos' },
+  iqiyi: { shortDesc: 'C-Dramas, K-Dramas y anime' },
+  kocowa: { shortDesc: 'K-Pop y dramas coreanos' },
+  'flujo-tv': { shortDesc: '+1.000 canales y deportes' },
+  'tele-latino': { shortDesc: 'TV en vivo, cine y series' },
+  'oleada-tv': { shortDesc: 'Canales HD y deportes' },
+  'youtube-premium': { shortTitle: 'YouTube Premium', shortDesc: 'Sin anuncios • Tu correo' },
+  'spotify-premium': { shortDesc: 'Sin anuncios y offline' },
+  'apple-music': { shortTitle: 'Apple Music', shortDesc: 'Dolby Atmos • 1 Mes' },
+  deezer: { shortTitle: 'Deezer HiFi', shortDesc: 'Alta fidelidad • 1 Mes' },
+  tidal: { shortTitle: 'Tidal HiFi', shortDesc: 'Sonido Máster • 1 Mes' },
+  'canva-pro': { shortTitle: 'Canva Pro', shortDesc: 'Kit Pro + IA a tu correo' },
+  'capcut-1m': { shortTitle: 'CapCut Pro', shortDesc: 'Sin marca de agua • 1 Mes' },
+  'adobe-cc-1m': { shortTitle: 'Adobe CC', shortDesc: 'Suite completa • 1 Mes' },
+  'adobe-express-3m': { shortTitle: 'Adobe Express', shortDesc: 'Recursos Pro • 3 Meses' },
+  'chatgpt-plus': { shortTitle: 'ChatGPT Plus', shortDesc: 'OpenAI Pro • 1 Mes' },
+  'claude-pro': { shortTitle: 'Claude Pro', shortDesc: 'IA avanzada • 1 Mes' },
+  'gemini-pro-18m': { shortTitle: 'Gemini Pro', shortDesc: 'Google IA • 18 Meses' },
+  'gemini-plus': { shortDesc: 'IA de Google para estudio' },
+};
+
+function getCardDisplayCopy(product) {
+  const meta = CARD_SHORT_META[product.id];
+  const shortTitle = meta?.shortTitle || product.name;
+  if (meta?.shortDesc) {
+    return { shortTitle, shortDesc: meta.shortDesc };
+  }
+  const raw = String(product.description || '').replace(/\.$/, '');
+  const shortDesc = raw.length > 34 ? `${raw.slice(0, 32).trim()}…` : raw;
+  return { shortTitle, shortDesc };
+}
 
 const INDIVIDUAL_CATEGORIES = [
   { id: 'streaming', label: 'Streaming', icon: Film },
@@ -1232,47 +1297,59 @@ function PromoCarousel({ catalog, onActionProduct }) {
                   </div>
                 ) : (
                   <div
-                    className={`relative w-full min-h-[178px] sm:min-h-[240px] lg:min-h-[268px] bg-gradient-to-r ${slide.gradient} px-4 py-4 sm:px-10 sm:py-7 flex items-center justify-between gap-3 overflow-hidden`}
+                    onClick={() => slide.product && slide.available && onActionProduct(slide.product)}
+                    className={`relative w-full min-h-[168px] sm:min-h-[228px] lg:min-h-[252px] bg-gradient-to-r ${slide.gradient} px-4 py-4 sm:px-10 sm:py-6 flex items-center justify-between gap-2 overflow-hidden cursor-pointer group`}
                   >
+                    {/* Arte gráfico luminoso y anillos decorativos */}
                     <div
-                      className="absolute -right-10 top-1/2 -translate-y-1/2 w-56 sm:w-96 h-56 sm:h-96 rounded-full blur-3xl pointer-events-none"
+                      className="absolute -right-8 top-1/2 -translate-y-1/2 w-60 sm:w-96 h-60 sm:h-96 rounded-full blur-3xl pointer-events-none transition-transform duration-700 group-hover:scale-110"
                       style={{ background: slide.accentGlow }}
                     />
-                    <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:18px_18px] opacity-35 pointer-events-none" />
+                    <div className="absolute right-4 sm:right-14 top-1/2 -translate-y-1/2 w-36 h-36 sm:w-56 sm:h-56 rounded-full border border-white/[0.07] pointer-events-none" />
+                    <div className="absolute right-9 sm:right-20 top-1/2 -translate-y-1/2 w-24 h-24 sm:w-40 sm:h-40 rounded-full border border-[#00D4FF]/15 pointer-events-none" />
 
+                    {/* Columna Izquierda: Visual y Directa (Cero texto largo) */}
                     <div className="relative z-10 flex-1 min-w-0">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#00D4FF]/15 border border-[#00D4FF]/40 text-[#00D4FF] text-[10px] sm:text-xs font-extrabold tracking-wide">
-                        <Zap className="w-3 h-3 fill-[#00D4FF]" />
-                        {slide.tag}
-                      </span>
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#00D4FF]/15 border border-[#00D4FF]/40 text-[#00D4FF] text-[10px] sm:text-[11px] font-extrabold tracking-wide">
+                          <Zap className="w-2.5 h-2.5 fill-[#00D4FF]" />
+                          {slide.tag}
+                        </span>
+                        <span className="hidden xs:inline-block text-[10px] sm:text-xs font-semibold text-zinc-300/90 truncate">
+                          {slide.chip}
+                        </span>
+                      </div>
 
-                      <h2 className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mt-1.5 sm:mt-2 leading-tight truncate">
+                      <h2 className="text-xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight mt-1 leading-none truncate">
                         {slide.title}
                       </h2>
 
-                      <p className="text-xs sm:text-sm text-zinc-300 font-medium mt-0.5 sm:mt-1 truncate">
-                        {slide.platforms}
-                      </p>
-
-                      <div className="mt-3 sm:mt-5 flex flex-wrap items-center gap-2 sm:gap-3">
-                        {slide.priceBs && (
-                          <div className="px-3 py-1.5 rounded-xl bg-black/45 border border-white/10 backdrop-blur-md">
-                            <span className="text-[10px] sm:text-xs text-zinc-400 mr-1">
-                              {slide.isFromPrice ? 'Desde' : 'Precio'}
+                      {slide.priceBs && (
+                        <div className="mt-1.5 sm:mt-2.5 flex items-baseline gap-1.5">
+                          {slide.isFromPrice && (
+                            <span className="text-[10px] sm:text-xs font-bold uppercase text-zinc-400">
+                              Desde
                             </span>
-                            <span className="text-sm sm:text-xl font-extrabold text-white">
-                              {formatBs(slide.priceBs)}{' '}
-                              <span className="text-xs text-[#00D4FF]">Bs</span>
+                          )}
+                          <span className="text-xl sm:text-3xl font-black text-[#00D4FF] drop-shadow-[0_0_16px_rgba(0,212,255,0.35)]">
+                            {formatBs(slide.priceBs)}{' '}
+                            <span className="text-xs sm:text-base font-extrabold text-white">
+                              Bs
                             </span>
-                          </div>
-                        )}
+                          </span>
+                        </div>
+                      )}
 
-                        {slide.product && (
+                      {slide.product && (
+                        <div className="mt-2.5 sm:mt-3.5">
                           <button
                             type="button"
                             disabled={!slide.available}
-                            onClick={() => onActionProduct(slide.product)}
-                            className={`px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5 ${
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onActionProduct(slide.product);
+                            }}
+                            className={`px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-xl font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5 whitespace-nowrap ${
                               slide.available
                                 ? 'btn-cyan-glow text-slate-950'
                                 : 'bg-zinc-800 text-zinc-400 cursor-not-allowed'
@@ -1281,11 +1358,12 @@ function PromoCarousel({ catalog, onActionProduct }) {
                             <span>{slide.available ? slide.ctaText : 'Agotado'}</span>
                             {slide.available && <ArrowRight className="w-3.5 h-3.5 stroke-[2.6]" />}
                           </button>
-                        )}
-                      </div>
+                        </div>
+                      )}
                     </div>
 
-                    <div className="relative z-10 shrink-0 pr-1 sm:pr-6">
+                    {/* Columna Derecha: Íconos 3D Protagonistas */}
+                    <div className="relative z-10 shrink-0 pr-0.5 sm:pr-6 transform scale-105 sm:scale-110">
                       <ServiceArtwork icons={slide.icons} mode="banner" />
                     </div>
                   </div>
@@ -1344,11 +1422,12 @@ function PromoCarousel({ catalog, onActionProduct }) {
 }
 
 /* ============================================================================
- * TARJETA DE COMBO AHORRO (LOGO + NOMBRE + DESCRIPCIÓN CORTA + BS + ACCIONES)
+ * TARJETA DE COMBO AHORRO (CLIC EN TODA LA TARJETA + TEXTO SINTETIZADO)
  * ============================================================================ */
 function ComboCard({ combo, onQuickView, onAddToCart, index = 0 }) {
   const [justAdded, setJustAdded] = useState(false);
   const addedTimerRef = useRef(null);
+  const { shortTitle, shortDesc } = getCardDisplayCopy(combo);
 
   useEffect(() => {
     return () => {
@@ -1362,7 +1441,8 @@ function ComboCard({ combo, onQuickView, onAddToCart, index = 0 }) {
     violet: 'bg-violet-500/15 text-violet-300 border-violet-400/40',
   };
 
-  const handleAdd = () => {
+  const handleAdd = (e) => {
+    e.stopPropagation();
     if (!combo.available) return;
     onAddToCart({
       cartKey: combo.id,
@@ -1380,8 +1460,17 @@ function ComboCard({ combo, onQuickView, onAddToCart, index = 0 }) {
 
   return (
     <article
+      onClick={() => onQuickView(combo)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onQuickView(combo);
+        }
+      }}
       style={{ animationDelay: `${Math.min(index * 40, 320)}ms` }}
-      className="animate-card-in group bg-[#121212] border border-white/[0.08] glass-card-interactive rounded-2xl p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden"
+      className="animate-card-in group bg-[#121212] border border-white/[0.08] glass-card-interactive rounded-2xl p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden cursor-pointer"
     >
       {/* Etiqueta Agotado o Badge Promocional */}
       {!combo.available ? (
@@ -1401,31 +1490,22 @@ function ComboCard({ combo, onQuickView, onAddToCart, index = 0 }) {
       )}
 
       <div>
-        <div
-          onClick={() => onQuickView(combo)}
-          className={`pt-2 pb-1 cursor-pointer transition-opacity ${
-            !combo.available ? 'opacity-55' : ''
-          }`}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => e.key === 'Enter' && onQuickView(combo)}
-          aria-label={`Ver detalles de ${combo.name}`}
-        >
+        <div className={`pt-1.5 pb-0.5 transition-opacity ${!combo.available ? 'opacity-55' : ''}`}>
           <ServiceArtwork icons={combo.icons} />
         </div>
 
         <div className="text-center mt-1">
-          <h3 className="text-[13px] sm:text-[15px] font-extrabold text-white tracking-tight leading-snug group-hover:text-[#00D4FF] transition-colors">
-            {combo.name}
+          <h3 className="text-[13px] sm:text-[15px] font-extrabold text-white tracking-tight leading-snug truncate group-hover:text-[#00D4FF] transition-colors">
+            {shortTitle}
           </h3>
-          <p className="text-[11px] sm:text-xs text-zinc-400 font-medium mt-1 leading-snug line-clamp-2 min-h-[30px]">
-            {combo.description}
+          <p className="text-[11px] sm:text-xs text-zinc-400 font-medium mt-0.5 truncate">
+            {shortDesc}
           </p>
         </div>
       </div>
 
       <div className="mt-2.5 pt-2.5 border-t border-white/[0.07]">
-        <div className="text-center mb-2.5">
+        <div className="text-center mb-2">
           <span className="text-base sm:text-xl font-extrabold text-white tracking-tight">
             {formatBs(combo.priceBs)} <span className="text-xs font-bold text-[#00D4FF]">Bs</span>
           </span>
@@ -1434,7 +1514,10 @@ function ComboCard({ combo, onQuickView, onAddToCart, index = 0 }) {
         <div className="flex flex-col sm:flex-row gap-1.5">
           <button
             type="button"
-            onClick={() => onQuickView(combo)}
+            onClick={(e) => {
+              e.stopPropagation();
+              onQuickView(combo);
+            }}
             className="sm:w-auto px-2.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.11] border border-white/[0.08] hover:border-white/20 text-[11px] sm:text-xs font-bold text-zinc-200 flex items-center justify-center gap-1 whitespace-nowrap transition-all active:scale-95"
           >
             <Eye className="w-3.5 h-3.5 text-[#00D4FF] shrink-0" />
@@ -1470,10 +1553,11 @@ function ComboCard({ combo, onQuickView, onAddToCart, index = 0 }) {
 }
 
 /* ============================================================================
- * TARJETA INDIVIDUAL (LOGO OFICIAL + NOMBRE + DESCRIPCIÓN BREVE + SELECTOR + BS)
+ * TARJETA INDIVIDUAL (CLIC EN TODA LA TARJETA + TEXTO SINTETIZADO + SELECTOR)
  * ============================================================================ */
 function ServiceCard({ product, onQuickView, onAddToCart, index = 0 }) {
   const hasVariants = Boolean(product.variants && product.variants.length > 0);
+  const { shortTitle, shortDesc } = getCardDisplayCopy(product);
 
   const firstAvailableId = useMemo(() => {
     if (!hasVariants) return null;
@@ -1507,10 +1591,9 @@ function ServiceCard({ product, onQuickView, onAddToCart, index = 0 }) {
 
   const currentBs = hasVariants ? activeVariant.priceBs : product.priceBs;
   const isAvailable = product.available && (!hasVariants || Boolean(activeVariant?.available));
-  const displayDescription =
-    (hasVariants && activeVariant?.description) || product.description;
 
-  const handleAdd = () => {
+  const handleAdd = (e) => {
+    e.stopPropagation();
     if (!isAvailable) return;
     const cartKey = hasVariants ? `${product.id}__${activeVariant.id}` : product.id;
     onAddToCart({
@@ -1529,8 +1612,17 @@ function ServiceCard({ product, onQuickView, onAddToCart, index = 0 }) {
 
   return (
     <article
+      onClick={() => onQuickView(product)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onQuickView(product);
+        }
+      }}
       style={{ animationDelay: `${Math.min(index * 35, 300)}ms` }}
-      className="animate-card-in group bg-[#121212] border border-white/[0.08] glass-card-interactive rounded-2xl p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden"
+      className="animate-card-in group bg-[#121212] border border-white/[0.08] glass-card-interactive rounded-2xl p-3 sm:p-4 flex flex-col justify-between relative overflow-hidden cursor-pointer"
     >
       {/* Etiqueta discreta de Agotado cuando disponible === "NO" */}
       {!isAvailable ? (
@@ -1547,66 +1639,56 @@ function ServiceCard({ product, onQuickView, onAddToCart, index = 0 }) {
 
       <div>
         {/* Logo Oficial */}
-        <div
-          onClick={() => onQuickView(product)}
-          className={`pt-1.5 pb-1 cursor-pointer transition-opacity ${
-            !isAvailable ? 'opacity-55' : ''
-          }`}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => e.key === 'Enter' && onQuickView(product)}
-          aria-label={`Detalles de ${product.name}`}
-        >
+        <div className={`pt-1 pb-0.5 transition-opacity ${!isAvailable ? 'opacity-55' : ''}`}>
           <ServiceArtwork icons={product.icons} />
         </div>
 
-        {/* Nombre + Descripción Breve */}
+        {/* Nombre + Micro-Descripción Sintetizada (1 línea limpia) */}
         <div className="text-center mt-1">
-          <h3 className="text-[13px] sm:text-[15px] font-extrabold text-white tracking-tight leading-snug group-hover:text-[#00D4FF] transition-colors">
-            {product.name}
+          <h3 className="text-[13px] sm:text-[15px] font-extrabold text-white tracking-tight leading-snug truncate group-hover:text-[#00D4FF] transition-colors">
+            {shortTitle}
           </h3>
-          <p className="text-[11px] sm:text-xs text-zinc-400 font-medium mt-1 leading-snug line-clamp-2 min-h-[30px]">
-            {displayDescription}
+          <p className="text-[11px] sm:text-xs text-zinc-400 font-medium mt-0.5 truncate">
+            {hasVariants ? activeVariant?.label : shortDesc}
           </p>
         </div>
 
-        {/* Selector Compacto de Duración / Modalidad */}
+        {/* Selector Compacto de Duración / Modalidad (excluye clic del modal) */}
         {hasVariants && (
-          <div className="mt-2.5">
-            <p className="text-[10px] font-bold text-[#00D4FF] text-center truncate mb-1">
-              {activeVariant?.label}
-            </p>
-            <div
-              className={`grid gap-1 ${
-                product.variants.length <= 2
-                  ? 'grid-cols-2'
-                  : product.variants.length === 4
-                  ? 'grid-cols-2'
-                  : 'grid-cols-3'
-              }`}
-            >
-              {product.variants.map((variant) => {
-                const isSelected = variant.id === activeVariant?.id;
-                return (
-                  <button
-                    key={variant.id}
-                    type="button"
-                    onClick={() => setSelectedVariantId(variant.id)}
-                    className={`py-1 px-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold transition-all active:scale-95 border truncate ${
-                      isSelected
-                        ? variant.available
-                          ? 'bg-[#00D4FF]/20 border-[#00D4FF] text-[#00D4FF] shadow-[0_0_10px_rgba(0,212,255,0.25)]'
-                          : 'bg-rose-500/15 border-rose-500/50 text-rose-300'
-                        : variant.available
-                        ? 'bg-white/[0.03] border-white/[0.08] text-zinc-400 hover:text-white hover:border-white/20'
-                        : 'bg-white/[0.01] border-white/[0.04] text-zinc-600 line-through'
-                    }`}
-                  >
-                    {variant.shortLabel || variant.label}
-                  </button>
-                );
-              })}
-            </div>
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className={`mt-2 grid gap-1 ${
+              product.variants.length <= 2
+                ? 'grid-cols-2'
+                : product.variants.length === 4
+                ? 'grid-cols-2'
+                : 'grid-cols-3'
+            }`}
+          >
+            {product.variants.map((variant) => {
+              const isSelected = variant.id === activeVariant?.id;
+              return (
+                <button
+                  key={variant.id}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedVariantId(variant.id);
+                  }}
+                  className={`py-1 px-1 rounded-lg text-[10px] sm:text-[11px] font-extrabold transition-all active:scale-95 border truncate ${
+                    isSelected
+                      ? variant.available
+                        ? 'bg-[#00D4FF]/20 border-[#00D4FF] text-[#00D4FF] shadow-[0_0_10px_rgba(0,212,255,0.25)]'
+                        : 'bg-rose-500/15 border-rose-500/50 text-rose-300'
+                      : variant.available
+                      ? 'bg-white/[0.03] border-white/[0.08] text-zinc-400 hover:text-white hover:border-white/20'
+                      : 'bg-white/[0.01] border-white/[0.04] text-zinc-600 line-through'
+                  }`}
+                >
+                  {variant.shortLabel || variant.label}
+                </button>
+              );
+            })}
           </div>
         )}
       </div>
@@ -1680,6 +1762,11 @@ export default function App() {
   const [toastState, setToastState] = useState({ visible: false, closing: false });
   const toastTimerRef = useRef(null);
   const toastCloseTimerRef = useRef(null);
+
+  // Barra Flotante Inteligente del Carrito (oculta al bajar, reaparece al subir o añadir)
+  const [isFloatingBarVisible, setIsFloatingBarVisible] = useState(true);
+  const [ctaAttentionKey, setCtaAttentionKey] = useState(0);
+  const lastScrollYRef = useRef(0);
 
   // Checkout Inteligente con Validación en Tiempo Real (Solo Nombre + Método de Pago)
   const [customerName, setCustomerName] = useState('');
@@ -1854,6 +1941,51 @@ export default function App() {
     }, 190);
   }, []);
 
+  // Cerrar modales con tecla Escape
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        if (quickViewProduct) closeQuickView();
+        else if (isCartOpen) closeCartDrawer();
+        else if (isSuccessModalOpen) setIsSuccessModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [quickViewProduct, isCartOpen, isSuccessModalOpen, closeQuickView, closeCartDrawer]);
+
+  // Detectar dirección de scroll: ocultar barra flotante al bajar y mostrar al subir
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY || window.pageYOffset || 0;
+      const delta = currentY - lastScrollYRef.current;
+
+      if (currentY < 50) {
+        setIsFloatingBarVisible((prev) => {
+          if (!prev) setCtaAttentionKey((k) => k + 1);
+          return true;
+        });
+        lastScrollYRef.current = currentY;
+        return;
+      }
+
+      if (Math.abs(delta) < 10) return;
+
+      if (delta > 0) {
+        setIsFloatingBarVisible(false);
+      } else {
+        setIsFloatingBarVisible((prev) => {
+          if (!prev) setCtaAttentionKey((k) => k + 1);
+          return true;
+        });
+      }
+      lastScrollYRef.current = currentY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const handleAddToCart = (newItem, openDrawerImmediately = false) => {
     setCart((prev) => {
       const idx = prev.findIndex((i) => i.cartKey === newItem.cartKey);
@@ -1864,8 +1996,10 @@ export default function App() {
       }
       return [...prev, { ...newItem, quantity: 1 }];
     });
-    // Rebote animado del ícono y contador del carrito en cada clic
+    // Rebote animado del carrito + reaparición inmediata de barra flotante y pulso CTA
     setCartBounceKey((k) => k + 1);
+    setIsFloatingBarVisible(true);
+    setCtaAttentionKey((k) => k + 1);
 
     if (openDrawerImmediately) {
       openCartDrawer();
@@ -1992,58 +2126,62 @@ export default function App() {
         <div className="absolute -top-48 left-1/2 -translate-x-1/2 w-[640px] h-[300px] rounded-full bg-[#00D4FF]/[0.07] blur-[120px]" />
       </div>
 
-      {/* NAVBAR MINIMALISTA */}
-      <header className="sticky top-0 z-40 bg-[#0A0A0A]/90 backdrop-blur-xl border-b border-white/[0.07]">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2.5 sm:gap-4">
+      {/* HEADER ULTRACOMPACTO Y ESTILIZADO */}
+      <header className="sticky top-0 z-40 bg-[#0A0A0A]/85 backdrop-blur-xl border-b border-white/[0.06]">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-12 sm:h-14 flex items-center justify-between gap-2">
+          {/* Logo con scroll suave hasta arriba */}
           <button
             type="button"
             onClick={() => {
-              setSearchQuery('');
+              if (searchQuery) setSearchQuery('');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="shrink-0 focus:outline-none"
+            aria-label="Ir al inicio"
+            className="shrink-0 focus:outline-none active:scale-95 transition-transform"
           >
-            <NovaStreamLogo size="sm" />
+            <NovaStreamLogo size="xs" compactMobile />
           </button>
 
-          <div className="relative flex-1 max-w-md">
-            <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          {/* Buscador compacto y delgado */}
+          <div className="relative w-44 sm:w-64 md:w-72 max-w-[55vw]">
+            <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar Netflix, DAZN, F1, Canva..."
-              className="w-full bg-[#121212] border border-white/[0.09] focus:border-[#00D4FF] rounded-full pl-8 sm:pl-9 pr-8 py-1.5 sm:py-2 text-base sm:text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors"
+              placeholder="Buscar servicio..."
+              className="w-full h-8 sm:h-9 bg-white/[0.04] hover:bg-white/[0.06] border border-white/[0.08] focus:border-[#00D4FF]/80 rounded-full pl-8 pr-7 py-0 text-[16px] sm:text-xs leading-none text-white placeholder-zinc-500 focus:outline-none transition-colors"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Limpiar búsqueda"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white"
+                className="absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full flex items-center justify-center text-zinc-400 hover:text-white"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-3 h-3" />
               </button>
             )}
           </div>
 
+          {/* Botón Carrito Compacto con Rebote */}
           <button
             type="button"
             onClick={openCartDrawer}
             aria-label="Abrir carrito"
-            className="relative shrink-0 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-[#121212] hover:bg-[#191b22] border border-white/[0.1] hover:border-[#00D4FF]/50 transition-all active:scale-95"
+            className="relative shrink-0 h-8 sm:h-9 inline-flex items-center gap-1.5 px-2.5 sm:px-3 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.09] hover:border-[#00D4FF]/50 transition-all active:scale-95"
           >
             <span
               key={`icon-${cartBounceKey}`}
               className={cartBounceKey > 0 ? 'inline-flex animate-cart-bounce' : 'inline-flex'}
             >
-              <ShoppingCart className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#00D4FF]" />
+              <ShoppingCart className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#00D4FF]" />
             </span>
             <span
               key={`badge-${cartBounceKey}`}
-              className={`min-w-[19px] h-[19px] px-1 rounded-full text-[11px] font-extrabold flex items-center justify-center ${
+              className={`min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-extrabold flex items-center justify-center ${
                 totalItemsCount > 0
-                  ? 'bg-[#00D4FF] text-slate-950 shadow-[0_0_12px_rgba(0,212,255,0.65)]'
+                  ? 'bg-[#00D4FF] text-slate-950 shadow-[0_0_10px_rgba(0,212,255,0.65)]'
                   : 'bg-white/10 text-zinc-400'
               } ${cartBounceKey > 0 ? 'animate-badge-pop' : ''}`}
             >
@@ -2272,11 +2410,11 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className={`fixed bottom-5 left-1/2 z-[60] w-[calc(100%-1.5rem)] max-w-sm pb-[env(safe-area-inset-bottom)] pointer-events-none ${
+          className={`fixed bottom-4 left-1/2 z-[60] w-[calc(100%-1.5rem)] max-w-sm pb-[env(safe-area-inset-bottom)] pointer-events-none ${
             toastState.closing ? 'animate-toast-out' : 'animate-toast-in'
           }`}
         >
-          <div className="pointer-events-auto rounded-full bg-[#111318]/95 backdrop-blur-xl border border-[#00D4FF]/45 shadow-[0_16px_40px_rgba(0,0,0,0.92),0_0_24px_rgba(0,212,255,0.26)] pl-4 pr-2 py-2 flex items-center justify-between gap-3">
+          <div className="pointer-events-auto floating-cart-glass rounded-full pl-4 pr-2 py-2 flex items-center justify-between gap-3">
             <span className="text-xs sm:text-[13px] font-bold text-white whitespace-nowrap flex items-center gap-1.5">
               <span className="text-[#00D4FF] font-black">✓</span>
               <span>Añadido al carrito</span>
@@ -2291,7 +2429,7 @@ export default function App() {
                 }
                 openCartDrawer();
               }}
-              className="btn-cyan-glow shrink-0 px-3.5 py-1.5 rounded-full text-slate-950 font-extrabold text-xs whitespace-nowrap"
+              className="cta-ver-carrito cta-pulse-once shrink-0 px-4 py-1.5 rounded-full text-slate-950 font-extrabold text-xs whitespace-nowrap active:scale-95 transition-transform"
             >
               Ver carrito
             </button>
@@ -2299,27 +2437,38 @@ export default function App() {
         </div>
       )}
 
-      {/* BARRA FLOTANTE MÓVIL DE COMPRA RÁPIDA (Visible cuando no está el toast activo) */}
+      {/* BARRA FLOTANTE INTELIGENTE DEL CARRITO (Oculta al bajar, reaparece al subir o añadir) */}
       {totalItemsCount > 0 && !isCartOpen && !toastState.visible && !quickViewProduct && (
-        <div className="fixed bottom-3 inset-x-3 z-30 sm:hidden pb-[env(safe-area-inset-bottom)] animate-modal-pop">
+        <div
+          className={`fixed bottom-3.5 inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-[400px] z-30 pb-[env(safe-area-inset-bottom)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            isFloatingBarVisible
+              ? 'translate-y-0 opacity-100 pointer-events-auto'
+              : 'translate-y-[140%] opacity-0 pointer-events-none'
+          }`}
+        >
           <button
             type="button"
             onClick={openCartDrawer}
-            className="w-full p-3 rounded-2xl bg-[#121212]/95 backdrop-blur-xl border border-[#00D4FF]/45 shadow-[0_14px_35px_rgba(0,0,0,0.92),0_0_24px_rgba(0,212,255,0.24)] flex items-center justify-between gap-2 active:scale-[0.98] transition-transform"
+            className="w-full p-2.5 pl-3 rounded-2xl floating-cart-glass flex items-center justify-between gap-2.5 active:scale-[0.98] transition-transform"
           >
-            <div className="flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-xl bg-[#00D4FF] text-slate-950 font-extrabold text-sm flex items-center justify-center">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="w-8 h-8 rounded-xl bg-[#00D4FF]/15 border border-[#00D4FF]/45 text-[#00D4FF] font-extrabold text-xs flex items-center justify-center shrink-0">
                 {totalItemsCount}
               </span>
-              <div className="text-left">
-                <p className="text-[11px] text-zinc-400 leading-none">Total en tu carrito</p>
-                <p className="text-sm font-extrabold text-white mt-0.5">
+              <div className="text-left min-w-0">
+                <p className="text-[10px] text-zinc-400 font-medium leading-none">
+                  Total de tu carrito
+                </p>
+                <p className="text-sm font-extrabold text-white mt-0.5 truncate">
                   {formatBs(totalBs)} <span className="text-xs text-[#00D4FF]">Bs</span>
                 </p>
               </div>
             </div>
 
-            <span className="btn-cyan-glow px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-950 inline-flex items-center gap-1 whitespace-nowrap">
+            <span
+              key={`cta-pulse-${ctaAttentionKey}`}
+              className="cta-ver-carrito cta-pulse-once px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-950 inline-flex items-center gap-1 whitespace-nowrap shrink-0"
+            >
               <span>Ver carrito</span>
               <ArrowRight className="w-3.5 h-3.5 stroke-[2.6]" />
             </span>
@@ -2327,7 +2476,7 @@ export default function App() {
         </div>
       )}
 
-      {/* MODAL DE DETALLE RÁPIDO ENRIQUECIDO (TRANSICIÓN SUAVE + BENEFICIOS) */}
+      {/* MODAL DE DETALLE RÁPIDO ENRIQUECIDO (BOTÓN "X" CORREGIDO CON Z-30 Y ÁREA TÁCTIL AMPLIA) */}
       {quickViewProduct && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4">
           <div
@@ -2345,11 +2494,14 @@ export default function App() {
           >
             <button
               type="button"
-              onClick={closeQuickView}
+              onClick={(e) => {
+                e.stopPropagation();
+                closeQuickView();
+              }}
               aria-label="Cerrar detalles"
-              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.14] flex items-center justify-center text-zinc-300 transition-transform active:scale-90"
+              className="absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-white/[0.08] hover:bg-white/[0.18] border border-white/[0.1] flex items-center justify-center text-white cursor-pointer transition-all active:scale-90"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4 pointer-events-none" />
             </button>
 
             {/* Logo en Grande */}
@@ -2782,11 +2934,14 @@ export default function App() {
           <div className="relative z-10 w-full max-w-sm rounded-3xl bg-[#121212] border border-[#00D4FF]/35 p-6 text-center shadow-[0_25px_80px_rgba(0,0,0,0.95)] animate-modal-pop">
             <button
               type="button"
-              onClick={() => setIsSuccessModalOpen(false)}
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsSuccessModalOpen(false);
+              }}
               aria-label="Cerrar"
-              className="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white"
+              className="absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-white/[0.08] hover:bg-white/[0.18] border border-white/[0.1] flex items-center justify-center text-white cursor-pointer transition-all active:scale-90"
             >
-              <X className="w-4 h-4" />
+              <X className="w-4 h-4 pointer-events-none" />
             </button>
 
             <div className="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-[#00D4FF] to-[#0088FF] text-slate-950 flex items-center justify-center shadow-[0_0_28px_rgba(0,212,255,0.65)] animate-check-pop mb-3.5">

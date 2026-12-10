@@ -3,20 +3,22 @@ import React from 'react';
 /**
  * Official NOVASTREAM Brand Logo
  */
-export function NovaStreamLogo({ size = 'md', showText = true }) {
+export function NovaStreamLogo({ size = 'md', showText = true, compactMobile = false }) {
   const iconSizes = {
+    xs: 'w-7 h-7',
     sm: 'w-7 h-7 sm:w-8 sm:h-8',
     md: 'w-8 h-8 sm:w-9 sm:h-9',
     lg: 'w-11 h-11',
   };
   const textSizes = {
-    sm: 'text-sm sm:text-base',
+    xs: 'text-xs sm:text-[13px]',
+    sm: 'text-xs sm:text-sm',
     md: 'text-base sm:text-xl',
     lg: 'text-2xl',
   };
 
   return (
-    <div className="inline-flex items-center gap-2 select-none group">
+    <div className="inline-flex items-center gap-1.5 sm:gap-2 select-none group">
       <div
         className={`relative shrink-0 transition-transform duration-300 group-hover:scale-105 ${
           iconSizes[size] || iconSizes.md
@@ -58,9 +60,9 @@ export function NovaStreamLogo({ size = 'md', showText = true }) {
       </div>
       {showText && (
         <span
-          className={`font-extrabold tracking-tight leading-none ${
-            textSizes[size] || textSizes.md
-          }`}
+          className={`${
+            compactMobile ? 'hidden sm:inline-block font-bold tracking-wider opacity-90' : 'font-extrabold tracking-tight'
+          } leading-none ${textSizes[size] || textSizes.md}`}
         >
           <span className="text-white">NOVA</span>
           <span className="text-[#00D4FF]">STREAM</span>
